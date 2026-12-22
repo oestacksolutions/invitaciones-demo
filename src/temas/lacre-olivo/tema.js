@@ -55,6 +55,8 @@ const tema = {
   // Una entrada por id de sección usado por cualquiera de los planes.
   // Componente fijo fuera de las secciones (botón de música). Props: evento, tema, funciones, abierta.
   Extras,
+  // Panel de los anfitriones (src/panel/README.md): adorno chico en el encabezado
+  panel: { adorno: buscar('sello'), adornoPos: 'encabezado' },
   secciones: {
     bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
     cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),

@@ -44,6 +44,8 @@ const tema = {
     precargarImagenes([tema.assets.portada, tema.assets['rosas-esquina'], ...(funciones?.portadaAnimada ? PETALOS.map((n) => tema.assets[n]) : [])])
   },
   Extras,
+  // Panel de los anfitriones (src/panel/README.md): adorno chico en el encabezado
+  panel: { adorno: buscar('rosas-esquina'), adornoPos: 'encabezado' },
   secciones: {
     bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
     cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),

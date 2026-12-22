@@ -31,3 +31,42 @@
   font-family: var(--t-fuente-texto);
   color: var(--t-texto);
 }
+
+/* ---- Panel de los anfitriones (src/panel/README.md): lino claro, encabezado de lino con los cisnes ---- */
+[data-tema="cisnes-lago"] {
+  --panel-fondo: var(--t-fondo);
+  --panel-superficie: var(--t-campo);
+  --panel-borde: var(--t-linea);
+  --panel-borde-fuerte: var(--t-boton);
+  --panel-texto: var(--t-texto);
+  --panel-texto-suave: var(--t-texto-suave);
+  --panel-acento: var(--t-boton);
+  --panel-acento-texto: var(--t-blanco-texto);
+  --panel-tabla-encabezado: var(--t-superficie);
+  --panel-aviso-fondo: color-mix(in srgb, var(--t-dorado) 18%, var(--t-campo));
+  --panel-aviso-borde: var(--t-dorado);
+  --panel-aviso-texto: var(--t-texto);
+  /* estados: oliva claro / arena / rosa terroso */
+  --panel-ok: #dfe5cd;
+  --panel-ok-texto: #34401f;
+  --panel-pendiente: #efe1c0;
+  --panel-pendiente-texto: #62470f;
+  --panel-no: #f0d9d3;
+  --panel-no-texto: #7f2a20;
+  /* encabezado claro: los botones del panel (acento oliva) tienen que leerse sobre él */
+  --panel-encabezado-fondo: var(--t-campo);
+  --panel-encabezado-texto: var(--t-oliva-oscuro);
+  --panel-encabezado-texto-suave: var(--t-texto);
+  --panel-encabezado-relleno: 16px 20px;
+  --panel-fuente-titulo: var(--t-fuente-script);
+  --panel-fuente-texto: var(--t-fuente-texto);
+  --panel-radio: 6px;
+  --panel-radio-boton: 4px;
+  --panel-radio-campo: 4px;
+  --panel-sombra: 0 2px 8px color-mix(in srgb, var(--t-sombra) 12%, transparent);
+}
+.panel[data-tema="cisnes-lago"] h1 {
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1.1;
+}

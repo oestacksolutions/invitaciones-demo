@@ -49,3 +49,44 @@
   mix-blend-mode: multiply;
   pointer-events: none;
 }
+
+/* ---- Panel de los anfitriones (src/panel/README.md): papel y filete dorado, botones de oliva como los de la invitación ---- */
+[data-tema="lacre-olivo"] {
+  --panel-fondo: var(--t-fondo);
+  --panel-fondo-imagen: linear-gradient(color-mix(in srgb, var(--t-fondo) 70%, transparent), color-mix(in srgb, var(--t-fondo) 70%, transparent)), url("./assets/papel.webp");
+  --panel-fondo-tamano: auto, 480px 480px;
+  --panel-superficie: var(--t-fondo-claro);
+  --panel-borde: var(--t-beige);
+  --panel-borde-fuerte: var(--t-oliva);
+  --panel-texto: var(--t-texto);
+  --panel-texto-suave: color-mix(in srgb, var(--t-texto) 84%, var(--t-fondo));
+  --panel-acento: var(--t-oliva-oscuro);
+  --panel-acento-texto: var(--t-texto-claro);
+  --panel-tabla-encabezado: var(--t-fondo-2);
+  --panel-aviso-fondo: color-mix(in srgb, var(--t-filete) 22%, var(--t-fondo-claro));
+  --panel-aviso-borde: var(--t-filete);
+  --panel-aviso-texto: var(--t-texto);
+  /* estados: verde salvia / dorado viejo / barro, con el texto ya diciendo cuál es */
+  --panel-ok: #dde6cc;
+  --panel-ok-texto: #2f3d20;
+  --panel-pendiente: #f0e1b8;
+  --panel-pendiente-texto: #5f4710;
+  --panel-no: #f0d8d1;
+  --panel-no-texto: #7a2a20;
+  --panel-encabezado-fondo: var(--t-fondo-2);
+  --panel-encabezado-texto: var(--t-oliva-oscuro);
+  --panel-encabezado-texto-suave: color-mix(in srgb, var(--t-texto) 86%, var(--t-fondo-2));
+  --panel-encabezado-relleno: 16px 20px;
+  --panel-fuente-titulo: var(--t-fuente-script);
+  --panel-fuente-texto: var(--t-fuente-texto);
+  --panel-radio: 4px;
+  --panel-radio-boton: 2px;
+  --panel-radio-campo: 2px;
+  --panel-sombra: 0 2px 8px color-mix(in srgb, var(--t-sombra) 14%, transparent);
+}
+/* el título del panel en caligrafía: sin negrita falsa (Great Vibes solo tiene un peso) */
+.panel[data-tema="lacre-olivo"] h1 {
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1.1;
+}

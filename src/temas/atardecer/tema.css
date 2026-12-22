@@ -49,3 +49,44 @@
     filter: blur(12px);
   }
 }
+
+/* ---- Panel de los anfitriones (src/panel/README.md): papel con textura, tintas tierra y tipografía de máquina de escribir ---- */
+[data-tema="atardecer"] {
+  --panel-fondo: var(--t-papel);
+  --panel-fondo-imagen: url("./assets/papel.webp");
+  --panel-fondo-tamano: auto;
+  --panel-superficie: var(--t-claro);
+  --panel-borde: var(--t-linea);
+  --panel-borde-fuerte: var(--t-acento);
+  --panel-texto: var(--t-tinta);
+  --panel-texto-suave: var(--t-tinta-suave);
+  --panel-acento: var(--t-acento);
+  --panel-acento-texto: var(--t-claro);
+  --panel-tabla-encabezado: var(--t-papel-2);
+  --panel-aviso-fondo: color-mix(in srgb, var(--t-linea) 35%, var(--t-claro));
+  --panel-aviso-borde: var(--t-acento);
+  --panel-aviso-texto: var(--t-tinta);
+  /* estados */
+  --panel-ok: #dde3cc;
+  --panel-ok-texto: #32401f;
+  --panel-pendiente: #f0e0bd;
+  --panel-pendiente-texto: #5f4510;
+  --panel-no: #f0d8d2;
+  --panel-no-texto: #80291e;
+  --panel-encabezado-fondo: var(--t-claro);
+  --panel-encabezado-texto: var(--t-paleta-5);
+  --panel-encabezado-texto-suave: var(--t-tinta);
+  --panel-encabezado-relleno: 16px 20px;
+  --panel-fuente-titulo: var(--t-fuente-titulo);
+  --panel-fuente-texto: var(--t-fuente-texto);
+  --panel-radio: 2px;
+  --panel-radio-boton: 2px;
+  --panel-radio-campo: 2px;
+  --panel-sombra: 0 1px 6px color-mix(in srgb, var(--t-tinta) 14%, transparent);
+}
+.panel[data-tema="atardecer"] h1 {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}

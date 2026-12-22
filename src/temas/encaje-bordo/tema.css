@@ -39,3 +39,59 @@
   font-variant-numeric: lining-nums;
   color: var(--t-texto-bordo);
 }
+
+/* ---- Panel de los anfitriones (src/panel/README.md): papel crema, encabezado bordó con texto crema y botones de bordó como los de la invitación ---- */
+[data-tema="encaje-bordo"] {
+  --panel-fondo: var(--t-crema);
+  --panel-fondo-imagen: linear-gradient(color-mix(in srgb, var(--t-crema) 65%, transparent), color-mix(in srgb, var(--t-crema) 65%, transparent)), url("./assets/papel-crema.webp");
+  --panel-fondo-tamano: auto, 480px 480px;
+  --panel-superficie: var(--t-crema-claro);
+  --panel-borde: color-mix(in srgb, var(--t-bordo) 22%, var(--t-crema));
+  --panel-borde-fuerte: var(--t-bordo);
+  --panel-texto: var(--t-texto-bordo);
+  --panel-texto-suave: color-mix(in srgb, var(--t-texto-bordo) 82%, var(--t-crema));
+  --panel-acento: var(--t-bordo);
+  --panel-acento-texto: var(--t-texto-claro);
+  --panel-tabla-encabezado: var(--t-crema-vestido);
+  --panel-aviso-fondo: color-mix(in srgb, var(--t-crema-vestido) 60%, var(--t-crema-claro));
+  --panel-aviso-borde: var(--t-moka);
+  --panel-aviso-texto: var(--t-texto-bordo);
+  /* estados */
+  --panel-ok: #dde5cf;
+  --panel-ok-texto: #2f3f1f;
+  --panel-pendiente: #f0e0bd;
+  --panel-pendiente-texto: #5c4310;
+  --panel-no: #f1d6d6;
+  --panel-no-texto: #7a1f2a;
+  --panel-encabezado-fondo: var(--t-bordo);
+  --panel-encabezado-texto: var(--t-texto-claro);
+  --panel-encabezado-texto-suave: var(--t-texto-claro);
+  --panel-encabezado-relleno: 16px 20px;
+  --panel-fuente-titulo: var(--t-fuente-nombres);
+  --panel-fuente-texto: var(--t-fuente-texto);
+  --panel-radio: 4px;
+  --panel-radio-boton: 2px;
+  --panel-radio-campo: 2px;
+  --panel-sombra: 0 2px 8px color-mix(in srgb, var(--t-bordo) 14%, transparent);
+}
+.panel[data-tema="encaje-bordo"] h1 {
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+/* encabezado oscuro: los botones de acento se invierten para leerse sobre él */
+.panel[data-tema="encaje-bordo"] .panel__cabecera .panel__btn {
+  background: var(--t-texto-claro);
+  border-color: var(--t-texto-claro);
+  color: var(--t-texto-bordo);
+}
+.panel[data-tema="encaje-bordo"] .panel__cabecera .panel__btn--suave {
+  background: transparent;
+  border-color: var(--t-texto-claro);
+  color: var(--t-texto-claro);
+}
+.panel[data-tema="encaje-bordo"] .panel__cabecera .panel__btn:hover {
+  background: color-mix(in srgb, var(--t-texto-claro) 86%, var(--t-texto-bordo));
+  border-color: color-mix(in srgb, var(--t-texto-claro) 86%, var(--t-texto-bordo));
+  color: var(--t-texto-bordo);
+}

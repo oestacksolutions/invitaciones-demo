@@ -20,8 +20,8 @@ const RECORTES = ['ramoEsquinaSup', 'ramoEsquinaInf', 'ramillete', 'ramoPie', 's
 const IMAGENES = [...RECORTES, ...RECORTES.map((n) => `${n}Sombra`), 'fotoAbrazo', 'fotoBeso', 'acuarelaSalvia', 'papelBlanco']
 const ARCHIVO = (n) => n.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)
 
-// Todas las secciones apuntan a "Pendiente" (no muestran nada) hasta que se diseñen
-const pendiente = () => lazy(() => import('./secciones/Pendiente.jsx'))
+// Secciones de Premium y Pro todavía sin diseñar: muestran solo el título (secciones/Pendientes.jsx)
+const pendiente = (nombre) => lazy(() => import('./secciones/Pendientes.jsx').then((m) => ({ default: m[nombre] })))
 
 const tema = {
   id: 'salvia-polaroid',
@@ -34,17 +34,17 @@ const tema = {
   Portada: lazy(() => import('./Portada.jsx')),
   Extras,
   secciones: {
-    bienvenida: pendiente(),
-    lugar: pendiente(),
-    dresscode: pendiente(),
-    regalos: pendiente(),
-    confirmacion: pendiente(),
-    cuentaRegresiva: pendiente(),
-    programa: pendiente(),
-    historia: pendiente(),
-    hospedaje: pendiente(),
-    mesa: pendiente(),
-    album: pendiente(),
+    bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
+    lugar: lazy(() => import('./secciones/Lugar.jsx')),
+    dresscode: lazy(() => import('./secciones/Dresscode.jsx')),
+    regalos: lazy(() => import('./secciones/Regalos.jsx')),
+    confirmacion: lazy(() => import('./secciones/Confirmacion.jsx')),
+    cuentaRegresiva: pendiente('CuentaRegresiva'),
+    programa: pendiente('Programa'),
+    historia: pendiente('Historia'),
+    hospedaje: pendiente('Hospedaje'),
+    mesa: pendiente('Mesa'),
+    album: pendiente('Album'),
   },
   assets: {
     ...Object.fromEntries(IMAGENES.map((n) => [n, buscar(ARCHIVO(n))])),
@@ -59,6 +59,38 @@ const tema = {
   textos: {
     abrirEtiqueta: 'Abrir la invitación de {nombres}',
     tocar: 'Tocá para abrir',
+    // portada
+    querido: 'Querido invitado',
+    invitacionEspecial: 'Tenemos una invitación especial para vos',
+    // tapa
+    saveTheDate: 'Save the date',
+    teAmo: 'te amo',
+    fotoAbrazoAlt: 'La pareja abrazada',
+    nosInvitan: 'Nos invitan a celebrar su casamiento',
+    alas: 'A las {hora} hs',
+    // bienvenida: texto y cita editables (evento.versiculo y evento.versiculoCita)
+    versiculo: 'Así, ya no son dos, sino uno solo. Por lo tanto, lo que Dios ha unido, que no lo separe el hombre.',
+    versiculoCita: 'Mateo 19:6',
+    // lugar
+    lugar: 'Lugar',
+    ceremonia: 'Ceremonia',
+    recepcion: 'Fiesta',
+    recorrido: 'Tocá y mirá el recorrido',
+    // dress code
+    vestimenta: 'Dress code',
+    paleta: 'Paleta del casamiento',
+    dressCodeTexto: 'Les pedimos con cariño que acompañen la paleta del día.',
+    traje: 'Traje',
+    dressCodeCodigo: 'Formal',
+    // regalos
+    regalos: 'Regalos',
+    copiar: 'Copiar',
+    // confirmación
+    confirmacion: 'Confirmá tu asistencia',
+    antesDel: 'antes del {fecha}',
+    confirmar: 'Confirmar',
+    noPodemos: 'No podemos ir',
+    pie: 'Invitación hecha por OESTACK',
   },
 }
 

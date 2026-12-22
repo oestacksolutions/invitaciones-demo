@@ -6,7 +6,7 @@
 // acuarela salvia, rosas blancas con eucalipto y cajitas verdes (salvia oscuro) superpuestas, con filetes finos dorados o salvia.
 //
 // REGLAS DE DISEÑO (las mismas de los otros temas):
-//   - Nada de texto encima de los recortes con alpha (ramos, sobre, lacre, cinta): el texto va en tarjetas, cajitas y polaroids
+//   - Nada de texto encima de los recortes con alpha (ramos, sobre, cinta): el texto va en tarjetas, cajitas y polaroids
 //     hechas en CSS. Excepciones: la leyenda manuscrita de la polaroid y la tarjeta "Save the date", que son piezas propias.
 //   - Los ramos y el moño (assets/mono.webp) son adornos sin texto (aria-hidden); máximo un ramo grande por sección.
 //   - Colores solo con variables de tema.css. Dorado y salvia, nunca para texto.
@@ -15,22 +15,21 @@
 // Posiciones en % del ANCHO del collage (también y, para que no dependa del alto): x e y = esquina superior izquierda,
 // ancho = ancho del objeto, rot = grados, z = capa. VALORES DE PARTIDA: se ajustan al armar la tapa.
 export const COLLAGE = {
-  acuarela: { x: -6, y: 0, ancho: 112, rot: 0, z: 0 }, // acuarela-salvia (sobre blanco, mix-blend-mode multiply) detrás del sobre
-  ramoEsquina: { x: -3, y: -1, ancho: 38, rot: 0, z: 4 }, // ramo-esquina-sup, arriba a la izquierda
-  sobreAbierto: { x: 17, y: 6, ancho: 62, rot: 0, z: 2 }, // sobre blanco abierto
-  tarjetaFecha: { x: 12, y: 30, ancho: 42, rot: -2, z: 3 }, // "Save the date" + fecha (CSS), asoma del sobre
-  lacre: { x: 35, y: 33, ancho: 9, rot: 0, z: 5 }, // lacre-dorado encima de la tarjeta, sin tapar la fecha
-  ramillete: { x: 62, y: 33, ancho: 34, rot: 4, z: 4 }, // rosas blancas al costado
-  polaroid: { x: 33, y: 66, ancho: 54, rot: 3, z: 3 }, // polaroid-marco con foto-abrazo detrás y la leyenda "te amo" en Caveat
-  cinta: { x: 52, y: 62, ancho: 20, rot: -8, z: 5 }, // cinta-washi arriba de la polaroid
-  tarjetaNombres: { x: 5, y: 92, ancho: 44, rot: 0, z: 2 }, // salvia oscuro: "Nos invitan a celebrar su casamiento", nombres con "&" y hora
+  acuarela: { x: -12, y: -4, ancho: 124, rot: 0, z: 0 }, // acuarela-salvia (sobre blanco, mix-blend-mode multiply) detrás del sobre
+  ramoEsquina: { x: -0.5, y: -1, ancho: 34, rot: 0, z: 4 }, // ramo-esquina-sup, pegado al borde izquierdo (su lado izquierdo es recto)
+  sobreAbierto: { x: 28, y: 8, ancho: 56, rot: 0, z: 2 }, // sobre blanco abierto; ya trae el lacre dorado en la punta de la solapa
+  tarjetaFecha: { x: 14, y: 46, ancho: 36, rot: -2, z: 5 }, // tarjeta blanca (CSS) "Save the date" + fecha, delante del sobre
+  ramillete: { x: 62, y: 61, ancho: 34, rot: 4, z: 4 }, // rosas blancas apoyadas en la esquina inferior derecha del sobre
+  polaroid: { x: 42, y: 76, ancho: 52, rot: 3, z: 3 }, // polaroid-marco con foto-abrazo y la leyenda "te amo" en Caveat
+  cinta: { x: 34, y: 76.5, ancho: 21, rot: -38, z: 6 }, // cinta-washi pegada cruzada en la esquina superior izquierda de la polaroid
+  tarjetaNombres: { x: 5, y: 100, ancho: 45, rot: -1, z: 4 }, // salvia oscuro: invitación, nombres con "&" y la hora
 }
 
 // Alto del collage en % del ancho (reserva el espacio antes de que carguen las imágenes)
-export const COLLAGE_ALTO = 160
+export const COLLAGE_ALTO = 172
 
 // Proporción (alto / ancho) de lo que se hace en CSS; los recortes usan DIMENSIONES
-export const ASPECTO = { tarjetaFecha: 0.72, polaroid: 1.2, tarjetaNombres: 1.45 }
+export const ASPECTO = { tarjetaFecha: 0.72, polaroid: 1.2, tarjetaNombres: 1.5 }
 // Ventana de la polaroid donde va la foto (en % del marco: izquierda, arriba, ancho, alto): hueco transparente de 528 x 528 desde (36, 36) en el marco de 600 x 720.
 export const VENTANA_POLAROID = { x: 6, y: 5, ancho: 88, alto: 73.33 }
 

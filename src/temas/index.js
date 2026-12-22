@@ -7,6 +7,7 @@ import editorial from './editorial/tema.js'
 import azulPolvo from './azul-polvo/tema.js'
 import celesteArcos from './celeste-arcos/tema.js'
 import encajeBordo from './encaje-bordo/tema.js'
+import salviaPolaroid from './salvia-polaroid/tema.js'
 
 export const categorias = {
   casamiento: 'Casamiento',
@@ -25,6 +26,7 @@ export const temas = {
   'azul-polvo': azulPolvo,
   'celeste-arcos': celesteArcos,
   'encaje-bordo': encajeBordo,
+  'salvia-polaroid': salviaPolaroid,
 }
 
 export const temasDeCategoria = (categoria) =>

@@ -1,0 +1,50 @@
+[data-tema="salvia-polaroid"] {
+  /* fondos */
+  --t-blanco: #ffffff;
+  --t-crema: #faf8f2; /* fondo de la invitación */
+  /* salvia: manchas de acuarela y bordes finos; NUNCA texto (2,6:1 sobre blanco) */
+  --t-salvia: #9aa67a;
+  /* salvia oscuro: fondo de las cajitas verdes. La crema sobre él da 4,8:1 (el #6f7d52 de partida daba 4,2:1 y no llegaba) */
+  --t-salvia-oscuro: #657349;
+  /* texto sobre blanco o crema: verde oliva muy oscuro (9,9:1 sobre blanco, 9,3:1 sobre crema) */
+  --t-texto-oliva: #3f4630;
+  /* texto sobre salvia oscuro: crema (4,8:1) */
+  --t-texto-claro: var(--t-crema);
+  /* dorado: solo adornos (lacre, filetes, monograma); nunca texto chico (2,4:1 sobre blanco) */
+  --t-dorado: #c2a45a;
+
+  /* dress code: 3 colores (la crema sobre el oliva oscuro da 5,9:1) */
+  --t-oliva-claro: #c8c48a;
+  --t-oliva: #9a9a4a;
+  --t-oliva-oscuro: #5f6420;
+
+  /* sombras: suaves, como papel apoyado. objeto = box-shadow (polaroids, tarjetas); recorte = drop-shadow (webp con alpha) */
+  --t-sombra-objeto: 0 8px 16px -6px color-mix(in srgb, black 26%, transparent), 0 2px 4px color-mix(in srgb, black 12%, transparent);
+  --t-sombra-recorte: drop-shadow(0 6px 8px color-mix(in srgb, black 22%, transparent));
+
+  /* giros típicos de las polaroids pegadas */
+  --t-giro-a: -4deg;
+  --t-giro-b: 3deg;
+
+  /* radios: casi rectos, como el papel */
+  --t-radio: 2px; /* cajitas y tarjetas */
+  --t-radio-boton: 2px;
+  --t-radio-circulo: 50%;
+
+  /* nombres que usan el contenedor y la capa de la portada */
+  --t-fondo: var(--t-crema);
+  --t-fondo-2: var(--t-blanco);
+  --t-texto: var(--t-texto-oliva);
+
+  /* Parisienne: títulos en caligrafía. Cormorant Garamond: nombres, mayúsculas espaciadas, fecha y números (cifras lining).
+     Caveat: escrito a mano (leyendas de polaroid y "Para {nombre}") */
+  --t-fuente-titulo: "Parisienne", "Snell Roundhand", "Apple Chancery", cursive;
+  --t-fuente-serif: "Cormorant Garamond", Georgia, serif;
+  --t-fuente-mano: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --t-fuente-texto: var(--t-fuente-serif);
+
+  font-family: var(--t-fuente-texto);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  color: var(--t-texto-oliva);
+}

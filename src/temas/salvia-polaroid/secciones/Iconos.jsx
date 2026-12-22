@@ -5,12 +5,10 @@ const Icono = ({ className = '', children }) => (
   </svg>
 )
 
-export const IconoMapa = (p) => (
+export const IconoPin = (p) => (
   <Icono {...p}>
-    <path d="M3 8 L12 5 L22 8 L31 5 V26 L22 29 L12 26 L3 29 Z" />
-    <path d="M12 5 V26 M22 8 V29" />
-    <path d="M17 11 C14 11 12.4 13 12.4 15 C12.4 18 17 22 17 22 C17 22 21.6 18 21.6 15 C21.6 13 20 11 17 11 Z" />
-    <circle cx="17" cy="15" r="1.4" />
+    <path d="M17 30 C17 30 7 20.5 7 13.5 C7 8 11.5 4 17 4 C22.5 4 27 8 27 13.5 C27 20.5 17 30 17 30 Z" />
+    <circle cx="17" cy="13.5" r="3.6" />
   </Icono>
 )
 export const IconoRegalo = (p) => (

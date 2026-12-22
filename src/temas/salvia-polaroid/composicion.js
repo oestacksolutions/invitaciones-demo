@@ -70,7 +70,7 @@ export const MARGEN_SOMBRA = { default: 40 }
 //     "te amo" en Caveat y cinta-washi; cajita salvia oscuro "Nos invitan a celebrar su casamiento", nombres grandes con "&" y la hora.
 //   Bienvenida: frase o versículo en una cajita salvia oscuro con el ramillete en una esquina.
 //   Lugar: tarjeta blanca con borde fino y el moño arriba; "Lugar" en Parisienne, nombre, dirección y ciudad; y un círculo
-//     salvia oscuro con ícono de mapa y "Tocá y mirá el recorrido", que abre el mapa.
+//     salvia oscuro con ícono de mapa y "Ver en Google Maps" (solo en la primera tarjeta; la segunda lleva un enlace "Cómo llegar ›").
 //   Dress code: cajita salvia oscuro "Paleta del casamiento" con 3 círculos (oliva claro, oliva, oliva oscuro) y el texto;
 //     tarjeta "Traje: formal". Sin íconos.
 //   Regalos: cajita salvia oscuro con ícono de regalo, alias y CBU con "Copiar".

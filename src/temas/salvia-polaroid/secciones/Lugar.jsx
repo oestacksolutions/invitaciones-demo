@@ -1,7 +1,7 @@
 import { linkCalendario } from '../../../logica/calendario.js'
 import Adorno from './Adorno.jsx'
-import { Flecha, IconoMapa } from './Iconos.jsx'
-import { IconoMapaTraza } from './IconosLinea.jsx'
+import { Flecha, IconoPin } from './Iconos.jsx'
+import { IconoPinTraza } from './IconosLinea.jsx'
 import Seccion from './Seccion.jsx'
 
 // Tarjeta blanca con borde fino y el moño arriba a la derecha; encimado abajo, el círculo salvia oscuro que abre el mapa
@@ -33,7 +33,7 @@ export default function Lugar({ evento, tema, funciones }) {
     <Seccion clase="sp-lugar" id="sp-lugar" funciones={funciones}>
       <h2 className="sp-solo-lector">{textos.lugar}</h2>
       {bloques.map(({ clave, lugar, hora }, i) => (
-        <div key={clave} className="sp-lugar__bloque">
+        <div key={clave} className={`sp-lugar__bloque${i === 0 ? '' : ' sp-lugar__bloque--sin-circulo'}`}>
           <div className="sp-lugar__tarjeta" data-aparece>
             <p className="sp-lugar__titulo" aria-hidden="true">
               {mismoLugar ? textos.lugar : textos[clave]}
@@ -47,13 +47,22 @@ export default function Lugar({ evento, tema, funciones }) {
                 {textos.agendar}
               </a>
             )}
+            {i > 0 && (
+              <a className="sp-lugar__llegar" href={lugar.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`Cómo llegar a ${lugar.lugar} en Google Maps (se abre en una pestaña nueva)`}>
+                {textos.comoLlegar}
+              </a>
+            )}
           </div>
           {i === 0 && <Adorno recorte="mono" assets={assets} clase="sp-adorno--mono" />}
-          <a className={`sp-lugar__mapa${animado ? ' sp-latido' : ''}`} data-aparece={animado ? '' : undefined} href={lugar.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`${textos.recorrido}: ${lugar.lugar} (se abre en una pestaña nueva)`}>
-            {animado ? <IconoMapaTraza /> : <IconoMapa />}
-            <span>{textos.recorrido}</span>
-          </a>
-          <Flecha className="sp-lugar__flecha" />
+          {i === 0 && (
+            <>
+              <a className={`sp-lugar__mapa${animado ? ' sp-latido' : ''}`} data-aparece={animado ? '' : undefined} href={lugar.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`Ver ${lugar.lugar} en Google Maps (se abre en una pestaña nueva)`}>
+                {animado ? <IconoPinTraza /> : <IconoPin />}
+                <span>{textos.verEnGoogleMaps}</span>
+              </a>
+              <Flecha className="sp-lugar__flecha" />
+            </>
+          )}
         </div>
       ))}
     </Seccion>

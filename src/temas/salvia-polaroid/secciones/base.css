@@ -380,15 +380,18 @@
   flex-direction: column;
   align-items: center;
   gap: 26px;
-  padding: 34px 0 30px;
+  margin-top: -10px; /* se mete en el aire de abajo de la sección anterior: queda más cerca sin tocar sus sombras */
+  padding: 4px 0 30px;
+  overflow: visible; /* el moño sale un poco por arriba de la tarjeta */
 }
 .sp-lugar__bloque {
   position: relative;
   container-type: inline-size;
   width: min(80%, 320px);
-  padding-bottom: 22cqw;
 }
 .sp-lugar__tarjeta {
+  /* el aire de abajo (donde apoya el círculo del mapa) va como margen de la tarjeta: en el padding del propio bloque, cqw se mediría contra la pantalla y en desktop crecía */
+  margin-bottom: 27.5cqw;
   padding: 12cqw 7cqw 20cqw;
   background-color: var(--t-blanco);
   border: 1px solid var(--t-salvia);
@@ -416,10 +419,29 @@
 .sp-lugar__hora {
   margin-top: 1.5cqw !important;
 }
+.sp-lugar__bloque--sin-circulo .sp-lugar__tarjeta {
+  margin-bottom: 0;
+  padding-bottom: 8cqw;
+}
+.sp-lugar__llegar {
+  display: inline-block;
+  margin-top: 3cqw;
+  color: var(--t-salvia-oscuro);
+  font-size: 4.2cqw;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.sp-lugar__llegar:focus-visible {
+  outline: 2px solid var(--t-salvia-oscuro);
+  outline-offset: 3px;
+}
 .sp-adorno--mono {
   --sp-w: 27cqw;
   --sp-rot: 12deg;
-  top: -9cqw;
+  top: -3cqw;
   right: -6cqw;
   z-index: 3;
 }

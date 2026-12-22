@@ -30,6 +30,8 @@ const tema = {
   ],
   Portada: lazy(() => import('./Portada.jsx')),
   Extras,
+  // Panel de los anfitriones (src/panel/README.md): adorno chico en el encabezado
+  panel: { adorno: buscar('glorieta'), adornoPos: 'encabezado' },
   secciones: {
     bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
     lugar: lazy(() => import('./secciones/Lugar.jsx')),

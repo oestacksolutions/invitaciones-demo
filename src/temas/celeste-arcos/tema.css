@@ -43,3 +43,47 @@
   background-image: url("./assets/papel-blanco.webp");
   background-size: 384px 384px;
 }
+
+/* ---- Panel de los anfitriones (src/panel/README.md): papel blanco, celeste cielo y azul oscuro en botones, esquinas suaves ---- */
+[data-tema="celeste-arcos"] {
+  --panel-fondo: var(--t-blanco);
+  --panel-fondo-imagen: url("./assets/papel-blanco.webp");
+  --panel-fondo-tamano: 384px 384px;
+  --panel-superficie: var(--t-blanco);
+  --panel-borde: var(--t-celeste);
+  --panel-borde-fuerte: var(--t-celeste-texto);
+  --panel-texto: var(--t-celeste-texto);
+  --panel-texto-suave: color-mix(in srgb, var(--t-celeste-texto) 82%, var(--t-blanco));
+  --panel-acento: var(--t-celeste-texto);
+  --panel-acento-texto: var(--t-blanco);
+  --panel-tabla-encabezado: var(--t-celeste-claro);
+  --panel-aviso-fondo: var(--t-celeste-claro);
+  --panel-aviso-borde: var(--t-celeste);
+  --panel-aviso-texto: var(--t-celeste-texto);
+  /* estados */
+  --panel-ok: #e0e8cd;
+  --panel-ok-texto: #34401a;
+  --panel-pendiente: #f3e8c0;
+  --panel-pendiente-texto: #5c4510;
+  --panel-no: #f2d9d9;
+  --panel-no-texto: #7a2828;
+  --panel-encabezado-fondo: var(--t-celeste-claro);
+  --panel-encabezado-texto: var(--t-celeste-texto);
+  --panel-encabezado-texto-suave: var(--t-celeste-texto);
+  --panel-encabezado-relleno: 16px 20px;
+  --panel-fuente-titulo: var(--t-fuente-nombres);
+  --panel-fuente-texto: var(--t-fuente-texto);
+  --panel-radio: 12px;
+  --panel-radio-boton: 6px;
+  --panel-radio-campo: 6px;
+  --panel-sombra: 0 2px 8px color-mix(in srgb, var(--t-celeste-texto) 14%, transparent);
+}
+.panel[data-tema="celeste-arcos"] h1 {
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+/* el recorte del adorno es opaco: con multiply se funde con el encabezado, como en la invitación */
+.panel[data-tema="celeste-arcos"] .panel__adorno {
+  mix-blend-mode: multiply;
+}

@@ -1,0 +1,560 @@
+/* Pro: pases, hospedaje, mesa, álbum, regalo en dinero, formulario de confirmación y sus efectos.
+   Colores solo con variables de tema.css. Las animaciones usan transform, opacity y stroke-dashoffset, y solo con .sp-anima. */
+
+/* ---- piezas comunes ---- */
+.sp-pro-icono {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 6px;
+  color: var(--t-salvia-oscuro);
+}
+.sp-pro-icono--claro {
+  color: var(--t-texto-claro);
+}
+.sp-pro-icono .sp-icono {
+  width: 38px;
+  height: 38px;
+  margin: 0;
+}
+.sp-aviso {
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+.sp-boton--oscuro {
+  background: var(--t-salvia-oscuro);
+  color: var(--t-texto-claro);
+}
+.sp-boton--oscuro:focus-visible {
+  outline-color: var(--t-salvia-oscuro);
+}
+
+/* campos sobre blanco */
+.sp-campo {
+  margin: 0 0 14px;
+  text-align: left;
+}
+.sp-campo > label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.sp-inp {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--t-salvia-oscuro);
+  border-radius: 0;
+  background: transparent;
+  color: var(--t-texto-oliva);
+  font-family: var(--t-fuente-serif);
+  font-size: 17px;
+  font-weight: 500;
+}
+textarea.sp-inp {
+  min-height: 84px;
+  padding: 8px 10px;
+  border: 1px solid var(--t-salvia-oscuro);
+  border-radius: var(--t-radio);
+  resize: vertical;
+}
+select.sp-inp {
+  appearance: none;
+  padding-right: 22px;
+}
+.sp-inp::placeholder {
+  color: var(--t-texto-oliva);
+  opacity: 0.8;
+}
+.sp-inp:focus-visible,
+.sp-chip:focus-visible {
+  outline: 2px solid var(--t-salvia-oscuro);
+  outline-offset: 2px;
+}
+.sp-inp[readonly] {
+  opacity: 0.85;
+}
+.sp-desplegable {
+  position: relative;
+  display: block;
+}
+.sp-desplegable::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--t-salvia-oscuro);
+  border-bottom: 1px solid var(--t-salvia-oscuro);
+  pointer-events: none;
+  rotate: 45deg;
+  translate: 0 -75%;
+}
+.sp-error {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.sp-error::before {
+  content: "• ";
+}
+
+/* ---- pases (después de la bienvenida) ---- */
+.sp-pases {
+  padding: 8px 22px 30px;
+}
+.sp-pases__tarjeta {
+  position: relative;
+  width: min(86%, 300px);
+  margin: 0 auto;
+  padding: 26px 20px 24px;
+  border: 1px solid var(--t-salvia);
+  border-radius: var(--t-radio);
+  background: var(--t-blanco);
+  box-shadow: var(--t-sombra-objeto);
+  rotate: 1.5deg;
+}
+.sp-pases__texto {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.sp-pases__cupo {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  margin: 12px auto 6px !important;
+  border: 1px solid var(--t-salvia-oscuro);
+  border-radius: var(--t-radio-circulo);
+  outline: 1px solid color-mix(in srgb, var(--t-salvia) 70%, transparent);
+  outline-offset: 4px;
+}
+.sp-pases__num {
+  color: var(--t-salvia-oscuro);
+  font-family: var(--t-fuente-serif);
+  font-size: 58px;
+  font-weight: 500;
+  line-height: 1;
+}
+.sp-pases__lugares {
+  font-family: var(--t-fuente-titulo);
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+/* ---- hospedaje ---- */
+.sp-hospedaje {
+  padding: 30px 22px;
+}
+.sp-caja--hospedaje {
+  padding: 32px 24px 26px;
+  rotate: -1deg;
+}
+.sp-caja--hospedaje .sp-texto-claro {
+  margin-bottom: 4px;
+}
+.sp-hospedaje__lista {
+  margin: 16px 0 0 !important;
+  padding: 0;
+  list-style: none;
+}
+.sp-hospedaje__lista li {
+  padding: 18px 0 20px;
+}
+.sp-hospedaje__lista li + li {
+  border-top: 1px solid color-mix(in srgb, var(--t-crema) 45%, transparent);
+}
+.sp-hospedaje__nombre {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.sp-hospedaje__distancia {
+  margin-top: 3px !important;
+  font-size: 15.5px;
+  font-style: italic;
+}
+.sp-hospedaje__nota {
+  margin: 6px auto 12px !important;
+  font-size: 16.5px;
+}
+.sp-hospedaje .sp-boton--chico {
+  min-width: 130px;
+  padding: 9px 20px;
+}
+
+/* ---- mesa ---- */
+.sp-mesa {
+  padding: 56px 22px 34px;
+}
+.sp-mesa__tarjeta {
+  position: relative;
+  padding: 44px 22px 26px;
+  border: 1px solid var(--t-salvia);
+  border-radius: var(--t-radio);
+  background: var(--t-blanco);
+  box-shadow: var(--t-sombra-objeto);
+  rotate: -1deg;
+}
+.sp-adorno--mono-mesa {
+  --sp-w: 82px;
+  --sp-rot: -4deg;
+  top: -38px;
+  left: 50%;
+  margin-left: -41px;
+  z-index: 2;
+}
+.sp-mesa__texto {
+  max-width: 270px;
+  margin: 8px auto 12px !important;
+}
+.sp-mesa__form {
+  max-width: 280px;
+  margin: 0 auto;
+}
+.sp-mesa__resultado {
+  min-height: 150px;
+  padding-top: 12px;
+}
+.sp-mesa__circulo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 118px;
+  height: 118px;
+  margin: 0 auto !important;
+  border: 1px solid var(--t-salvia-oscuro);
+  border-radius: var(--t-radio-circulo);
+  outline: 1px solid color-mix(in srgb, var(--t-salvia) 70%, transparent);
+  outline-offset: 4px;
+}
+.sp-mesa__circulo span {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.sp-mesa__num {
+  color: var(--t-salvia-oscuro);
+  font-family: var(--t-fuente-serif);
+  font-size: 60px;
+  font-weight: 500;
+  line-height: 1;
+}
+.sp-mesa__nombre {
+  font-family: var(--t-fuente-titulo);
+  font-size: 36px;
+  line-height: 1.2;
+}
+.sp-mesa__ubicacion {
+  margin-top: 16px !important;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.sp-mesa__aviso {
+  font-size: 16px;
+}
+
+/* ---- álbum ---- */
+.sp-album {
+  padding: 44px 22px 40px;
+}
+.sp-polaroid--album {
+  width: min(78%, 290px);
+  margin-top: 8px;
+  margin-bottom: 22px;
+  rotate: var(--t-giro-b);
+}
+.sp-polaroid__hueco {
+  position: absolute;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  background: var(--t-blanco);
+}
+.sp-album__qr {
+  display: block;
+  width: 94%;
+  height: auto;
+}
+.sp-album__texto {
+  max-width: 250px;
+  margin: 4px auto 6px !important;
+}
+.sp-album__enlace {
+  display: inline-block;
+  margin: 4px 0 6px;
+  color: var(--t-salvia-oscuro);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.sp-botones--album {
+  gap: 10px;
+}
+.sp-album .sp-boton--pildora {
+  min-width: 170px;
+  font-size: 13px;
+  padding: 11px 22px;
+}
+.sp-album__fotos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 16px 0 0 !important;
+  padding: 0;
+  list-style: none;
+}
+.sp-album__fotos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.sp-album .sp-aviso {
+  min-height: 1.3em;
+  margin-top: 10px !important;
+}
+
+/* ---- regalo en dinero (dentro de la cajita de Regalos, sobre salvia oscuro) ---- */
+.sp-dinero {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid color-mix(in srgb, var(--t-crema) 45%, transparent);
+}
+.sp-dinero .sp-campo {
+  margin: 0 0 10px;
+}
+.sp-dinero .sp-campo > label {
+  color: var(--t-texto-claro);
+}
+.sp-dinero .sp-inp {
+  border-bottom-color: var(--t-texto-claro);
+  color: var(--t-texto-claro);
+}
+.sp-dinero .sp-inp::placeholder {
+  color: var(--t-texto-claro);
+  opacity: 1;
+}
+.sp-dinero .sp-inp:focus-visible,
+.sp-dinero .sp-chip:focus-visible {
+  outline-color: var(--t-texto-claro);
+}
+.sp-dinero .sp-error {
+  color: var(--t-texto-claro);
+}
+.sp-dinero__montos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+.sp-chip {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--t-texto-claro);
+  border-radius: var(--t-radio-boton);
+  background: transparent;
+  color: var(--t-texto-claro);
+  font-family: var(--t-fuente-serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.sp-chip[aria-pressed="true"] {
+  background: var(--t-texto-claro);
+  color: var(--t-salvia-oscuro);
+}
+.sp-dinero > .sp-boton {
+  min-width: 0;
+  padding-right: 14px;
+  padding-left: 14px;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+}
+.sp-dinero .sp-aviso {
+  min-height: 1.3em;
+  margin-top: 10px !important;
+}
+
+/* ---- confirmación con formulario: tarjeta blanca dentro de la cajita salvia oscuro ---- */
+.sp-tarjeta-blanca {
+  position: relative;
+  margin: 18px 0 0;
+  padding: 22px 18px 20px;
+  border: 1px solid var(--t-salvia);
+  border-radius: var(--t-radio);
+  background: var(--t-blanco);
+  color: var(--t-texto-oliva);
+  text-align: center;
+}
+.sp-tarjeta-blanca > .sp-rsvp > p,
+.sp-dialogo .sp-aviso {
+  margin: 0 0 8px;
+}
+.sp-rsvp__reserva {
+  font-weight: 600;
+}
+.sp-form {
+  margin-top: 14px;
+}
+.sp-rsvp__opciones {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+.sp-rsvp__opciones legend {
+  margin-bottom: 4px;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.sp-rsvp__opciones label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+}
+.sp-rsvp__opciones input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--t-salvia-oscuro);
+}
+.sp-rsvp__respuesta {
+  margin: 4px 0 12px !important;
+  font-family: var(--t-fuente-titulo);
+  font-size: 30px;
+  line-height: 1.2;
+}
+.sp-tarjeta-blanca .sp-boton,
+.sp-dialogo .sp-boton {
+  min-width: 170px;
+  border-color: var(--t-salvia-oscuro);
+  color: var(--t-salvia-oscuro);
+}
+.sp-tarjeta-blanca .sp-boton--lleno,
+.sp-dialogo .sp-boton--lleno {
+  background: var(--t-salvia-oscuro);
+  color: var(--t-texto-claro);
+}
+.sp-tarjeta-blanca .sp-boton:focus-visible,
+.sp-dialogo .sp-boton:focus-visible {
+  outline-color: var(--t-salvia-oscuro);
+  box-shadow: 0 0 0 5px var(--t-blanco);
+}
+.sp-rsvp--resumen .sp-boton {
+  margin-top: 12px;
+}
+
+/* ---- ventana de la demo ---- */
+.sp-dialogo {
+  width: min(92vw, 380px);
+  max-height: 86vh;
+  padding: 24px 20px;
+  border: 1px solid var(--t-salvia-oscuro);
+  border-radius: var(--t-radio);
+  background: var(--t-crema);
+  color: var(--t-texto-oliva);
+  font-family: var(--t-fuente-serif);
+  font-size: 17px;
+  text-align: center;
+  overflow-y: auto;
+}
+.sp-dialogo::backdrop {
+  background: color-mix(in srgb, var(--t-texto-oliva) 65%, transparent);
+}
+.sp-dialogo .sp-titulo {
+  margin: 0 0 8px;
+}
+.sp-dialogo .sp-botones {
+  margin-top: 16px;
+}
+
+/* ---- efectos (solo con funciones.animaciones: .sp-anima; con movimiento reducido todo queda quieto) ---- */
+/* íconos finos: se dibujan al entrar y después laten muy suave */
+.sp-anima .sp-pro-icono[data-aparece="oculto"] .sp-traza,
+.sp-anima .sp-lugar__mapa[data-aparece="oculto"] .sp-traza {
+  stroke-dashoffset: 1;
+}
+.sp-anima .sp-pro-icono[data-aparece="visto"] .sp-traza,
+.sp-anima .sp-lugar__mapa[data-aparece="visto"] .sp-traza {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1500ms ease calc(var(--aparece-retraso, 0ms) + 300ms);
+}
+.sp-anima .sp-latido[data-aparece="visto"] .sp-icono {
+  animation: sp-latido 3600ms ease-in-out 2200ms infinite;
+}
+@keyframes sp-latido {
+  50% {
+    scale: 1.08;
+  }
+}
+/* el número de pases y de mesa entra con un pequeño rebote */
+.sp-anima .sp-pases__cupo[data-aparece="oculto"] {
+  opacity: 0;
+  scale: 0.4;
+}
+.sp-anima .sp-pases__cupo[data-aparece="visto"],
+.sp-anima .sp-mesa__circulo {
+  animation: sp-rebote 800ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes sp-rebote {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+/* tarjetas de Pro: caída corta con giro que se corrige (las rotaciones de reposo van por la propiedad rotate, como en Premium) */
+.sp-anima .sp-pases__tarjeta[data-aparece="oculto"],
+.sp-anima .sp-mesa__tarjeta[data-aparece="oculto"],
+.sp-anima .sp-caja--hospedaje[data-aparece="oculto"] {
+  opacity: 0;
+  translate: 0 -22px;
+  rotate: -4deg;
+}
+.sp-anima .sp-pases__tarjeta[data-aparece="visto"],
+.sp-anima .sp-mesa__tarjeta[data-aparece="visto"],
+.sp-anima .sp-caja--hospedaje[data-aparece="visto"] {
+  transition:
+    opacity 600ms ease var(--aparece-retraso, 0ms),
+    translate 800ms cubic-bezier(0.3, 1.25, 0.5, 1) var(--aparece-retraso, 0ms),
+    rotate 800ms cubic-bezier(0.3, 1.25, 0.5, 1) var(--aparece-retraso, 0ms);
+}
+.sp-anima .sp-hospedaje__lista li[data-aparece="oculto"] {
+  opacity: 0;
+  translate: 0 14px;
+}
+.sp-anima .sp-hospedaje__lista li[data-aparece="visto"] {
+  transition:
+    opacity 600ms ease calc(300ms + var(--aparece-retraso, 0ms)),
+    translate 700ms ease calc(300ms + var(--aparece-retraso, 0ms));
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-anima .sp-latido[data-aparece="visto"] .sp-icono,
+  .sp-anima .sp-pases__cupo[data-aparece="visto"],
+  .sp-anima .sp-mesa__circulo {
+    animation: none;
+  }
+}

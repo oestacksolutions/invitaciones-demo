@@ -1,5 +1,6 @@
 import Adorno from './Adorno.jsx'
 import Collage from './Collage.jsx'
+import Pases from './Pases.jsx'
 import Seccion from './Seccion.jsx'
 
 // Tapa (collage) y, debajo, la frase o el versículo en una cajita salvia oscuro con el ramillete en la esquina.
@@ -18,6 +19,7 @@ export default function Bienvenida({ evento, tema, funciones }) {
           <p className="sp-cita">{evento.versiculoCita ?? textos.versiculoCita}</p>
         </div>
       </Seccion>
+      {funciones?.invitadoPersonal && <Pases evento={evento} tema={tema} funciones={funciones} />}
     </>
   )
 }

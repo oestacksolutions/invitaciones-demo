@@ -394,3 +394,121 @@
     transition: opacity var(--sp-fundido) ease !important;
   }
 }
+
+/* ---- Pro: "Con tu nombre" (sobre atado con dos cintas y el moño; "Para {nombre}" escrito a mano) ---- */
+.sp-pro-atado {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.sp-pro-cinta {
+  position: absolute;
+  display: block;
+  background:
+    linear-gradient(90deg, transparent 18%, color-mix(in srgb, var(--t-dorado) 40%, transparent) 18% 22%, transparent 22% 78%, color-mix(in srgb, var(--t-dorado) 40%, transparent) 78% 82%, transparent 82%),
+    var(--t-crema);
+  border: 1px solid color-mix(in srgb, var(--t-dorado) 55%, transparent);
+  box-shadow: 0 1px 3px color-mix(in srgb, black 28%, transparent);
+}
+.sp-pro-cinta--v {
+  top: 0;
+  left: 50%;
+  width: 5%;
+  height: 67%;
+  margin-left: -2.5%;
+}
+.sp-pro-cinta--h {
+  top: 66%;
+  right: 0;
+  left: 0;
+  height: 8.5%;
+  margin-top: -4.25%;
+  /* el degradado de la vertical, girado a horizontal */
+  background:
+    linear-gradient(180deg, transparent 18%, color-mix(in srgb, var(--t-dorado) 40%, transparent) 18% 22%, transparent 22% 78%, color-mix(in srgb, var(--t-dorado) 40%, transparent) 78% 82%, transparent 82%),
+    var(--t-crema);
+}
+.sp-pro-mono {
+  position: absolute;
+  top: 64%;
+  left: 50%;
+  width: 25%;
+  margin-top: -9.5%;
+  margin-left: -12.5%;
+}
+.sp-pro-para {
+  position: absolute;
+  z-index: 1;
+  top: 88.5%;
+  right: 4%;
+  left: 4%;
+  display: block;
+  text-align: center;
+}
+.sp-pro-escribe {
+  display: inline-block;
+  font-family: var(--t-fuente-mano);
+  font-size: 5.4cqw;
+  font-weight: 500;
+  line-height: 1.1;
+  clip-path: inset(0 100% 0 0);
+  animation: sp-escribe 1800ms ease-in-out 500ms both;
+}
+@keyframes sp-escribe {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% -4% -20% 0);
+  }
+}
+.sp-portada--desatando .sp-portada__escena {
+  animation-play-state: paused;
+}
+/* al tocar (0-0,6 s): los lazos se abren y el moño se achica girando y se funde; las cintas se deslizan hacia afuera; el nombre se funde */
+.sp-portada--desatando .sp-pro-mono {
+  animation: sp-desata 650ms ease-in both;
+}
+@keyframes sp-desata {
+  35% {
+    scale: 1.22 0.92;
+    rotate: -8deg;
+    opacity: 1;
+  }
+  100% {
+    scale: 0.2;
+    rotate: 40deg;
+    opacity: 0;
+  }
+}
+.sp-portada--desatando .sp-pro-cinta--v {
+  animation: sp-cinta-arriba 550ms ease-in 100ms both;
+}
+.sp-portada--desatando .sp-pro-cinta--h {
+  animation: sp-cinta-lado 550ms ease-in 100ms both;
+}
+@keyframes sp-cinta-arriba {
+  to {
+    translate: 0 -45%;
+    opacity: 0;
+  }
+}
+@keyframes sp-cinta-lado {
+  to {
+    translate: 45% 0;
+    opacity: 0;
+  }
+}
+.sp-portada--desatando .sp-pro-escribe {
+  animation: sp-sale-chico 400ms ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-pro-escribe {
+    clip-path: none;
+    animation: none !important;
+  }
+}
+.sp-portada--desatando .sp-portada__tocar {
+  animation: sp-sale-chico 400ms ease both;
+}

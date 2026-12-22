@@ -114,3 +114,44 @@ export const IconoCelularNo = (p) => (
     <path d="M5 29 L29 5" {...L} />
   </Icono>
 )
+
+// Íconos de Pro (pases, hospedaje, mesa y las versiones con trazo del regalo y del mapa del lugar)
+export const IconoPase = (p) => (
+  <Icono {...p}>
+    <path d="M4 9 H30 V14 C27.5 14 27.5 20 30 20 V25 H4 V20 C6.5 20 6.5 14 4 14 Z" {...L} />
+    <path d="M22 9 V25" strokeDasharray="1.5 2.2" />
+    <path d="M10 17 H17" {...L} />
+  </Icono>
+)
+export const IconoValija = (p) => (
+  <Icono {...p}>
+    <rect x="5" y="11" width="24" height="17" rx="2" {...L} />
+    <path d="M12 11 V7 H22 V11" {...L} />
+    <path d="M5 18 H29" {...L} />
+    <path d="M17 16 V20" {...L} />
+  </Icono>
+)
+export const IconoMesa = (p) => (
+  <Icono {...p}>
+    <ellipse cx="17" cy="14" rx="12" ry="5" {...L} />
+    <path d="M17 19 V29 M11 29 H23" {...L} />
+    <circle cx="11" cy="14" r="1.6" {...L} />
+    <circle cx="23" cy="14" r="1.6" {...L} />
+  </Icono>
+)
+export const IconoRegaloTraza = (p) => (
+  <Icono {...p}>
+    <rect x="5" y="14" width="24" height="15" rx="1" {...L} />
+    <rect x="3.5" y="10" width="27" height="4" rx="1" {...L} />
+    <path d="M17 10 V29" {...L} />
+    <path d="M17 10 C13 10 9.5 8.5 11 6 C13 4 16 7 17 10 C18 7 21 4 23 6 C24.5 8.5 21 10 17 10 Z" {...L} />
+  </Icono>
+)
+export const IconoMapaTraza = (p) => (
+  <Icono {...p}>
+    <path d="M3 8 L12 5 L22 8 L31 5 V26 L22 29 L12 26 L3 29 Z" {...L} />
+    <path d="M12 5 V26 M22 8 V29" {...L} />
+    <path d="M17 11 C14 11 12.4 13 12.4 15 C12.4 18 17 22 17 22 C17 22 21.6 18 21.6 15 C21.6 13 20 11 17 11 Z" {...L} />
+    <circle cx="17" cy="15" r="1.4" {...L} />
+  </Icono>
+)

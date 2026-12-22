@@ -48,3 +48,59 @@
   font-variant-numeric: lining-nums;
   color: var(--t-texto-oliva);
 }
+
+/* ---- Panel de los anfitriones (src/panel/README.md): papel blanco, encabezado salvia oscuro con texto crema y botones de salvia como los de la invitación ---- */
+[data-tema="salvia-polaroid"] {
+  --panel-fondo: var(--t-crema);
+  --panel-fondo-imagen: url("./assets/papel-blanco.webp");
+  --panel-fondo-tamano: 384px 384px;
+  --panel-superficie: var(--t-blanco);
+  --panel-borde: color-mix(in srgb, var(--t-salvia) 55%, var(--t-blanco));
+  --panel-borde-fuerte: var(--t-salvia-oscuro);
+  --panel-texto: var(--t-texto-oliva);
+  --panel-texto-suave: color-mix(in srgb, var(--t-texto-oliva) 84%, var(--t-crema));
+  --panel-acento: var(--t-salvia-oscuro);
+  --panel-acento-texto: var(--t-texto-claro);
+  --panel-tabla-encabezado: color-mix(in srgb, var(--t-salvia) 20%, var(--t-blanco));
+  --panel-aviso-fondo: color-mix(in srgb, var(--t-dorado) 16%, var(--t-blanco));
+  --panel-aviso-borde: var(--t-dorado);
+  --panel-aviso-texto: var(--t-texto-oliva);
+  /* estados */
+  --panel-ok: #dde8d0;
+  --panel-ok-texto: #2f4020;
+  --panel-pendiente: #f3e5bd;
+  --panel-pendiente-texto: #5c4410;
+  --panel-no: #f1d9d4;
+  --panel-no-texto: #7a2a20;
+  --panel-encabezado-fondo: var(--t-salvia-oscuro);
+  --panel-encabezado-texto: var(--t-texto-claro);
+  --panel-encabezado-texto-suave: var(--t-texto-claro);
+  --panel-encabezado-relleno: 16px 20px;
+  --panel-fuente-titulo: var(--t-fuente-titulo);
+  --panel-fuente-texto: var(--t-fuente-texto);
+  --panel-radio: 2px;
+  --panel-radio-boton: 2px;
+  --panel-radio-campo: 2px;
+  --panel-sombra: 0 2px 8px color-mix(in srgb, var(--t-texto-oliva) 14%, transparent);
+}
+.panel[data-tema="salvia-polaroid"] h1 {
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+/* encabezado oscuro: los botones de acento se invierten para leerse sobre él */
+.panel[data-tema="salvia-polaroid"] .panel__cabecera .panel__btn {
+  background: var(--t-texto-claro);
+  border-color: var(--t-texto-claro);
+  color: var(--t-texto-oliva);
+}
+.panel[data-tema="salvia-polaroid"] .panel__cabecera .panel__btn--suave {
+  background: transparent;
+  border-color: var(--t-texto-claro);
+  color: var(--t-texto-claro);
+}
+.panel[data-tema="salvia-polaroid"] .panel__cabecera .panel__btn:hover {
+  background: color-mix(in srgb, var(--t-texto-claro) 86%, var(--t-texto-oliva));
+  border-color: color-mix(in srgb, var(--t-texto-claro) 86%, var(--t-texto-oliva));
+  color: var(--t-texto-oliva);
+}

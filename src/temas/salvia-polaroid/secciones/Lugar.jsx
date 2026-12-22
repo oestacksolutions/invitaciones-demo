@@ -1,6 +1,7 @@
 import { linkCalendario } from '../../../logica/calendario.js'
 import Adorno from './Adorno.jsx'
 import { Flecha, IconoMapa } from './Iconos.jsx'
+import { IconoMapaTraza } from './IconosLinea.jsx'
 import Seccion from './Seccion.jsx'
 
 // Tarjeta blanca con borde fino y el moño arriba a la derecha; encimado abajo, el círculo salvia oscuro que abre el mapa
@@ -19,6 +20,7 @@ export default function Lugar({ evento, tema, funciones }) {
         lugar: [recepcion.lugar, recepcion.direccion, recepcion.localidad].filter(Boolean).join(', '),
       })
     : null
+  const animado = Boolean(funciones?.iconosAnimados)
   const mismoLugar = ceremonia.lugar === recepcion.lugar
   const bloques = mismoLugar
     ? [{ clave: 'ubicacion', lugar: recepcion }]
@@ -47,8 +49,8 @@ export default function Lugar({ evento, tema, funciones }) {
             )}
           </div>
           {i === 0 && <Adorno recorte="mono" assets={assets} clase="sp-adorno--mono" />}
-          <a className="sp-lugar__mapa" href={lugar.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`${textos.recorrido}: ${lugar.lugar} (se abre en una pestaña nueva)`}>
-            <IconoMapa />
+          <a className={`sp-lugar__mapa${animado ? ' sp-latido' : ''}`} data-aparece={animado ? '' : undefined} href={lugar.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`${textos.recorrido}: ${lugar.lugar} (se abre en una pestaña nueva)`}>
+            {animado ? <IconoMapaTraza /> : <IconoMapa />}
             <span>{textos.recorrido}</span>
           </a>
           <Flecha className="sp-lugar__flecha" />

@@ -1,6 +1,7 @@
 import { fechaDiaMes, fechaLarga } from '../../../logica/fechas.js'
 import { linkWhatsapp } from '../../../logica/whatsapp.js'
 import Adorno from './Adorno.jsx'
+import FormularioRsvp from './FormularioRsvp.jsx'
 import Monograma from './Monograma.jsx'
 import Seccion from './Seccion.jsx'
 
@@ -20,15 +21,23 @@ export default function Confirmacion({ evento, tema, funciones }) {
       <Seccion clase="sp-confirmacion" id="sp-confirmacion" funciones={funciones}>
         <div className="sp-caja sp-caja--confirmacion" data-aparece>
           <h2 className="sp-titulo-claro">{textos.confirmacion}</h2>
-          <p className="sp-texto-claro">{textos.antesDel.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>
-          <div className="sp-botones">
-            <a className="sp-boton sp-boton--lleno" href={confirmar} {...externo}>
-              {textos.confirmar}
-            </a>
-            <a className="sp-boton" href={rechazar} {...externo}>
-              {textos.noPodemos}
-            </a>
-          </div>
+          {funciones?.formulario ? (
+            <div className="sp-tarjeta-blanca sp-confirmacion__form">
+              <FormularioRsvp evento={evento} tema={tema} />
+            </div>
+          ) : (
+            <>
+              <p className="sp-texto-claro">{textos.antesDel.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>
+              <div className="sp-botones">
+                <a className="sp-boton sp-boton--lleno" href={confirmar} {...externo}>
+                  {textos.confirmar}
+                </a>
+                <a className="sp-boton" href={rechazar} {...externo}>
+                  {textos.noPodemos}
+                </a>
+              </div>
+            </>
+          )}
           <Adorno recorte="ramoPie" assets={assets} clase="sp-adorno--pie" />
         </div>
       </Seccion>

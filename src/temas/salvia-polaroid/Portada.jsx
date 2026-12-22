@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { APERTURA_PREMIUM, APERTURA_SIMPLE, LACRE_EN_ABIERTO, LACRE_EN_CERRADO } from './composicion.js'
+import { APERTURA_PREMIUM, APERTURA_PRO, APERTURA_SIMPLE, LACRE_EN_ABIERTO, LACRE_EN_CERRADO } from './composicion.js'
+import { Recorte } from './secciones/Adorno.jsx'
 import Collage from './secciones/Collage.jsx'
 import Monograma from './secciones/Monograma.jsx'
 import './Portada.css'
@@ -11,17 +12,21 @@ import './Portada.css'
 //   Espacio o deslizar hacia arriba (~3,6 s): el lacre brilla y viaja a la punta de la solapa, el sobre cerrado se funde en el abierto, la
 //   tarjeta "Save the date" sube de adentro, la escena se reacomoda a la tapa (el sobre vuelve a su lugar), la polaroid cae girando, la cinta se
 //   estira y la tarjeta de nombres se desliza. Termina en la tapa idéntica a la de Estándar. Con prefers-reduced-motion: fundido de 600 ms.
+// - Pro (además funciones.invitadoPersonal) "Con tu nombre": el sobre viene atado con dos cintas y el moño sobre el lacre, y en el frente "Para {nombre}" (o "Para vos")
+//   se escribe a mano al cargar. Al tocar el moño se desata y las cintas se van (0,6 s) y sigue la secuencia de Premium (total 4,2 s).
 // Antes de empezar se miden (una vez) las posiciones del sobre, la tarjeta, el lacre y la acuarela para que cada pieza llegue exacta a su lugar;
 // la animación en sí es solo CSS (transform, opacity y filter).
 const SALTO_DESLIZAR = 40 // px para contar como deslizamiento
 const px = (n) => `${n.toFixed(2)}px`
 
-export default function Portada({ evento, tema, funciones, onAbierta, onGesto }) {
+export default function Portada({ evento, tema, funciones, onAbierta, onGesto, invitado }) {
   const [abriendo, setAbriendo] = useState(false)
+  const [desatando, setDesatando] = useState(false) // Pro: el moño se desata antes de seguir con la apertura de Premium
   const [medidas, setMedidas] = useState(null)
   const yaTocada = useRef(false) // bloquea dobles toques aunque todavía no se haya redibujado
   const inicio = useRef(null)
   const timer = useRef(0)
+  const previa = useRef(0)
   const raiz = useRef(null)
   const capa = useRef(null)
   const cerrado = useRef(null)
@@ -31,9 +36,17 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
   const [a, b] = evento.nombres
   const iniciales = evento.iniciales ?? [a?.[0], b?.[0]]
   const animada = Boolean(funciones?.portadaAnimada)
+  const pro = animada && Boolean(funciones?.invitadoPersonal)
+  const destinatario = invitado?.nombre ?? textos.paraVos
   const reducido = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
-  useEffect(() => () => clearTimeout(timer.current), [])
+  useEffect(
+    () => () => {
+      clearTimeout(timer.current)
+      clearTimeout(previa.current)
+    },
+    [],
+  )
 
   // posiciones del sobre, la tarjeta, el lacre y la acuarela: de dónde salen (portada) y adónde llegan (tapa)
   const medir = () => {
@@ -89,6 +102,13 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
     onGesto?.() // dentro del gesto: acá arranca la música
     const animar = animada && !reducido()
     if (animar) setMedidas(medir())
+    if (animar && pro) {
+      // Pro: primero se desata el moño (el sobre queda quieto, ya medido) y después sigue la apertura de Premium
+      setDesatando(true)
+      previa.current = setTimeout(() => setAbriendo(true), APERTURA_PRO.previa)
+      timer.current = setTimeout(onAbierta, APERTURA_PRO.total)
+      return
+    }
     setAbriendo(true)
     timer.current = setTimeout(onAbierta, animar ? APERTURA_PREMIUM.total : APERTURA_SIMPLE.fundido)
   }
@@ -109,7 +129,7 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
     } else if (Math.hypot(dx, dy) > SALTO_DESLIZAR) abrir()
   }
 
-  const clases = ['sp-portada', animada ? 'sp-portada--animada' : abriendo && 'sp-portada--fundido', animada && abriendo && 'sp-portada--abriendo'].filter(Boolean).join(' ')
+  const clases = ['sp-portada', animada ? 'sp-portada--animada' : abriendo && 'sp-portada--fundido', pro && 'sp-portada--pro', pro && desatando && 'sp-portada--desatando', animada && abriendo && 'sp-portada--abriendo'].filter(Boolean).join(' ')
 
   return (
     <button
@@ -117,7 +137,7 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
       type="button"
       className={clases}
       style={{ '--sp-fundido': `${APERTURA_SIMPLE.fundido}ms`, ...medidas }}
-      aria-label={textos.abrirEtiqueta.replace('{nombres}', `${a} y ${b}`)}
+      aria-label={textos.abrirEtiqueta.replace('{nombres}', `${a} y ${b}`) + (pro ? `. ${textos.para} ${destinatario}` : '')}
       onClick={abrir}
       onTouchStart={alEmpezarToque}
       onTouchEnd={alTerminarToque}
@@ -151,6 +171,20 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
                 style={{ left: `${(LACRE_EN_CERRADO.x - LACRE_EN_CERRADO.ancho / 2) * 100}%`, top: `${LACRE_EN_CERRADO.y * 100}%`, marginTop: `${(-LACRE_EN_CERRADO.ancho / 2) * (258 / 260) * 100}%`, width: `${LACRE_EN_CERRADO.ancho * 100}%` }}
                 decoding="async"
               />
+            )}
+            {pro && (
+              <span className="sp-pro-atado" aria-hidden="true">
+                <i className="sp-pro-cinta sp-pro-cinta--v" />
+                <i className="sp-pro-cinta sp-pro-cinta--h" />
+                <span className="sp-pro-mono">
+                  <Recorte recorte="mono" assets={assets} />
+                </span>
+                <span className="sp-pro-para">
+                  <span className="sp-pro-escribe">
+                    {textos.para} {destinatario}
+                  </span>
+                </span>
+              </span>
             )}
           </span>
         )}

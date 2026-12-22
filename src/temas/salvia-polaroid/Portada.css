@@ -28,13 +28,12 @@
 /* la acuarela se mezcla con el papel blanco (multiply) detrás del centro */
 .sp-portada__acuarela {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: calc(50% - 63cqw);
+  left: calc(50% - 75cqw);
   width: 150cqw;
   max-width: none;
   height: auto;
   mix-blend-mode: multiply;
-  translate: -50% -52%;
   pointer-events: none;
 }
 .sp-portada__ramo {
@@ -78,11 +77,16 @@
   font-weight: 500;
   line-height: 1.3;
 }
-.sp-portada__sobre {
+.sp-portada__escena {
   position: relative;
   display: block;
   width: 74cqw;
   margin: 8cqw 0 7cqw;
+}
+.sp-portada__sobre {
+  position: relative;
+  display: block;
+  width: 100%;
 }
 .sp-portada__sobre-img {
   position: relative;
@@ -114,5 +118,279 @@
 @media (prefers-reduced-motion: reduce) {
   .sp-portada--fundido {
     transition-duration: var(--sp-fundido) !important;
+  }
+}
+
+/* ---- Premium y Pro: "El sobre se abre" (solo transform, opacity y filter, con las propiedades individuales translate/rotate/scale) ---- */
+.sp-portada--animada {
+  container-type: size; /* cqh: por si hace falta la altura de la pantalla */
+}
+.sp-portada--animada .sp-portada__ramo--sup {
+  top: -1cqw;
+  left: -0.5cqw;
+  width: 34cqw; /* igual que el ramo de la tapa (COLLAGE.ramoEsquina), así se cambia uno por otro sin saltos */
+}
+.sp-portada__piezas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: block;
+  pointer-events: none;
+}
+.sp-portada__piezas .sp-collage {
+  background: none;
+}
+.sp-portada__lacre {
+  position: absolute;
+  z-index: 3;
+  height: auto;
+  filter: drop-shadow(0 2px 2px color-mix(in srgb, black 25%, transparent));
+}
+.sp-portada--animada .sp-portada__escena {
+  animation: sp-flota 4.6s ease-in-out infinite alternate;
+}
+@keyframes sp-flota {
+  from {
+    translate: 0 -3px;
+  }
+  to {
+    translate: 0 3px;
+  }
+}
+.sp-portada--abriendo .sp-portada__escena {
+  animation-play-state: paused; /* se queda donde estaba: las medidas ya lo tienen en cuenta */
+}
+
+/* antes de tocar las piezas de la tapa esperan sin verse (animación en pausa con opacidad 0 por el fill-mode) */
+.sp-sale,
+.sp-sale .sp-obj__sombra {
+  animation-play-state: paused;
+}
+.sp-portada--abriendo .sp-sale,
+.sp-portada--abriendo .sp-sale .sp-obj__sombra {
+  animation-play-state: running;
+}
+
+/* 0-0,4 s: "Tocá para abrir" se va; el lacre brilla */
+.sp-portada--abriendo .sp-portada__tocar {
+  animation: sp-sale-chico 400ms ease both;
+}
+@keyframes sp-sale-chico {
+  to {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+.sp-portada--abriendo .sp-portada__lacre {
+  animation:
+    sp-lacre-brilla 600ms ease-in-out both,
+    sp-lacre-viaja 2300ms 300ms both;
+}
+@keyframes sp-lacre-brilla {
+  50% {
+    filter: brightness(1.7) drop-shadow(0 0 6px color-mix(in srgb, var(--t-dorado) 80%, white));
+  }
+}
+/* sube con la solapa hasta la punta (0,3-1 s), espera y se va con el sobre a su lugar de la tapa (1,6-2,6 s) */
+@keyframes sp-lacre-viaja {
+  0% {
+    translate: 0 0;
+    scale: 1;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  30%,
+  55% {
+    translate: var(--sp-l1x) var(--sp-l1y);
+    scale: var(--sp-l1s);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.25, 1);
+  }
+  99% {
+    translate: var(--sp-l2x) var(--sp-l2y);
+    scale: var(--sp-l2s);
+    opacity: 1;
+  }
+  100% {
+    translate: var(--sp-l2x) var(--sp-l2y);
+    scale: var(--sp-l2s);
+    opacity: 0; /* debajo está el lacre del sobre abierto, en el mismo lugar */
+  }
+}
+
+/* el sobre cerrado se funde (0,3-1 s) mientras el abierto lo reemplaza con la solapa subiendo */
+.sp-portada--abriendo .sp-portada__sobre {
+  animation: sp-cerrado-va 700ms ease-in 300ms both;
+}
+@keyframes sp-cerrado-va {
+  to {
+    opacity: 0;
+    scale: 1 1.04;
+  }
+}
+.sp-sale.sp-obj--sobreAbierto {
+  animation: sp-sobre-abre 2300ms 300ms both paused;
+}
+@keyframes sp-sobre-abre {
+  0% {
+    translate: var(--sp-dx) var(--sp-dy);
+    scale: var(--sp-s0) calc(var(--sp-s0) * 0.82);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  30%,
+  55% {
+    translate: var(--sp-dx) var(--sp-dy);
+    scale: var(--sp-s0) var(--sp-s0);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.25, 1);
+  }
+  100% {
+    translate: 0 0;
+    scale: 1 1;
+    opacity: 1;
+  }
+}
+/* la tarjeta sube desde adentro (1-1,6 s) y acompaña al sobre hasta su lugar */
+.sp-sale.sp-obj--tarjetaFecha {
+  animation: sp-fecha-sube 2300ms 300ms both paused;
+}
+@keyframes sp-fecha-sube {
+  0%,
+  30% {
+    translate: var(--sp-fx) calc(var(--sp-fy) + 6cqw);
+    scale: calc(var(--sp-s0) * 0.9);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  55% {
+    translate: var(--sp-fx) calc(var(--sp-fy) - 7cqw);
+    scale: var(--sp-s0);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.25, 1);
+  }
+  100% {
+    translate: 0 0;
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+/* la escena se reacomoda a la tapa: se van el monograma y los textos (1-1,6 s) y los ramos de la portada (1,4-2,2 s); la acuarela se acomoda */
+.sp-portada--abriendo .sp-monograma--portada,
+.sp-portada--abriendo .sp-portada__querido,
+.sp-portada--abriendo .sp-portada__texto {
+  animation: sp-sale-chico 600ms ease 1000ms both;
+}
+.sp-portada--abriendo .sp-portada__ramo {
+  animation: sp-sale-chico 800ms ease 1400ms both;
+}
+.sp-portada--abriendo .sp-portada__acuarela {
+  animation: sp-acuarela-baja 1100ms ease-in-out 1500ms both;
+}
+@keyframes sp-acuarela-baja {
+  to {
+    translate: var(--sp-ax) var(--sp-ay);
+    scale: var(--sp-as);
+  }
+}
+.sp-sale.sp-obj--ramoEsquina {
+  animation: sp-aparece 800ms ease 1700ms both paused;
+}
+@keyframes sp-aparece {
+  from {
+    opacity: 0;
+  }
+}
+/* el ramillete crece desde donde se apoya (2,1-2,9 s) */
+.sp-sale.sp-obj--ramillete {
+  transform-origin: 75% 70%;
+  animation: sp-crece 800ms cubic-bezier(0.3, 1.3, 0.5, 1) 2100ms both paused;
+}
+@keyframes sp-crece {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+/* la polaroid cae girando y se apoya (1,9-2,9 s); la cinta se estira como si la pegaran (2,9-3,4 s) */
+.sp-sale.sp-obj--polaroid {
+  animation: sp-polaroid-cae 1000ms ease-in 1900ms both paused;
+}
+.sp-sale.sp-obj--polaroid .sp-obj__sombra {
+  animation: sp-sombra 1000ms ease-in-out 1900ms both paused;
+}
+@keyframes sp-polaroid-cae {
+  0% {
+    translate: 4cqw -40cqw;
+    rotate: -30deg;
+    scale: 1.12;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  72% {
+    translate: 0 1.5cqw;
+    rotate: 4deg;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes sp-sombra {
+  0%,
+  70% {
+    scale: 1.3;
+    opacity: 0.35;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+.sp-sale.sp-obj--cinta {
+  transform-origin: 0 50%;
+  animation: sp-cinta 500ms ease-out 2900ms both paused;
+}
+@keyframes sp-cinta {
+  from {
+    scale: 0 1;
+    opacity: 0.4;
+  }
+}
+/* la tarjeta de nombres se desliza desde abajo y se apoya (2,9-3,6 s) */
+.sp-sale.sp-obj--tarjetaNombres {
+  animation: sp-nombres-entra 700ms cubic-bezier(0.25, 0.9, 0.35, 1) 2900ms both paused;
+}
+@keyframes sp-nombres-entra {
+  from {
+    translate: 0 30cqw;
+    opacity: 0;
+  }
+}
+
+/* movimiento reducido: sin flotado ni vuelos; se muestra la portada y se funde (600 ms) */
+@media (prefers-reduced-motion: reduce) {
+  .sp-portada--animada .sp-portada__piezas {
+    display: none;
+  }
+  .sp-portada--animada .sp-portada__escena,
+  .sp-portada--animada .sp-portada__tocar,
+  .sp-portada--animada .sp-portada__lacre {
+    animation: none !important;
+  }
+  .sp-portada--animada .sp-portada__lacre {
+    display: none;
+  }
+  .sp-portada--abriendo {
+    opacity: 0;
+    transition: opacity var(--sp-fundido) ease !important;
   }
 }

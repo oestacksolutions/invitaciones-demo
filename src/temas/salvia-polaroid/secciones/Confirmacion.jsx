@@ -2,11 +2,12 @@ import { fechaDiaMes, fechaLarga } from '../../../logica/fechas.js'
 import { linkWhatsapp } from '../../../logica/whatsapp.js'
 import Adorno from './Adorno.jsx'
 import Monograma from './Monograma.jsx'
+import Seccion from './Seccion.jsx'
 
 const externo = { target: '_blank', rel: 'noopener noreferrer' }
 
 // Confirmación: cajita salvia oscuro con los dos botones de WhatsApp y el ramo-pie apoyado sobre su borde de abajo; y el pie
-export default function Confirmacion({ evento, tema }) {
+export default function Confirmacion({ evento, tema, funciones }) {
   const { textos, assets } = tema
   const [a, b] = evento.nombres
   const pareja = `${a} y ${b}`
@@ -16,8 +17,8 @@ export default function Confirmacion({ evento, tema }) {
 
   return (
     <>
-      <section className="sp-s sp-confirmacion" id="sp-confirmacion">
-        <div className="sp-caja sp-caja--confirmacion">
+      <Seccion clase="sp-confirmacion" id="sp-confirmacion" funciones={funciones}>
+        <div className="sp-caja sp-caja--confirmacion" data-aparece>
           <h2 className="sp-titulo-claro">{textos.confirmacion}</h2>
           <p className="sp-texto-claro">{textos.antesDel.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>
           <div className="sp-botones">
@@ -30,11 +31,11 @@ export default function Confirmacion({ evento, tema }) {
           </div>
           <Adorno recorte="ramoPie" assets={assets} clase="sp-adorno--pie" />
         </div>
-      </section>
-      <footer className="sp-pie">
+      </Seccion>
+      <Seccion como="footer" base="sp-pie" funciones={funciones}>
         <Monograma iniciales={iniciales} clase="sp-monograma--chico" />
         <p>{textos.pie}</p>
-      </footer>
+      </Seccion>
     </>
   )
 }

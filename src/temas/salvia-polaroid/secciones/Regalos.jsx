@@ -1,9 +1,10 @@
 import { useCopiar } from '../../../comun/useCopiar.js'
 import Adorno from './Adorno.jsx'
 import { IconoRegalo } from './Iconos.jsx'
+import Seccion from './Seccion.jsx'
 
 // Regalos: cajita salvia oscuro con el ícono, el texto, el alias y el CBU (con "Copiar"); el ramillete apoyado en una esquina
-export default function Regalos({ evento, tema }) {
+export default function Regalos({ evento, tema, funciones }) {
   const { aviso, copiar } = useCopiar()
   const { textos, assets } = tema
   const datos = [
@@ -12,8 +13,8 @@ export default function Regalos({ evento, tema }) {
   ].filter(([, valor]) => valor)
 
   return (
-    <section className="sp-s sp-regalos" id="sp-regalos">
-      <div className="sp-caja sp-caja--regalos">
+    <Seccion clase="sp-regalos" id="sp-regalos" funciones={funciones}>
+      <div className="sp-caja sp-caja--regalos" data-aparece>
         <Adorno recorte="ramillete" assets={assets} clase="sp-adorno--ramillete-der" />
         <IconoRegalo className="sp-icono--claro" />
         <h2 className="sp-titulo-claro">{textos.regalos}</h2>
@@ -33,6 +34,6 @@ export default function Regalos({ evento, tema }) {
           {aviso && (aviso.ok ? `${aviso.clave} copiado al portapapeles` : 'No se pudo copiar. Copialo a mano.')}
         </span>
       </div>
-    </section>
+    </Seccion>
   )
 }

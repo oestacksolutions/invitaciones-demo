@@ -99,5 +99,10 @@ export const ORDEN = {
 
 // Tiempos de las portadas, en milisegundos desde el toque (valores de partida)
 export const APERTURA_SIMPLE = { fundido: 600 } // Estándar (y Premium/Pro con prefers-reduced-motion)
-export const APERTURA_PREMIUM = { total: 3600 } // "El sobre se abre"
+export const APERTURA_PREMIUM = { total: 3600 } // "El sobre se abre": lacre y sobre (0-1 s), tarjeta (1-1,6 s), el sobre vuelve a su lugar (1,6-2,6 s), polaroid, cinta y nombres (1,9-3,6 s)
+
+// Dónde está el lacre horneado en cada sobre (fracción del ancho y del alto del recorte; ancho = diámetro / ancho del recorte).
+// La portada Premium dibuja un lacre aparte encima del sobre cerrado, lo hace viajar hasta la punta de la solapa y lo cambia por el del sobre abierto.
+export const LACRE_EN_CERRADO = { x: 0.4987, y: 0.6593, ancho: 0.208 }
+export const LACRE_EN_ABIERTO = { x: 0.498, y: 0.1276, ancho: 0.284 }
 export const APERTURA_PRO = { total: 4200, previa: 600 } // "Con tu nombre": el nudo se desata (previa) y sigue la de Premium

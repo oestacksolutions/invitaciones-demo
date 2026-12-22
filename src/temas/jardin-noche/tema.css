@@ -43,3 +43,47 @@
   background: transparent;
   overflow-x: clip; /* las rosas asoman de las tarjetas sin generar scroll */
 }
+
+/* ---- Panel de los anfitriones (src/panel/README.md): noche de jardín con velo sobre la foto, detalles dorados, encabezado verde botella ---- */
+[data-tema="jardin-noche"] {
+  --panel-fondo: var(--t-noche);
+  --panel-fondo-imagen: linear-gradient(color-mix(in srgb, var(--t-noche) 84%, transparent), color-mix(in srgb, var(--t-noche) 84%, transparent)), url("./assets/fondo.webp");
+  --panel-fondo-tamano: auto, cover;
+  --panel-superficie: var(--t-noche-2);
+  --panel-borde: color-mix(in srgb, var(--t-luz) 18%, var(--t-noche-2));
+  --panel-borde-fuerte: color-mix(in srgb, var(--t-luz) 55%, var(--t-noche-2));
+  --panel-texto: var(--t-luz);
+  --panel-texto-suave: color-mix(in srgb, var(--t-luz) 74%, var(--t-noche-2));
+  --panel-acento: var(--t-dorado);
+  --panel-acento-texto: var(--t-noche);
+  --panel-tabla-encabezado: color-mix(in srgb, var(--t-luz) 8%, var(--t-noche-2));
+  --panel-aviso-fondo: #2c2716;
+  --panel-aviso-borde: color-mix(in srgb, var(--t-dorado) 55%, transparent);
+  --panel-aviso-texto: #f0e3bd;
+  /* estados: verde botella / ámbar / bordó, sobre fondo oscuro */
+  --panel-ok: #234a35;
+  --panel-ok-texto: #d8f0df;
+  --panel-pendiente: #4a3d1a;
+  --panel-pendiente-texto: #f3e2b0;
+  --panel-no: #5a1f2b;
+  --panel-no-texto: #f7d9de;
+  --panel-encabezado-fondo: var(--t-paleta-2);
+  --panel-encabezado-texto: var(--t-luz);
+  --panel-encabezado-texto-suave: color-mix(in srgb, var(--t-luz) 84%, var(--t-paleta-2));
+  --panel-encabezado-relleno: 16px 20px;
+  --panel-fuente-titulo: var(--t-fuente-script);
+  --panel-fuente-texto: var(--t-fuente-texto);
+  --panel-radio: 6px;
+  --panel-radio-boton: 4px;
+  --panel-radio-campo: 4px;
+  --panel-sombra: 0 2px 10px color-mix(in srgb, black 40%, transparent);
+}
+/* campos nativos (selectores, números) oscuros para que el texto se lea sobre las superficies oscuras */
+.panel[data-tema="jardin-noche"] {
+  color-scheme: dark;
+}
+.panel[data-tema="jardin-noche"] h1 {
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.1;
+}

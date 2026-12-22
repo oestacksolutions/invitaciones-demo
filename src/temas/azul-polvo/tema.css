@@ -32,3 +32,47 @@
   background-image: linear-gradient(color-mix(in srgb, var(--t-blanco) 72%, transparent), color-mix(in srgb, var(--t-blanco) 72%, transparent)), url("./assets/papel-acuarela.webp");
   background-size: 512px 512px;
 }
+
+/* ---- Panel de los anfitriones (src/panel/README.md): papel de acuarela, azul pizarra en botones y celeste empolvado en el encabezado ---- */
+[data-tema="azul-polvo"] {
+  --panel-fondo: var(--t-blanco);
+  --panel-fondo-imagen: linear-gradient(color-mix(in srgb, var(--t-blanco) 72%, transparent), color-mix(in srgb, var(--t-blanco) 72%, transparent)), url("./assets/papel-acuarela.webp");
+  --panel-fondo-tamano: auto, 512px 512px;
+  --panel-superficie: var(--t-blanco);
+  --panel-borde: color-mix(in srgb, var(--t-celeste) 70%, var(--t-blanco));
+  --panel-borde-fuerte: var(--t-pizarra);
+  --panel-texto: var(--t-texto);
+  --panel-texto-suave: var(--t-texto-suave);
+  --panel-acento: var(--t-pizarra);
+  --panel-acento-texto: var(--t-blanco);
+  --panel-tabla-encabezado: color-mix(in srgb, var(--t-celeste) 30%, var(--t-blanco));
+  --panel-aviso-fondo: color-mix(in srgb, var(--t-celeste) 25%, var(--t-blanco));
+  --panel-aviso-borde: var(--t-azul-polvo);
+  --panel-aviso-texto: var(--t-texto);
+  /* estados */
+  --panel-ok: #dce8dc;
+  --panel-ok-texto: #2a4630;
+  --panel-pendiente: #f1e5c2;
+  --panel-pendiente-texto: #5a4410;
+  --panel-no: #f2dcdc;
+  --panel-no-texto: #7e2a2a;
+  --panel-encabezado-fondo: color-mix(in srgb, var(--t-celeste) 32%, var(--t-blanco));
+  --panel-encabezado-texto: var(--t-azul-polvo);
+  --panel-encabezado-texto-suave: var(--t-texto-suave);
+  --panel-encabezado-relleno: 16px 20px;
+  --panel-fuente-titulo: var(--t-fuente-nombres);
+  --panel-fuente-texto: var(--t-fuente-texto);
+  --panel-radio: 6px;
+  --panel-radio-boton: 4px;
+  --panel-radio-campo: 4px;
+  --panel-sombra: 0 2px 8px color-mix(in srgb, var(--t-azul-polvo) 16%, transparent);
+}
+.panel[data-tema="azul-polvo"] h1 {
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+/* el recorte del adorno es opaco: con multiply se funde con el encabezado, como en la invitación */
+.panel[data-tema="azul-polvo"] .panel__adorno {
+  mix-blend-mode: multiply;
+}

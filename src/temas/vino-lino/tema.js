@@ -43,6 +43,8 @@ const tema = {
     precargarImagenes(['sobre-fondo', 'sobre-frente', 'sobre-solapa', 'sello', 'portada'].map((n) => tema.assets[n]))
   },
   Extras,
+  // Panel de los anfitriones (src/panel/README.md): adorno chico en el encabezado
+  panel: { adorno: buscar('sello'), adornoPos: 'encabezado' },
   secciones: {
     bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
     cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),

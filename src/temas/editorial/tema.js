@@ -40,6 +40,8 @@ const tema = {
     document.head.appendChild(link)
   },
   Extras,
+  // Panel de los anfitriones (src/panel/README.md): adorno chico en el encabezado
+  panel: { adorno: buscar('anillo'), adornoPos: 'encabezado' },
   secciones: {
     bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
     cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),

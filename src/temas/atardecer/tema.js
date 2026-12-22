@@ -43,6 +43,8 @@ const tema = {
     precargarImagenes([tema.assets['lienzo-izq'], tema.assets['lienzo-der'], tema.assets.pareja])
   },
   Extras,
+  // Panel de los anfitriones (src/panel/README.md): adorno chico en el encabezado
+  panel: { adorno: buscar('anillos'), adornoPos: 'encabezado' },
   secciones: {
     bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
     cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),

@@ -32,3 +32,43 @@
   background: var(--t-crema) url("./assets/lino.webp") top center / 460px;
   overflow-x: clip;
 }
+
+/* ---- Panel de los anfitriones (src/panel/README.md): lino, bordó como acento y caligrafía en el título ---- */
+[data-tema="vino-lino"] {
+  --panel-fondo: var(--t-crema);
+  --panel-fondo-imagen: url("./assets/lino.webp");
+  --panel-fondo-tamano: 460px;
+  --panel-superficie: var(--t-claro);
+  --panel-borde: var(--t-paleta-1);
+  --panel-borde-fuerte: var(--t-bordo);
+  --panel-texto: var(--t-tinta);
+  --panel-texto-suave: var(--t-tinta-suave);
+  --panel-acento: var(--t-bordo);
+  --panel-acento-texto: var(--t-claro);
+  --panel-tabla-encabezado: var(--t-lino);
+  --panel-aviso-fondo: color-mix(in srgb, var(--t-luz-calida) 22%, var(--t-claro));
+  --panel-aviso-borde: var(--t-paleta-3);
+  --panel-aviso-texto: var(--t-tinta);
+  /* estados */
+  --panel-ok: #dce5cf;
+  --panel-ok-texto: #2d4120;
+  --panel-pendiente: #f2e1b9;
+  --panel-pendiente-texto: #5d4410;
+  --panel-no: #efd5d8;
+  --panel-no-texto: #6e1122;
+  --panel-encabezado-fondo: var(--t-lino);
+  --panel-encabezado-texto: var(--t-bordo-oscuro);
+  --panel-encabezado-texto-suave: var(--t-tinta);
+  --panel-encabezado-relleno: 16px 20px;
+  --panel-fuente-titulo: var(--t-fuente-script);
+  --panel-fuente-texto: var(--t-fuente-texto);
+  --panel-radio: 4px;
+  --panel-radio-boton: 3px;
+  --panel-radio-campo: 3px;
+  --panel-sombra: 0 2px 8px color-mix(in srgb, var(--t-bordo-oscuro) 12%, transparent);
+}
+.panel[data-tema="vino-lino"] h1 {
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.1;
+}

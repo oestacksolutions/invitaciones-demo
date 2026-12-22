@@ -1,2 +1,587 @@
-/* Estilos comunes de las secciones de "Salvia y polaroid". Todo va dentro de [data-tema="salvia-polaroid"] o con prefijo sp-.
-   Todavía vacío: la tarjeta se construye en las tareas siguientes. */
+/* Estilos comunes de las secciones de "Salvia y polaroid" (Estándar). Colores solo con variables de tema.css. */
+.sp-s,
+.sp-pie,
+.sp-tapa {
+  font-family: var(--t-fuente-serif);
+  font-size: 17px;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--t-texto-oliva);
+  overflow-wrap: anywhere;
+}
+.sp-s {
+  position: relative;
+  overflow: clip; /* los recortes salen un poco del margen sin generar scroll horizontal */
+  padding: 26px 22px;
+  background-color: var(--t-blanco);
+  background-image: url("../assets/papel-blanco.webp");
+  background-size: 384px 384px;
+}
+.sp-s :where(p, h1, h2, h3, ul) {
+  margin: 0;
+}
+.sp-solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sp-pendiente {
+  min-height: 140px;
+}
+.sp-titulo {
+  font-family: var(--t-fuente-titulo);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+.sp-titulo-claro {
+  font-family: var(--t-fuente-titulo);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.sp-texto-claro {
+  margin-top: 10px !important;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.sp-nota {
+  margin-top: 10px !important;
+  font-size: 15px;
+  font-style: italic;
+}
+.sp-icono {
+  display: block;
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 4px;
+}
+.sp-icono--claro {
+  color: var(--t-texto-claro);
+}
+
+/* ---- botones ---- */
+.sp-boton {
+  display: inline-block;
+  min-width: 190px;
+  padding: 12px 24px;
+  border: 1px solid var(--t-texto-claro);
+  border-radius: var(--t-radio-boton);
+  background: transparent;
+  color: var(--t-texto-claro);
+  font-family: var(--t-fuente-serif);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.sp-boton--lleno {
+  background: var(--t-texto-claro);
+  color: var(--t-salvia-oscuro);
+}
+.sp-boton--chico {
+  min-width: 0;
+  padding: 6px 18px;
+  font-size: 12.5px;
+}
+.sp-boton:focus-visible,
+.sp-lugar__mapa:focus-visible {
+  outline: 2px solid var(--t-texto-claro);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--t-salvia-oscuro);
+}
+.sp-botones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* ---- cajitas salvia oscuro con filete crema ---- */
+.sp-caja {
+  position: relative;
+  padding: 30px 26px;
+  border-radius: var(--t-radio);
+  background-color: var(--t-salvia-oscuro);
+  box-shadow: var(--t-sombra-objeto);
+  color: var(--t-texto-claro);
+  text-align: center;
+}
+.sp-caja::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid color-mix(in srgb, var(--t-crema) 65%, transparent);
+  pointer-events: none;
+}
+
+/* ---- monograma en arco (SVG) ---- */
+.sp-monograma {
+  position: relative;
+  display: block;
+  width: 56px;
+  aspect-ratio: 2 / 3;
+}
+.sp-monograma svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--t-dorado);
+}
+.sp-monograma rect {
+  stroke-width: 0.9;
+  vector-effect: non-scaling-stroke;
+}
+.sp-monograma .sp-monograma__interior {
+  stroke-width: 0.5;
+  opacity: 0.8;
+}
+.sp-monograma__letras {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--t-fuente-serif);
+  font-size: calc(var(--sp-mono, 56px) * 0.42);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--t-texto-oliva);
+}
+.sp-monograma__letras i {
+  display: block;
+  width: 1px;
+  height: 0.8em;
+  background: var(--t-dorado);
+  opacity: 0.7;
+}
+.sp-monograma--portada {
+  --sp-mono: 17cqw;
+}
+
+/* ---- tapa: collage ---- */
+.sp-tapa {
+  background-color: var(--t-blanco);
+  overflow: hidden;
+}
+.sp-collage {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 100 / 172; /* COLLAGE_ALTO de composicion.js */
+  overflow: hidden;
+  background-color: var(--t-blanco);
+  background-image: url("../assets/papel-blanco.webp");
+  background-size: 384px 384px;
+}
+.sp-acuarela {
+  position: absolute;
+  z-index: 0;
+  max-width: none;
+  height: auto;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.sp-obj {
+  position: absolute;
+  display: block;
+  margin: 0;
+  transform: rotate(var(--sp-rot, 0deg));
+}
+.sp-obj__img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sp-obj__img--sola {
+  filter: var(--t-sombra-recorte);
+}
+.sp-obj__sombra {
+  position: absolute;
+  z-index: 0;
+  height: auto;
+  pointer-events: none;
+}
+.sp-obj--ramoEsquina {
+  transform: none;
+}
+/* tarjeta blanca "Save the date" (sombra por filtro, borde fino) */
+.sp-tarjeta-fecha {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2cqw;
+  aspect-ratio: 1 / var(--sp-aspecto-fecha);
+  background: var(--t-blanco);
+  border: 1px solid color-mix(in srgb, var(--t-salvia) 80%, transparent);
+  box-shadow: var(--t-sombra-objeto);
+}
+.sp-tarjeta-fecha::after {
+  content: "";
+  position: absolute;
+  inset: 1.6cqw;
+  border: 1px solid color-mix(in srgb, var(--t-salvia) 45%, transparent);
+  pointer-events: none;
+}
+.sp-fecha__titulo {
+  font-family: var(--t-fuente-titulo);
+  font-size: 6.2cqw;
+  line-height: 1.1;
+}
+.sp-fecha__dia {
+  font-size: 4cqw;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+}
+/* polaroid: la foto va dentro del hueco del marco (debajo del papel); la leyenda en el borde blanco de abajo */
+.sp-polaroid__foto {
+  position: absolute;
+  z-index: 0;
+  object-fit: cover;
+}
+.sp-polaroid__leyenda {
+  position: absolute;
+  top: 78.3%;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-family: var(--t-fuente-mano);
+  font-size: 7cqw;
+  line-height: 1;
+}
+.sp-obj--polaroid .sp-obj__img {
+  filter: none;
+}
+/* la cinta es crema semitransparente: un borde de sombra fino para que se lea sobre el blanco */
+.sp-obj--cinta .sp-obj__img {
+  filter: drop-shadow(0 1px 1.5px color-mix(in srgb, black 35%, transparent));
+}
+/* tarjeta de nombres: salvia oscuro, filete crema */
+.sp-nombres__cuerpo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / var(--sp-aspecto-nombres);
+  padding: 4cqw 3cqw;
+  background-color: var(--t-salvia-oscuro);
+  box-shadow: var(--t-sombra-objeto);
+  color: var(--t-texto-claro);
+  text-align: center;
+}
+.sp-nombres__cuerpo::after {
+  content: "";
+  position: absolute;
+  inset: 2cqw;
+  border: 1px solid color-mix(in srgb, var(--t-crema) 65%, transparent);
+  pointer-events: none;
+}
+.sp-nombres__texto {
+  max-width: 88%;
+  margin: 0 0 4cqw;
+  font-size: 3.1cqw;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.sp-nombres {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-weight: 500;
+}
+.sp-nombres__a,
+.sp-nombres__b {
+  font-family: var(--t-fuente-serif);
+  font-size: 8.6cqw;
+  font-weight: 500;
+  line-height: 1.05;
+  overflow-wrap: normal;
+}
+.sp-nombres__y {
+  font-family: var(--t-fuente-titulo);
+  font-size: 8cqw;
+  line-height: 1.1;
+}
+.sp-nombres__hora {
+  margin: 4cqw 0 0;
+  font-size: 3.2cqw;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ---- adornos de sección (recortes sin texto, con sombra) ---- */
+.sp-adorno {
+  position: absolute;
+  display: block;
+  width: var(--sp-w, 40%);
+  transform: rotate(var(--sp-rot, 0deg));
+  pointer-events: none;
+}
+.sp-adorno .sp-obj__sombra {
+  z-index: -1;
+}
+
+/* ---- bienvenida ---- */
+.sp-bienvenida {
+  padding: 34px 22px 28px;
+}
+.sp-caja--frase {
+  padding: 46px 28px 32px;
+}
+.sp-frase {
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.sp-cita {
+  margin-top: 12px !important;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.sp-adorno--ramillete-sup {
+  --sp-w: 46%;
+  --sp-rot: -6deg;
+  top: -28px;
+  left: -8%;
+  z-index: 2;
+}
+
+/* ---- lugar ---- */
+.sp-lugar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  padding: 34px 0 30px;
+}
+.sp-lugar__bloque {
+  position: relative;
+  container-type: inline-size;
+  width: min(80%, 320px);
+  padding-bottom: 22cqw;
+}
+.sp-lugar__tarjeta {
+  padding: 12cqw 7cqw 20cqw;
+  background-color: var(--t-blanco);
+  border: 1px solid var(--t-salvia);
+  border-radius: var(--t-radio);
+  box-shadow: var(--t-sombra-objeto);
+}
+.sp-lugar__titulo {
+  margin: 0 0 4cqw;
+  font-family: var(--t-fuente-titulo);
+  font-size: 13cqw;
+  line-height: 1.1;
+}
+.sp-lugar__nombre,
+.sp-lugar__direccion,
+.sp-lugar__hora {
+  font-size: 5cqw;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.sp-lugar__direccion {
+  font-weight: 500;
+}
+.sp-lugar__hora {
+  margin-top: 1.5cqw !important;
+}
+.sp-adorno--mono {
+  --sp-w: 27cqw;
+  --sp-rot: 12deg;
+  top: -9cqw;
+  right: -6cqw;
+  z-index: 3;
+}
+.sp-lugar__mapa {
+  position: absolute;
+  bottom: 0;
+  left: -7cqw;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  width: 38cqw;
+  aspect-ratio: 1;
+  padding: 0 4.5cqw;
+  border-radius: var(--t-radio-circulo);
+  background-color: var(--t-salvia-oscuro);
+  box-shadow: var(--t-sombra-objeto);
+  color: var(--t-texto-claro);
+  font-size: 3.6cqw;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.sp-lugar__mapa .sp-icono {
+  width: 10cqw;
+  height: 10cqw;
+  margin: 0;
+}
+.sp-lugar__flecha {
+  position: absolute;
+  bottom: 3cqw;
+  left: 34cqw;
+  z-index: 2;
+  width: 24cqw;
+  height: auto;
+  color: var(--t-salvia);
+  pointer-events: none;
+}
+
+/* ---- dress code ---- */
+.sp-dresscode {
+  padding: 30px 22px;
+}
+.sp-paleta {
+  position: relative;
+  padding: 26px 0 22px;
+}
+.sp-caja--paleta {
+  margin-left: 24%;
+  padding: 30px 22px 28px 54px;
+}
+.sp-circulos {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0 4px !important;
+  padding: 0;
+  list-style: none;
+}
+.sp-circulo {
+  display: block;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--t-radio-circulo);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--t-crema) 70%, transparent);
+}
+.sp-caja--paleta .sp-texto-claro {
+  font-size: 17px;
+}
+.sp-caja--traje {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 38%;
+  padding: 18px 10px 16px;
+  rotate: -3deg;
+}
+.sp-caja--traje .sp-titulo-claro {
+  font-size: 30px;
+}
+.sp-caja--traje::after {
+  inset: 5px;
+}
+.sp-traje__codigo {
+  margin-top: 6px !important;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ---- regalos ---- */
+.sp-regalos {
+  padding: 40px 22px 26px;
+}
+.sp-caja--regalos {
+  padding: 42px 26px 30px;
+}
+.sp-caja--regalos .sp-icono {
+  width: 38px;
+  height: 38px;
+}
+.sp-adorno--ramillete-der {
+  --sp-w: 44%;
+  --sp-rot: 7deg;
+  top: -34px;
+  right: -9%;
+  z-index: 2;
+}
+.sp-dato {
+  margin-top: 16px;
+}
+.sp-dato__nombre {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.sp-dato__valor {
+  margin: 2px 0 8px !important;
+  font-size: 19px;
+  letter-spacing: 0.03em;
+}
+
+/* ---- confirmación ---- */
+.sp-confirmacion {
+  padding: 34px 22px 72px;
+  overflow: visible;
+}
+.sp-caja--confirmacion {
+  padding: 32px 22px 70px;
+}
+.sp-adorno--pie {
+  --sp-w: 92%;
+  --sp-rot: 0deg;
+  bottom: -62px;
+  left: 4%;
+  z-index: 2;
+}
+
+/* ---- pie ---- */
+.sp-pie {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 28px 30px;
+  background-color: var(--t-blanco);
+  background-image: url("../assets/papel-blanco.webp");
+  background-size: 384px 384px;
+}
+.sp-pie p {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+.sp-monograma--chico {
+  --sp-mono: 38px;
+  width: 38px;
+}

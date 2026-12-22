@@ -7,15 +7,15 @@ acuarela salvia, rosas blancas con eucalipto y cajitas verdes superpuestas (salv
 Parisienne; nombres, textos en mayúsculas espaciadas, fecha y números en Cormorant Garamond (cifras lining); y Caveat para lo
 escrito a mano (leyendas de polaroid, "Para {nombre}").
 
-**Estado:** solo la base (estructura, variables, fuentes, plano en `composicion.js` y lista de imágenes). Los assets están en `assets/` (`acuarela-salvia.webp` falta pegar). Las portadas y las
-secciones son provisorias (`Portada.jsx` abre al tocar; las secciones muestran nada). El tema todavía **no está registrado** en
-`src/temas/index.js`. El plano está en `composicion.js`.
+**Estado:** plan Estándar hecho (portada simple, tapa en collage, bienvenida, lugar, dress code, regalos, confirmación y pie) y
+tema registrado en `src/temas/index.js`. Premium y Pro todavía muestran solo el título de sus secciones nuevas
+(`secciones/Pendientes.jsx`) y usan la portada simple. El plano está en `composicion.js`.
 
 ## Estructura
 
 - `tema.js`: contrato del tema (id, fuentes, portada, secciones, assets, paleta de dress code, textos).
 - `tema.css`: variables `--t-*` bajo `[data-tema="salvia-polaroid"]`. Es el único lugar con colores en hexadecimal.
-- `secciones/base.css`: estilos comunes de las secciones (vacío por ahora).
+- `secciones/base.css`: estilos de las secciones, la tapa y las cajitas.
 - `composicion.js`: collage de la tapa, adornos de sección, estructura por plan y tiempos de las portadas.
 - `assets/`: recortes, fotos y fondos (ver `assets/README.md`).
 
@@ -37,7 +37,7 @@ polaroid: `--t-giro-a` (-4°) y `--t-giro-b` (3°). Radios: `--t-radio`, `--t-ra
 
 ## Portadas
 
-- **Estándar:** portada simple: "Querido invitado", sobre blanco cerrado con lacre dorado, monograma en arco dorado fino (SVG/CSS),
+- **Estándar (hecha):** portada simple: "Querido invitado", sobre blanco cerrado con lacre dorado, monograma en arco dorado fino (SVG/CSS),
   acuarela y ramos en dos esquinas; "Tocá para abrir". Se funde (600 ms).
 - **Premium:** "El sobre se abre": el sobre blanco se abre y la tapa sale de adentro.
 - **Pro:** "Con tu nombre": sobre atado con el moño de cinta (`mono.webp`) y "Para {nombre}" en Caveat (o "Con amor" sin código).

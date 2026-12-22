@@ -33,7 +33,7 @@ export function Recorte({ recorte, assets, children, diferida = false }) {
 export default function Adorno({ recorte, assets, clase = '' }) {
   if (!assets[recorte]) return null
   return (
-    <span className={`sp-adorno ${clase}`} aria-hidden="true">
+    <span className={`sp-adorno ${clase}`} data-aparece aria-hidden="true">
       <Recorte recorte={recorte} assets={assets} diferida />
     </span>
   )

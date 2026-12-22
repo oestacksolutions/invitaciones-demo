@@ -2,6 +2,7 @@ import { lazy } from 'react'
 import Extras from './Extras.jsx'
 import './tema.css'
 import './secciones/base.css'
+import './secciones/premium.css'
 
 // Imágenes del tema (en assets/, ver assets/README.md). Si un archivo no existe queda en null y no se muestra.
 const archivos = import.meta.glob('./assets/*.{jpg,jpeg,webp,png}', { eager: true, query: '?url', import: 'default' })
@@ -20,7 +21,7 @@ const RECORTES = ['ramoEsquinaSup', 'ramoEsquinaInf', 'ramillete', 'ramoPie', 's
 const IMAGENES = [...RECORTES, ...RECORTES.map((n) => `${n}Sombra`), 'fotoAbrazo', 'fotoBeso', 'acuarelaSalvia', 'papelBlanco']
 const ARCHIVO = (n) => n.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)
 
-// Secciones de Premium y Pro todavía sin diseñar: muestran solo el título (secciones/Pendientes.jsx)
+// Secciones de Pro todavía sin diseñar: muestran solo el título (secciones/Pendientes.jsx)
 const pendiente = (nombre) => lazy(() => import('./secciones/Pendientes.jsx').then((m) => ({ default: m[nombre] })))
 
 const tema = {
@@ -39,9 +40,9 @@ const tema = {
     dresscode: lazy(() => import('./secciones/Dresscode.jsx')),
     regalos: lazy(() => import('./secciones/Regalos.jsx')),
     confirmacion: lazy(() => import('./secciones/Confirmacion.jsx')),
-    cuentaRegresiva: pendiente('CuentaRegresiva'),
-    programa: pendiente('Programa'),
-    historia: pendiente('Historia'),
+    cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),
+    programa: lazy(() => import('./secciones/Programa.jsx')),
+    historia: lazy(() => import('./secciones/Historia.jsx')),
     hospedaje: pendiente('Hospedaje'),
     mesa: pendiente('Mesa'),
     album: pendiente('Album'),
@@ -91,6 +92,25 @@ const tema = {
     confirmar: 'Confirmar',
     noPodemos: 'No podemos ir',
     pie: 'Invitación hecha por OESTACK',
+    // Premium: cuenta regresiva, programa, historia, playlist, calendario y manual del invitado
+    cuentaFrase: 'Cada segundo, más cerca de nuestro sí',
+    cuentaLlego: '¡Llegó el día!',
+    programa: 'Nuestro día',
+    historia: 'Nuestra historia',
+    historiaTexto: 'Nos conocimos sin buscarnos y, desde entonces, cada día juntos fue una razón más para decir que sí.',
+    playlist: 'Nuestra playlist',
+    playlistTexto: 'Sumá las canciones que no pueden faltar en la pista.',
+    sumarCancion: 'Sumar canción',
+    agendar: 'Agregar al calendario',
+    manual: {
+      titulo: 'Manual del invitado',
+      consejos: [
+        { icono: 'reloj', texto: 'Llegá unos minutitos antes.' },
+        { icono: 'vestido', texto: '¿Blanco? ¡Dejalo para la novia!' },
+        { icono: 'celular', texto: 'Disfrutá con tus propios ojos.' },
+        { icono: 'camara', texto: 'No te cruces delante del fotógrafo.' },
+      ],
+    },
   },
 }
 

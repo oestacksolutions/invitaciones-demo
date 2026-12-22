@@ -7,9 +7,11 @@ acuarela salvia, rosas blancas con eucalipto y cajitas verdes superpuestas (salv
 Parisienne; nombres, textos en mayúsculas espaciadas, fecha y números en Cormorant Garamond (cifras lining); y Caveat para lo
 escrito a mano (leyendas de polaroid, "Para {nombre}").
 
-**Estado:** plan Estándar hecho (portada simple, tapa en collage, bienvenida, lugar, dress code, regalos, confirmación y pie) y
-tema registrado en `src/temas/index.js`. Premium y Pro todavía muestran solo el título de sus secciones nuevas
-(`secciones/Pendientes.jsx`) y usan la portada simple. El plano está en `composicion.js`.
+**Estado:** planes Estándar y Premium hechos y tema registrado en `src/temas/index.js`. Premium suma la portada animada "El sobre se abre"
+(`Portada.jsx` + bloque Premium de `Portada.css`: las piezas de la tapa se dibujan en la portada y sus posiciones de partida se miden al tocar),
+cuenta regresiva, "Nuestro día", historia con playlist, siluetas y Manual del invitado en Dress code, botón "Agregar al calendario",
+música (solo si existe `assets/musica.mp3`) y las animaciones de `secciones/premium.css`. Pro todavía muestra solo el título de sus
+secciones nuevas (`secciones/Pendientes.jsx`) y hereda la portada de Premium. El plano está en `composicion.js`.
 
 ## Estructura
 

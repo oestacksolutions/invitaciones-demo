@@ -74,7 +74,8 @@ const tema = {
     lugar: 'Lugar',
     ceremonia: 'Ceremonia',
     recepcion: 'Fiesta',
-    recorrido: 'Tocá y mirá el recorrido',
+    verEnGoogleMaps: 'Ver en Google Maps',
+    comoLlegar: 'Cómo llegar ›',
     // dress code
     vestimenta: 'Dress code',
     paleta: 'Paleta del casamiento',

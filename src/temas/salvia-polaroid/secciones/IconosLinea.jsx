@@ -147,11 +147,9 @@ export const IconoRegaloTraza = (p) => (
     <path d="M17 10 C13 10 9.5 8.5 11 6 C13 4 16 7 17 10 C18 7 21 4 23 6 C24.5 8.5 21 10 17 10 Z" {...L} />
   </Icono>
 )
-export const IconoMapaTraza = (p) => (
+export const IconoPinTraza = (p) => (
   <Icono {...p}>
-    <path d="M3 8 L12 5 L22 8 L31 5 V26 L22 29 L12 26 L3 29 Z" {...L} />
-    <path d="M12 5 V26 M22 8 V29" {...L} />
-    <path d="M17 11 C14 11 12.4 13 12.4 15 C12.4 18 17 22 17 22 C17 22 21.6 18 21.6 15 C21.6 13 20 11 17 11 Z" {...L} />
-    <circle cx="17" cy="15" r="1.4" {...L} />
+    <path d="M17 30 C17 30 7 20.5 7 13.5 C7 8 11.5 4 17 4 C22.5 4 27 8 27 13.5 C27 20.5 17 30 17 30 Z" {...L} />
+    <circle cx="17" cy="13.5" r="3.6" {...L} />
   </Icono>
 )

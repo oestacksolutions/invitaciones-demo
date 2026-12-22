@@ -19,7 +19,7 @@ const ESTADOS = {
 }
 const PESTANAS = ['Invitados', 'Mensajes y canciones', 'Regalos', 'Álbum']
 
-// Panel de los novios (demo): igual para todos los temas. Los datos viven en el navegador (almacenDemo.js).
+// Panel de los novios (demo): la misma estructura para todos los temas; cada uno puede vestirlo con variables --panel-* (ver README.md). Los datos viven en el navegador (almacenDemo.js).
 export default function Panel() {
   const { plan: idPlan, categoria, tema: idTema } = useParams()
   const tema = Object.hasOwn(temas, idTema) ? temas[idTema] : undefined
@@ -33,7 +33,7 @@ export default function Panel() {
   const [reiniciado, setReiniciado] = useState(false)
   const botonAgregar = useRef(null)
 
-  // La fuente del tema (para el título); el resto del panel usa la tipografía del sistema
+  // Las fuentes del tema (para el título y, si el tema lo pide, el texto)
   useEffect(() => {
     if (!tema) return undefined
     const links = tema.fuentes.map((href) => {
@@ -47,6 +47,10 @@ export default function Panel() {
   }, [tema])
 
   if (!tema || !plan || tema.categoria !== categoria || !plan.funciones.panel) return <NoEncontrado />
+
+  // Adorno opcional del tema (tema.panel = { adorno, adornoPos }); sin él no se muestra nada
+  const adorno = tema.panel?.adorno ?? null
+  const posAdorno = ['arriba-derecha', 'arriba-izquierda', 'encabezado'].includes(tema.panel?.adornoPos) ? tema.panel.adornoPos : 'arriba-derecha'
 
   const lista = listaInvitados(evento, datos)
   const respuestas = lista.map((i) => ({ invitado: i, respuesta: respuestaDe(datos, i) }))
@@ -103,8 +107,13 @@ export default function Panel() {
   }
 
   return (
-    <div className="panel">
+    <div className="panel" data-tema={idTema}>
       <div className="panel__ancho">
+        {adorno && posAdorno !== 'encabezado' && (
+          <div className={`panel__adorno-fila panel__adorno-fila--${posAdorno}`} aria-hidden="true">
+            <img className="panel__adorno" src={adorno} alt="" />
+          </div>
+        )}
         <nav className="panel__volver">
           <Link to={`/${idPlan}/${categoria}/${idTema}`}>← Volver a la invitación</Link>
         </nav>
@@ -114,6 +123,7 @@ export default function Panel() {
 
         <div className="panel__cabecera">
           <div>
+            {adorno && posAdorno === 'encabezado' && <img className="panel__adorno panel__adorno--encabezado" src={adorno} alt="" aria-hidden="true" />}
             <h1>
               {evento.tipo === 'persona' ? evento.nombres[0] : `${evento.nombres[0]} & ${evento.nombres[1]}`}
             </h1>

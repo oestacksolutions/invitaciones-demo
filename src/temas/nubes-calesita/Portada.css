@@ -37,3 +37,128 @@
   font-variant: small-caps;
   letter-spacing: 0.12em;
 }
+
+/* ---- Portada animada "Llega el globo" (Premium y Pro). Solo transform/translate/rotate/scale y opacity. ---- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Estado inicial: el globo llega desde arriba balanceándose (1,6 s) y después flota; las nubes se mecen; las perlas titilan */
+  [data-tema="nubes-calesita"] .nc-portada--animada .nc-obj--globo {
+    animation: nc-globo-llega 1.6s cubic-bezier(0.22, 0.8, 0.3, 1) both, nc-flota 6s ease-in-out 1.6s infinite;
+  }
+  [data-tema="nubes-calesita"] .nc-portada--animada .nc-obj--nubeRosaSup { animation: nc-vaiven 11s ease-in-out infinite; }
+  [data-tema="nubes-calesita"] .nc-portada--animada .nc-obj--nubeCremaSup { animation: nc-vaiven 13s ease-in-out -4s infinite; }
+  [data-tema="nubes-calesita"] .nc-portada--animada .nc-obj--nubeChica { animation: nc-vaiven 12s ease-in-out -7s infinite; }
+  [data-tema="nubes-calesita"] .nc-portada--animada .nc-obj--nubeCremaInf { animation: nc-vaiven 14s ease-in-out -2s infinite; }
+  [data-tema="nubes-calesita"] .nc-portada--animada .nc-obj--perla {
+    animation: nc-titila 3.6s ease-in-out infinite;
+    animation-delay: calc(var(--nc-i, 0) * -0.9s);
+  }
+  [data-tema="nubes-calesita"] .nc-portada--animada .nc-portada__tocar {
+    animation: nc-respira 3s ease-in-out infinite;
+  }
+
+  /* Apertura (~3,2 s) */
+  [data-tema="nubes-calesita"] .nc-portada--abriendo {
+    animation: nc-portada-fade 600ms ease calc(var(--nc-total, 3200ms) - 600ms) forwards;
+  }
+  /* a) el globo sube y sale por arriba */
+  [data-tema="nubes-calesita"] .nc-portada--abriendo .nc-obj--globo { animation: nc-globo-sale 1.3s cubic-bezier(0.5, 0, 0.9, 0.6) both; }
+  /* b) el telón: las nubes de la izquierda se corren a la izquierda y la calesita (derecha) a la derecha, y vuelven */
+  [data-tema="nubes-calesita"] .nc-portada--abriendo .nc-obj--nubeRosaSup,
+  [data-tema="nubes-calesita"] .nc-portada--abriendo .nc-obj--nubeCremaSup,
+  [data-tema="nubes-calesita"] .nc-portada--abriendo .nc-obj--nubeChica,
+  [data-tema="nubes-calesita"] .nc-portada--abriendo .nc-obj--nubeCremaInf {
+    animation: nc-telon-izq 2s cubic-bezier(0.45, 0, 0.3, 1) 200ms both;
+  }
+  [data-tema="nubes-calesita"] .nc-portada--abriendo .nc-obj--calesita { animation: nc-telon-der 2s cubic-bezier(0.45, 0, 0.3, 1) 200ms both; }
+  /* c) las estrellas fugaces cruzan la pantalla en diagonal y quedan en su lugar */
+  [data-tema="nubes-calesita"] .nc-portada--abriendo .nc-obj--estrellaIzq { animation: nc-estrella-izq 1.3s cubic-bezier(0.2, 0.7, 0.3, 1) 400ms both; }
+  [data-tema="nubes-calesita"] .nc-portada--abriendo .nc-obj--estrellaDer { animation: nc-estrella-der 1.3s cubic-bezier(0.2, 0.7, 0.3, 1) 500ms both; }
+  /* d) la edad hace "pop" y cae una lluvia corta de perlitas */
+  [data-tema="nubes-calesita"] .nc-portada--abriendo .nc-centro__edad { animation: nc-pop 2s ease both; }
+  [data-tema="nubes-calesita"] .nc-portada--abriendo .nc-portada__tocar { animation: nc-se-va 400ms ease both; }
+  [data-tema="nubes-calesita"] .nc-lluvia {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 7;
+  }
+  [data-tema="nubes-calesita"] .nc-lluvia__perla {
+    position: absolute;
+    top: -6cqw;
+    left: calc(6cqw + var(--nc-i, 0) * 11.5cqw);
+    width: 4.4cqw;
+    height: auto;
+    animation: nc-cae 1.3s ease-in both;
+    animation-delay: calc(1400ms + var(--nc-i, 0) * 110ms);
+  }
+  [data-tema="nubes-calesita"] .nc-lluvia__perla:nth-child(even) { width: 3.2cqw; }
+}
+
+@keyframes nc-globo-llega {
+  0% { translate: 0 -75cqw; rotate: -7deg; }
+  40% { rotate: 5deg; }
+  70% { rotate: -2.5deg; }
+  100% { translate: 0 0; rotate: 0deg; }
+}
+@keyframes nc-flota {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  25% { translate: 0 -6px; rotate: 2deg; }
+  75% { translate: 0 6px; rotate: -2deg; }
+}
+@keyframes nc-vaiven {
+  0%, 100% { translate: 0 0; }
+  25% { translate: 6px 0; }
+  75% { translate: -6px 0; }
+}
+@keyframes nc-titila {
+  0%, 100% { opacity: 0.55; scale: 0.85; }
+  50% { opacity: 1; scale: 1.12; }
+}
+@keyframes nc-respira {
+  0%, 100% { opacity: 0.75; scale: 1; }
+  50% { opacity: 1; scale: 1.06; }
+}
+@keyframes nc-globo-sale {
+  0% { translate: 0 0; rotate: 0deg; }
+  100% { translate: 0 -85cqw; rotate: 5deg; }
+}
+@keyframes nc-telon-izq {
+  0% { translate: 0 0; }
+  38%, 55% { translate: -75cqw 0; }
+  100% { translate: 0 0; }
+}
+@keyframes nc-telon-der {
+  0% { translate: 0 0; }
+  38%, 55% { translate: 75cqw 0; }
+  100% { translate: 0 0; }
+}
+@keyframes nc-estrella-izq {
+  0% { translate: 95cqw -60cqw; opacity: 0; }
+  25% { opacity: 1; }
+  100% { translate: 0 0; opacity: 1; }
+}
+@keyframes nc-estrella-der {
+  0% { translate: -95cqw -60cqw; opacity: 0; }
+  25% { opacity: 1; }
+  100% { translate: 0 0; opacity: 1; }
+}
+@keyframes nc-pop {
+  0% { scale: 1; }
+  18% { scale: 0; }
+  60% { scale: 0; }
+  82% { scale: 1.15; }
+  100% { scale: 1; }
+}
+@keyframes nc-se-va {
+  to { opacity: 0; }
+}
+@keyframes nc-cae {
+  0% { translate: 0 0; rotate: 0deg; opacity: 0; }
+  12% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { translate: 0 calc(100svh + 30px); rotate: 540deg; opacity: 0; }
+}
+@keyframes nc-portada-fade {
+  to { opacity: 0; }
+}

@@ -32,7 +32,7 @@ export function Recorte({ recorte, assets, diferida = false }) {
 export default function Adorno({ recorte, assets, clase = '', ancho }) {
   if (!assets[recorte]) return null
   return (
-    <span className={`nc-adorno ${clase}`} style={ancho ? { '--nc-ancho': `${ancho}cqw` } : undefined} aria-hidden="true">
+    <span className={`nc-adorno ${clase}`} style={ancho ? { '--nc-ancho': `${ancho}cqw` } : undefined} data-aparece aria-hidden="true">
       <Recorte recorte={recorte} assets={assets} diferida />
     </span>
   )

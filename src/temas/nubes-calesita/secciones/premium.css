@@ -1,1 +1,377 @@
-/* Estilos del plan Premium de "Nubes y calesita": pendiente (ver composicion.js). */
+/* Plan Premium de "Nubes y calesita": cuenta regresiva, programa, historia, funciones extra y animaciones.
+   Colores solo con variables de tema.css. Las animaciones usan transform/translate/scale, opacity y filter, y solo con .nc-anima. */
+
+/* ---- íconos de línea ---- */
+[data-tema="nubes-calesita"] .nc-icono {
+  display: block;
+  width: 34px;
+  height: 34px;
+  color: var(--t-texto-rosa);
+}
+[data-tema="nubes-calesita"] .nc-icono--grande {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+[data-tema="nubes-calesita"] .nc-icono--dato {
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 4px;
+}
+
+/* ---- ¡Falta poquito! ---- */
+[data-tema="nubes-calesita"] .nc-cuenta__sub {
+  margin-bottom: 22px;
+}
+[data-tema="nubes-calesita"] .nc-cuenta__numeros {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+[data-tema="nubes-calesita"] .nc-nube {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+/* la "nube": círculo crema con un anillo de puntitos de perla */
+[data-tema="nubes-calesita"] .nc-nube__disco {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(19cqw, 80px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--t-crema);
+  box-shadow: var(--t-sombra-objeto), inset 0 0 0 3px var(--t-crema);
+}
+[data-tema="nubes-calesita"] .nc-nube__disco::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 4px dotted var(--t-dorado);
+  border-radius: 50%;
+}
+[data-tema="nubes-calesita"] .nc-nube__disco::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 2px dotted var(--t-rosa);
+  border-radius: 50%;
+}
+[data-tema="nubes-calesita"] .nc-nube__disco b {
+  position: relative;
+  font-family: var(--t-fuente-numero);
+  font-size: clamp(26px, 8.4cqw, 36px);
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+[data-tema="nubes-calesita"] .nc-nube__etiqueta {
+  font-size: clamp(13px, 3.6cqw, 16px);
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+}
+[data-tema="nubes-calesita"] .nc-cuenta__segundos {
+  animation: nc-segundo 450ms ease both;
+}
+@keyframes nc-segundo {
+  from { opacity: 0.1; }
+  to { opacity: 1; }
+}
+
+/* ---- Así va a ser la fiesta: línea de tiempo vertical ---- */
+[data-tema="nubes-calesita"] .nc-linea {
+  position: relative;
+  max-width: 330px;
+  margin: 22px auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+/* la línea punteada rosa; los puntitos dorados van sobre ella */
+[data-tema="nubes-calesita"] .nc-linea::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 8px;
+  border-left: 2px dotted var(--t-rosa);
+  transform-origin: top;
+}
+[data-tema="nubes-calesita"] .nc-linea li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+}
+[data-tema="nubes-calesita"] .nc-linea__punto {
+  position: relative;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  border: 3px solid var(--t-papel);
+  border-radius: 50%;
+  background: var(--t-dorado);
+}
+[data-tema="nubes-calesita"] .nc-linea__texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+[data-tema="nubes-calesita"] .nc-linea__hora {
+  font-family: var(--t-fuente-numero);
+  font-size: 27px;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  line-height: 1.1;
+}
+[data-tema="nubes-calesita"] .nc-linea__actividad {
+  font-size: 19px;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+}
+[data-tema="nubes-calesita"] .nc-linea__icono {
+  flex: none;
+  width: 38px;
+  height: 38px;
+}
+
+/* ---- Todo sobre mí ---- */
+[data-tema="nubes-calesita"] .nc-foto {
+  width: 60cqw;
+  max-width: 250px;
+  margin: 8px auto 26px;
+  padding: 6px;
+  border: 7px dotted var(--t-dorado); /* borde de perlas */
+  border-radius: 999px 999px 22px 22px;
+  background: var(--t-crema);
+  box-shadow: var(--t-sombra-objeto);
+}
+[data-tema="nubes-calesita"] .nc-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 999px 999px 14px 14px;
+}
+[data-tema="nubes-calesita"] .nc-datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+[data-tema="nubes-calesita"] .nc-dato-sobre-mi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 14px 8px 12px;
+  border: 1px solid var(--t-beige);
+  border-radius: var(--t-radio);
+  background: var(--t-crema);
+  box-shadow: var(--t-sombra-objeto);
+}
+[data-tema="nubes-calesita"] .nc-dato-sobre-mi .nc-etiqueta {
+  font-size: 15px;
+}
+[data-tema="nubes-calesita"] .nc-dato-sobre-mi .nc-valor {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+/* ---- playlist ---- */
+[data-tema="nubes-calesita"] .nc-playlist {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 340px;
+  margin: 30px auto 0;
+  padding: 20px 18px 22px;
+  border: 1.5px dotted var(--t-dorado);
+  border-radius: var(--t-radio);
+}
+[data-tema="nubes-calesita"] .nc-playlist__titulo {
+  word-spacing: 0.18em;
+  margin: 6px 0 4px;
+  font-family: var(--t-fuente-titulo);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+[data-tema="nubes-calesita"] .nc-playlist .nc-texto {
+  margin-bottom: 8px;
+}
+
+/* ---- Lugar (Agendar) y ¿Cómo venir? (íconos) ---- */
+[data-tema="nubes-calesita"] .nc-botones--fila {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+[data-tema="nubes-calesita"] .nc-vestir {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+[data-tema="nubes-calesita"] .nc-vestir .nc-texto {
+  margin: 0;
+  max-width: 22ch;
+}
+
+/* ---- cajita musical (solo con assets/musica.mp3) ---- */
+[data-tema="nubes-calesita"] .nc-musica {
+  position: fixed;
+  right: max(14px, calc(50vw - 216px));
+  bottom: 14px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--t-dorado);
+  border-radius: 50%;
+  background: var(--t-texto-rosa);
+  color: var(--t-crema);
+  box-shadow: var(--t-sombra-objeto);
+  cursor: pointer;
+}
+[data-tema="nubes-calesita"] .nc-musica .nc-icono {
+  width: 22px;
+  height: 22px;
+  color: inherit;
+}
+[data-tema="nubes-calesita"] .nc-musica--pausada {
+  opacity: 0.8;
+}
+[data-tema="nubes-calesita"] .nc-musica:focus-visible {
+  outline: 3px solid var(--t-dorado);
+  outline-offset: 3px;
+}
+
+/* ---- animaciones al entrar en pantalla (logica/useAparecer.js): solo con .nc-anima ----
+   useAparecer no marca nada con prefers-reduced-motion: todo queda estático. */
+/* los bordados entran flotando desde su costado y después quedan con un balanceo muy suave */
+[data-tema="nubes-calesita"] .nc-anima .nc-adorno[data-aparece="oculto"] {
+  opacity: 0;
+  translate: -30cqw 0;
+}
+[data-tema="nubes-calesita"] .nc-anima .nc-adorno--der[data-aparece="oculto"] {
+  translate: 30cqw 0;
+}
+[data-tema="nubes-calesita"] .nc-anima .nc-adorno[data-aparece="visto"] {
+  transition:
+    opacity 700ms ease var(--aparece-retraso, 0ms),
+    translate 1100ms cubic-bezier(0.25, 1.1, 0.4, 1) var(--aparece-retraso, 0ms);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-tema="nubes-calesita"] .nc-anima .nc-adorno[data-aparece="visto"] {
+    animation: nc-balanceo 7s ease-in-out 1.4s infinite;
+  }
+}
+@keyframes nc-balanceo {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  30% { translate: 0 -4px; rotate: 1.2deg; }
+  70% { translate: 0 3px; rotate: -1.2deg; }
+}
+
+/* los divisores se dibujan: las líneas crecen desde el corazón */
+[data-tema="nubes-calesita"] .nc-anima .nc-filete[data-aparece="oculto"] .nc-filete__linea {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+[data-tema="nubes-calesita"] .nc-anima .nc-filete[data-aparece="oculto"] :is(.nc-filete__corazon, .nc-filete__punto) {
+  opacity: 0;
+  scale: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+[data-tema="nubes-calesita"] .nc-anima .nc-filete[data-aparece="visto"] .nc-filete__linea {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1100ms ease calc(var(--aparece-retraso, 0ms) + 250ms);
+}
+[data-tema="nubes-calesita"] .nc-anima .nc-filete[data-aparece="visto"] :is(.nc-filete__corazon, .nc-filete__punto) {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 300ms ease var(--aparece-retraso, 0ms),
+    scale 600ms cubic-bezier(0.3, 1.6, 0.5, 1) var(--aparece-retraso, 0ms);
+}
+
+/* círculos de la paleta y nubes de la cuenta regresiva: pop uno por uno */
+[data-tema="nubes-calesita"] .nc-anima .nc-paleta li[data-aparece="oculto"],
+[data-tema="nubes-calesita"] .nc-anima .nc-nube[data-aparece="oculto"],
+[data-tema="nubes-calesita"] .nc-anima .nc-dato-sobre-mi[data-aparece="oculto"] {
+  opacity: 0;
+  scale: 0.3;
+}
+[data-tema="nubes-calesita"] .nc-anima .nc-paleta li[data-aparece="visto"],
+[data-tema="nubes-calesita"] .nc-anima .nc-nube[data-aparece="visto"],
+[data-tema="nubes-calesita"] .nc-anima .nc-dato-sobre-mi[data-aparece="visto"] {
+  transition:
+    opacity 400ms ease calc(var(--aparece-retraso, 0ms) + var(--nc-turno, 0) * 140ms),
+    scale 650ms cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--aparece-retraso, 0ms) + var(--nc-turno, 0) * 140ms);
+}
+
+/* programa: la línea se dibuja, cada ítem aparece en orden y su ícono se dibuja */
+[data-tema="nubes-calesita"] .nc-anima .nc-linea[data-aparece="oculto"]::before {
+  scale: 1 0;
+}
+[data-tema="nubes-calesita"] .nc-anima .nc-linea[data-aparece="visto"]::before {
+  transition: scale 1600ms ease var(--aparece-retraso, 0ms);
+}
+[data-tema="nubes-calesita"] .nc-anima .nc-linea li[data-aparece="oculto"] {
+  opacity: 0;
+  translate: 0 14px;
+}
+[data-tema="nubes-calesita"] .nc-anima .nc-linea li[data-aparece="visto"] {
+  transition:
+    opacity 500ms ease calc(var(--aparece-retraso, 0ms) + var(--nc-turno, 0) * 220ms),
+    translate 600ms ease calc(var(--aparece-retraso, 0ms) + var(--nc-turno, 0) * 220ms);
+}
+[data-tema="nubes-calesita"] .nc-anima [data-aparece="oculto"] .nc-traza {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+[data-tema="nubes-calesita"] .nc-anima [data-aparece="visto"] .nc-traza {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1100ms ease calc(var(--aparece-retraso, 0ms) + var(--nc-turno, 0) * 220ms + 300ms);
+}
+
+/* la foto pasa de borrosa a nítida */
+[data-tema="nubes-calesita"] .nc-anima .nc-foto[data-aparece="oculto"] img {
+  filter: blur(14px);
+}
+[data-tema="nubes-calesita"] .nc-anima .nc-foto[data-aparece="visto"] img {
+  transition: filter 1400ms ease var(--aparece-retraso, 0ms);
+}
+[data-tema="nubes-calesita"] .nc-anima .nc-foto[data-aparece="oculto"] {
+  opacity: 0;
+}
+[data-tema="nubes-calesita"] .nc-anima .nc-foto[data-aparece="visto"] {
+  transition: opacity 600ms ease var(--aparece-retraso, 0ms);
+}
+
+/* playlist: aparece suave */
+[data-tema="nubes-calesita"] .nc-anima .nc-playlist[data-aparece="oculto"] {
+  opacity: 0;
+  translate: 0 16px;
+}
+[data-tema="nubes-calesita"] .nc-anima .nc-playlist[data-aparece="visto"] {
+  transition: opacity 600ms ease var(--aparece-retraso, 0ms), translate 700ms ease var(--aparece-retraso, 0ms);
+}

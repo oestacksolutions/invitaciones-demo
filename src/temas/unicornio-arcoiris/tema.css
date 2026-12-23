@@ -14,6 +14,12 @@
   /* dorado: solo adornos, bordes y filetes; nunca texto (2,1:1 sobre el fondo) */
   --t-dorado: #c9a24f;
 
+  /* código QR del álbum: tinta negra sobre blanco, para que se lea con cualquier cámara */
+  --t-qr-fondo: #ffffff;
+  --t-qr-tinta: #000000;
+  /* borde de los campos del formulario: frambuesa suave (≥ 3:1 sobre la crema y sobre el papel) */
+  --t-borde-campo: color-mix(in srgb, var(--t-texto-frambuesa) 75%, var(--t-rosa));
+
   /* pasteles: adornos, rellenos y paleta de la fiesta; nunca texto */
   --t-rosa: #f4c6d0;
   --t-rosa-numero: #e8a0b3; /* rosa medio, entre el pastel y la frambuesa: relleno del número de la edad (NumeroPapel) */

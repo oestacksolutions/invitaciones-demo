@@ -1,1 +1,403 @@
-/* Plan Pro de "Unicornio y arcoíris": pendiente (ver composicion.js). */
+/* Plan Pro de "Unicornio y arcoíris": portada "Un globo para vos", saludo y pases, formulario, alcancía, "Para los papás", mesa y álbum.
+   Colores solo con variables de tema.css. Las animaciones usan transform/translate/rotate/scale, opacity, filter, clip-path y mask,
+   y solo con .ua-anima o dentro de prefers-reduced-motion: no-preference. */
+
+/* ---- íconos finos de Pro: se dibujan al entrar y después laten muy suave ---- */
+[data-tema="unicornio-arcoiris"] .ua-pro-icono {
+  display: block;
+  width: 40px;
+  margin: 0 auto 6px;
+  color: var(--t-texto-frambuesa);
+}
+[data-tema="unicornio-arcoiris"] .ua-icono--pro { width: 40px; height: 40px; }
+/* sobre un disco pastel (para los papás) */
+[data-tema="unicornio-arcoiris"] .ua-pro-icono--disco {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+}
+[data-tema="unicornio-arcoiris"] .ua-pro-icono--disco .ua-icono--pro { width: 34px; height: 34px; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-tema="unicornio-arcoiris"] .ua-anima .ua-latido[data-aparece="visto"] .ua-icono { animation: ua-latido 3600ms ease-in-out 2200ms infinite; }
+}
+@keyframes ua-latido { 50% { scale: 1.08; } }
+
+/* ---- Bienvenida: "¡Hola, {nombre}!" y los pases en una tarjetita ---- */
+[data-tema="unicornio-arcoiris"] .ua-hola {
+  margin: 0 0 8px;
+  font-family: var(--t-fuente-frase);
+  font-size: clamp(36px, 10.5cqw, 48px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+[data-tema="unicornio-arcoiris"] .ua-pases { width: 150px; margin: 26px auto 0; }
+[data-tema="unicornio-arcoiris"] .ua-pases .ua-tarjeta__numero { padding: 16px 0 14px; }
+[data-tema="unicornio-arcoiris"] .ua-tarjeta__numero b.ua-pases__num { font-size: 64px; }
+[data-tema="unicornio-arcoiris"] .ua-pases .ua-tarjeta__etiqueta { padding: 9px 4px 10px; font-family: var(--t-fuente-texto); font-size: 16px; font-weight: 600; letter-spacing: 0.02em; text-transform: none; }
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-pases[data-aparece="oculto"] .ua-pases__num { opacity: 0; scale: 0.3; }
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-pases[data-aparece="visto"] .ua-pases__num { animation: ua-pop-num 800ms cubic-bezier(0.3, 1.5, 0.5, 1) 350ms both; }
+@keyframes ua-pop-num {
+  from { opacity: 0; scale: 0.3; }
+  to { opacity: 1; scale: 1; }
+}
+
+/* ---- Formulario de confirmación ---- */
+[data-tema="unicornio-arcoiris"] .ua-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 360px;
+  margin: 18px auto 0;
+  padding: 22px 18px 24px;
+  border: 1.5px solid var(--t-rosa);
+  border-radius: var(--t-radio);
+  background: color-mix(in srgb, var(--t-crema) 55%, transparent);
+  text-align: left;
+}
+[data-tema="unicornio-arcoiris"] .ua-rsvp > .ua-texto,
+[data-tema="unicornio-arcoiris"] .ua-rsvp > .ua-nota { text-align: center; }
+[data-tema="unicornio-arcoiris"] .ua-campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+[data-tema="unicornio-arcoiris"] .ua-campo > label,
+[data-tema="unicornio-arcoiris"] .ua-campo > legend,
+[data-tema="unicornio-arcoiris"] .ua-opciones > legend {
+  padding: 0;
+  font-family: var(--t-fuente-titulo);
+  font-size: 14px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+[data-tema="unicornio-arcoiris"] .ua-inp {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 14px;
+  border: 1.5px solid var(--t-borde-campo);
+  border-radius: 14px;
+  background: var(--t-crema);
+  color: var(--t-texto-frambuesa);
+  font-family: var(--t-fuente-texto);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+[data-tema="unicornio-arcoiris"] textarea.ua-inp { resize: vertical; }
+[data-tema="unicornio-arcoiris"] .ua-inp::placeholder { color: var(--t-texto-suave); opacity: 1; }
+[data-tema="unicornio-arcoiris"] .ua-inp[readonly] { background: color-mix(in srgb, var(--t-rosa) 28%, var(--t-crema)); }
+[data-tema="unicornio-arcoiris"] .ua-inp:focus-visible,
+[data-tema="unicornio-arcoiris"] .ua-opcion:has(input:focus-visible) { outline: 2px solid var(--t-texto-frambuesa); outline-offset: 2px; }
+[data-tema="unicornio-arcoiris"] .ua-inp[aria-invalid="true"] { border-width: 2.5px; border-color: var(--t-texto-frambuesa); }
+[data-tema="unicornio-arcoiris"] .ua-error { font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--t-texto-frambuesa); }
+[data-tema="unicornio-arcoiris"] .ua-error::before { content: "! "; font-weight: 700; }
+[data-tema="unicornio-arcoiris"] .ua-ayuda { font-size: 15px; line-height: 1.3; color: var(--t-texto-suave); }
+[data-tema="unicornio-arcoiris"] fieldset.ua-campo .ua-campo { margin-top: 6px; }
+[data-tema="unicornio-arcoiris"] fieldset.ua-campo .ua-campo > label { font-family: var(--t-fuente-texto); font-size: 15px; letter-spacing: 0.02em; text-transform: none; font-weight: 600; }
+[data-tema="unicornio-arcoiris"] .ua-opciones { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+[data-tema="unicornio-arcoiris"] .ua-opcion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--t-borde-campo);
+  border-radius: 14px;
+  background: var(--t-crema);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+[data-tema="unicornio-arcoiris"] .ua-opcion input { width: 20px; height: 20px; margin: 0; accent-color: var(--t-texto-frambuesa); }
+[data-tema="unicornio-arcoiris"] .ua-opcion:has(input:checked) { border-color: var(--t-texto-frambuesa); background: color-mix(in srgb, var(--t-rosa) 35%, var(--t-crema)); }
+[data-tema="unicornio-arcoiris"] .ua-form .ua-boton { align-self: center; margin-top: 6px; }
+/* confirmado: una nubecita con el tilde y "¡Te esperamos!" */
+[data-tema="unicornio-arcoiris"] .ua-rsvp--resumen { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 12px; }
+[data-tema="unicornio-arcoiris"] .ua-nube-ok {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 110px;
+  height: 64px;
+  margin-top: 14px;
+  border-radius: 34px;
+  background: var(--t-crema);
+  filter: var(--t-sombra-recorte);
+}
+[data-tema="unicornio-arcoiris"] .ua-nube-ok::before,
+[data-tema="unicornio-arcoiris"] .ua-nube-ok::after { content: ""; position: absolute; border-radius: 50%; background: var(--t-crema); }
+[data-tema="unicornio-arcoiris"] .ua-nube-ok::before { top: -18px; left: 20px; width: 44px; height: 44px; }
+[data-tema="unicornio-arcoiris"] .ua-nube-ok::after { top: -11px; right: 18px; width: 34px; height: 34px; }
+[data-tema="unicornio-arcoiris"] .ua-icono--confirmado { position: relative; z-index: 1; width: 40px; height: 40px; color: var(--t-texto-frambuesa); }
+[data-tema="unicornio-arcoiris"] .ua-icono--confirmado path { stroke-width: 2; }
+[data-tema="unicornio-arcoiris"] .ua-rsvp__gracias { margin-top: 6px; font-family: var(--t-fuente-frase); font-size: clamp(40px, 12cqw, 54px); font-weight: 700; line-height: 1.1; }
+[data-tema="unicornio-arcoiris"] .ua-rsvp--resumen .ua-boton { margin-top: 12px; }
+
+/* ---- Mi alcancía (dentro de Regalos) ---- */
+[data-tema="unicornio-arcoiris"] .ua-alcancia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 340px;
+  margin: 34px auto 0;
+  padding: 22px 16px 20px;
+  border: 1.5px dotted var(--t-dorado);
+  border-radius: var(--t-radio);
+}
+[data-tema="unicornio-arcoiris"] .ua-chanchito { position: relative; display: block; width: 30cqw; max-width: 130px; margin-bottom: 6px; }
+[data-tema="unicornio-arcoiris"] .ua-chanchito__moneda { display: none; }
+[data-tema="unicornio-arcoiris"] .ua-alcancia__titulo { margin: 4px 0 6px; font-family: var(--t-fuente-frase); font-size: 40px; font-weight: 700; line-height: 1.1; }
+[data-tema="unicornio-arcoiris"] .ua-alcancia .ua-texto { margin-bottom: 12px; }
+[data-tema="unicornio-arcoiris"] .ua-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 14px; }
+[data-tema="unicornio-arcoiris"] .ua-chip {
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1.5px solid var(--t-texto-frambuesa);
+  border-radius: var(--t-radio-boton);
+  background: var(--t-crema);
+  color: var(--t-texto-frambuesa);
+  font-family: var(--t-fuente-numero);
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+[data-tema="unicornio-arcoiris"] .ua-chip[aria-pressed="true"] { background: var(--t-texto-frambuesa); color: var(--t-crema); }
+[data-tema="unicornio-arcoiris"] .ua-chip:focus-visible { outline: 2px solid var(--t-texto-frambuesa); outline-offset: 3px; }
+[data-tema="unicornio-arcoiris"] .ua-alcancia .ua-campo { width: 100%; margin-bottom: 12px; }
+[data-tema="unicornio-arcoiris"] .ua-alcancia .ua-boton { margin-top: 2px; text-align: center; }
+/* el chanchito entra con un saltito y la moneda baja un poco por la ranura (una sola vez). La moneda es una copia de la misma imagen:
+   la imagen base pierde la moneda (un hueco que sigue el borde de la ranura) y la copia, recortada igual, baja hasta donde estaba. */
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-chanchito[data-aparece="oculto"] { opacity: 0; }
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-chanchito[data-aparece="visto"] { transition: opacity 400ms ease var(--aparece-retraso, 0ms); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-tema="unicornio-arcoiris"] .ua-anima .ua-chanchito[data-aparece="visto"] { animation: ua-saltito 1000ms ease-out var(--aparece-retraso, 0ms) both; }
+  [data-tema="unicornio-arcoiris"] .ua-anima .ua-chanchito .ua-obj__img { clip-path: polygon(-10% -40%, 40% -40%, 40% 18%, 62% 14%, 62% -40%, 110% -40%, 110% 110%, -10% 110%); }
+  [data-tema="unicornio-arcoiris"] .ua-anima .ua-chanchito__moneda {
+    position: absolute;
+    inset: 0;
+    display: block;
+    clip-path: polygon(40% -40%, 62% -40%, 62% 14%, 40% 18%);
+  }
+  [data-tema="unicornio-arcoiris"] .ua-anima .ua-chanchito__moneda img { display: block; width: 100%; height: auto; animation: ua-moneda 900ms ease-in 1100ms both; }
+}
+@keyframes ua-saltito {
+  0% { translate: 0 0; }
+  30% { translate: 0 -26px; }
+  55% { translate: 0 0; }
+  72% { translate: 0 -9px; }
+  100% { translate: 0 0; }
+}
+@keyframes ua-moneda {
+  from { translate: 0 -14%; }
+  to { translate: 0 0; }
+}
+
+/* ---- Para los papás ---- */
+[data-tema="unicornio-arcoiris"] .ua-papas { display: flex; flex-direction: column; gap: 16px; max-width: 340px; margin: 22px auto 0; padding: 0; list-style: none; }
+[data-tema="unicornio-arcoiris"] .ua-papas__tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 20px 18px;
+  border-radius: var(--t-radio);
+  background: var(--t-crema);
+  box-shadow: var(--t-sombra-papel);
+}
+[data-tema="unicornio-arcoiris"] .ua-papas__tarjeta--rosa .ua-pro-icono--disco { background: var(--t-rosa); }
+[data-tema="unicornio-arcoiris"] .ua-papas__tarjeta--celeste .ua-pro-icono--disco { background: var(--t-celeste); }
+[data-tema="unicornio-arcoiris"] .ua-papas__tarjeta--lila .ua-pro-icono--disco { background: var(--t-lila); }
+[data-tema="unicornio-arcoiris"] .ua-papas__tarjeta--amarillo .ua-pro-icono--disco { background: var(--t-amarillo); }
+[data-tema="unicornio-arcoiris"] .ua-papas__nombre { font-family: var(--t-fuente-titulo); font-size: 20px; font-weight: 400; letter-spacing: 0.07em; text-transform: uppercase; line-height: 1.25; }
+[data-tema="unicornio-arcoiris"] .ua-papas__texto { max-width: 28ch; margin: 0 0 8px; font-size: 17px; font-weight: 500; line-height: 1.4; }
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-papas__tarjeta[data-aparece="oculto"] { opacity: 0; translate: 0 16px; }
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-papas__tarjeta[data-aparece="visto"] { transition: opacity 600ms ease var(--aparece-retraso, 0ms), translate 700ms ease var(--aparece-retraso, 0ms); }
+
+/* ---- Tu mesa ---- */
+[data-tema="unicornio-arcoiris"] .ua-mesa__form { max-width: 320px; margin: 8px auto 0; }
+[data-tema="unicornio-arcoiris"] .ua-mesa__resultado { min-height: 24px; margin-top: 18px; }
+[data-tema="unicornio-arcoiris"] .ua-mesa-tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 150px;
+  margin: 42px auto 0;
+  padding: 26px 8px 14px;
+  border-radius: var(--t-radio);
+  background: var(--t-crema);
+  box-shadow: var(--t-sombra-papel);
+}
+[data-tema="unicornio-arcoiris"] .ua-mesa-tarjeta__corona { position: absolute; top: -30px; left: 50%; display: block; width: 62px; margin-left: -31px; }
+[data-tema="unicornio-arcoiris"] .ua-mesa-tarjeta__rotulo { font-family: var(--t-fuente-titulo); font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1; }
+[data-tema="unicornio-arcoiris"] .ua-mesa-tarjeta b.ua-mesa__num {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 0 6px;
+  border-radius: 12px;
+  background: var(--t-amarillo);
+  font-family: var(--t-fuente-numero);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+}
+[data-tema="unicornio-arcoiris"] .ua-mesa__nombre { font-size: 26px; font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-tema="unicornio-arcoiris"] .ua-mesa-tarjeta { animation: ua-pop-num 800ms cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+}
+
+/* ---- Las fotos del cumple: el QR en un marco de sello ---- */
+[data-tema="unicornio-arcoiris"] .ua-sello.ua-qr { width: min(66cqw, 270px); margin: 10px auto 14px; padding: 22px; }
+[data-tema="unicornio-arcoiris"] .ua-qr__codigo { position: relative; z-index: 1; display: block; width: 100%; height: auto; border-radius: 6px; }
+[data-tema="unicornio-arcoiris"] .ua-qr__fondo { fill: var(--t-qr-fondo); }
+[data-tema="unicornio-arcoiris"] .ua-qr__tinta { fill: var(--t-qr-tinta); }
+[data-tema="unicornio-arcoiris"] .ua-album__enlace { display: inline-block; margin-bottom: 8px; color: var(--t-texto-frambuesa); font-size: 18px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+[data-tema="unicornio-arcoiris"] .ua-album .ua-botones { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+[data-tema="unicornio-arcoiris"] .ua-album__fotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+[data-tema="unicornio-arcoiris"] .ua-album__fotos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+
+/* ---- ventana de la demo (pago simulado, fotos) ---- */
+[data-tema="unicornio-arcoiris"] .ua-dialogo {
+  box-sizing: border-box;
+  width: min(92vw, 380px);
+  max-height: 86svh;
+  padding: 24px 20px 22px;
+  border: 2px dotted var(--t-dorado);
+  border-radius: var(--t-radio);
+  background: var(--t-crema);
+  color: var(--t-texto-frambuesa);
+  font-family: var(--t-fuente-texto);
+  font-size: 18px;
+  text-align: center;
+}
+[data-tema="unicornio-arcoiris"] .ua-dialogo::backdrop { background: color-mix(in srgb, var(--t-texto-frambuesa) 55%, transparent); }
+[data-tema="unicornio-arcoiris"] .ua-dialogo .ua-titulo { font-size: 24px; }
+[data-tema="unicornio-arcoiris"] .ua-dialogo p { margin: 0 0 10px; }
+
+/* ================= Portada Pro: "Un globo para vos" ================= */
+/* El mismo estado inicial que Premium (nubes de abajo, estrellas, "Tocá para abrir"), siempre: con movimiento reducido queda fijo. */
+[data-tema="unicornio-arcoiris"] .ua-portada--pro:not(.ua-portada--abriendo) :is(.ua-obj--arcoiris, .ua-obj--unicornio, .ua-obj--globos, .ua-obj--floresIzq, .ua-obj--floresDer, .ua-escena__numero, .ua-obj--suelto[data-tipo="corazon"], .ua-cabecera) { opacity: 0; }
+[data-tema="unicornio-arcoiris"] .ua-portada--pro .ua-portada__tocar { translate: 0 7cqw; }
+
+/* El globo solo, en el centro de la escena (el ancho y las distancias, en cqw de la escena) */
+[data-tema="unicornio-arcoiris"] .ua-globo-pro { position: absolute; top: 4cqw; left: 38cqw; z-index: 8; display: block; width: 24cqw; transform-origin: 50% 0; pointer-events: none; }
+[data-tema="unicornio-arcoiris"] .ua-globo-pro__flota { position: relative; display: block; transform-origin: 50% 30%; }
+[data-tema="unicornio-arcoiris"] .ua-globo-pro__globo { position: relative; display: block; }
+/* la etiqueta de papel: rectángulo con una esquina cortada y un ojal, borde frambuesa fino y sombra de papel */
+[data-tema="unicornio-arcoiris"] .ua-etiqueta-pro {
+  position: absolute;
+  top: calc(100% - 5.5cqw);
+  left: 50%;
+  display: block;
+  width: 56cqw;
+  margin-left: -28cqw;
+  filter: var(--t-sombra-recorte);
+}
+[data-tema="unicornio-arcoiris"] .ua-etiqueta-pro__papel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 17cqw;
+  padding: 5.5cqw 4cqw 2.4cqw;
+  background: var(--t-texto-frambuesa);
+  clip-path: polygon(0 0, calc(100% - 5cqw) 0, 100% 5cqw, 100% 100%, 0 100%);
+  color: var(--t-texto-frambuesa);
+}
+[data-tema="unicornio-arcoiris"] .ua-etiqueta-pro__papel::before {
+  content: "";
+  position: absolute;
+  inset: 0.45cqw;
+  background: var(--t-crema);
+  clip-path: polygon(0 0, calc(100% - 4.6cqw) 0, 100% 4.6cqw, 100% 100%, 0 100%);
+}
+/* el ojal */
+[data-tema="unicornio-arcoiris"] .ua-etiqueta-pro__papel::after {
+  content: "";
+  position: absolute;
+  top: 1.6cqw;
+  left: 50%;
+  width: 2.6cqw;
+  height: 2.6cqw;
+  margin-left: -1.3cqw;
+  box-sizing: border-box;
+  border: 0.45cqw solid var(--t-texto-frambuesa);
+  border-radius: 50%;
+  background: var(--t-papel);
+}
+[data-tema="unicornio-arcoiris"] .ua-etiqueta-pro__para { position: relative; font-family: var(--t-fuente-titulo); font-size: max(13px, 3.6cqw); letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.1; }
+[data-tema="unicornio-arcoiris"] .ua-etiqueta-pro__nombre {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  font-family: var(--t-fuente-frase);
+  font-weight: 700;
+  /* una sola línea: la letra baja con el largo del nombre ("Sofía Ruiz y Tomás" entra en 56 cqw) */
+  font-size: min(9.5cqw, calc(112cqw / var(--ua-largo, 6)));
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+}
+[data-tema="unicornio-arcoiris"] .ua-etiqueta-pro__tinta { display: inline-block; padding: 0 0.12em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Estado inicial: el globo flota (±8 px, ±3°) y el nombre se escribe (~1,8 s) */
+  [data-tema="unicornio-arcoiris"] .ua-portada--pro.ua-portada--animada .ua-globo-pro__flota { animation: ua-flota-pro 5.4s ease-in-out infinite; }
+  [data-tema="unicornio-arcoiris"] .ua-portada--pro.ua-portada--animada .ua-etiqueta-pro { animation: ua-etiqueta-entra 500ms ease 400ms both; }
+  [data-tema="unicornio-arcoiris"] .ua-portada--pro.ua-portada--animada .ua-etiqueta-pro__tinta { animation: ua-escribe 1.8s cubic-bezier(0.45, 0.05, 0.4, 1) 700ms both; }
+
+  /* Apertura (~4,2 s): primero la etiqueta se suelta y cae girando y el globo sube en diagonal y se achica hasta el lugar del
+     racimo; el racimo aparece justo cuando llega (~2 s). La secuencia de Premium sigue igual, corrida --ua-previa (0,8 s). */
+  [data-tema="unicornio-arcoiris"] .ua-portada--pro.ua-portada--abriendo .ua-etiqueta-pro { animation: ua-etiqueta-cae 1.2s cubic-bezier(0.55, 0, 0.85, 0.4) both; }
+  [data-tema="unicornio-arcoiris"] .ua-portada--pro.ua-portada--abriendo .ua-globo-pro { animation: ua-globo-vuela 1.75s cubic-bezier(0.45, 0, 0.35, 1) 300ms both; }
+  [data-tema="unicornio-arcoiris"] .ua-portada--pro.ua-portada--abriendo .ua-obj--globos {
+    transform-origin: 50% 30%;
+    animation: ua-racimo-llega 650ms cubic-bezier(0.3, 1.5, 0.5, 1) 1.95s both, ua-balanceo 5s ease-in-out 2.9s infinite;
+  }
+  [data-tema="unicornio-arcoiris"] .ua-portada--pro.ua-portada--abriendo .ua-obj--arcoiris { animation-delay: calc(200ms + var(--ua-previa, 0ms)), calc(1.3s + var(--ua-previa, 0ms)); }
+  [data-tema="unicornio-arcoiris"] .ua-portada--pro.ua-portada--abriendo :is(.ua-obj--nubeGrande, .ua-obj--nubeChica) { animation-delay: calc(200ms + var(--ua-previa, 0ms)); }
+  [data-tema="unicornio-arcoiris"] .ua-portada--pro.ua-portada--abriendo .ua-obj--unicornio { animation-delay: calc(800ms + var(--ua-previa, 0ms)); }
+  [data-tema="unicornio-arcoiris"] .ua-portada--pro.ua-portada--abriendo .ua-escena__numero { animation-delay: calc(1.1s + var(--ua-previa, 0ms)); }
+  [data-tema="unicornio-arcoiris"] .ua-portada--pro.ua-portada--abriendo .ua-numero__corona { animation-delay: calc(1.75s + var(--ua-previa, 0ms)); }
+  [data-tema="unicornio-arcoiris"] .ua-portada--pro.ua-portada--abriendo .ua-numero__corazon { animation-delay: calc(2.2s + var(--ua-previa, 0ms)); }
+  [data-tema="unicornio-arcoiris"] .ua-portada--pro.ua-portada--abriendo .ua-numero__cinta { animation-delay: calc(2.15s + var(--ua-previa, 0ms)); }
+  [data-tema="unicornio-arcoiris"] .ua-portada--pro.ua-portada--abriendo .ua-obj--floresIzq { animation-delay: calc(1.3s + var(--ua-previa, 0ms)); }
+  [data-tema="unicornio-arcoiris"] .ua-portada--pro.ua-portada--abriendo .ua-obj--floresDer { animation-delay: calc(1.45s + var(--ua-previa, 0ms)); }
+  [data-tema="unicornio-arcoiris"] .ua-portada--pro.ua-portada--abriendo .ua-obj--suelto[data-tipo="estrella"] { animation-delay: calc(1.7s + var(--ua-previa, 0ms) + var(--ua-i, 0) * 45ms); }
+  [data-tema="unicornio-arcoiris"] .ua-portada--pro.ua-portada--abriendo .ua-obj--suelto[data-tipo="corazon"] { animation-delay: calc(2s + var(--ua-previa, 0ms) + var(--ua-i, 0) * 45ms); }
+  [data-tema="unicornio-arcoiris"] .ua-portada--pro.ua-portada--abriendo .ua-cabecera { animation-delay: calc(2.3s + var(--ua-previa, 0ms)); }
+}
+@keyframes ua-flota-pro {
+  0%, 100% { translate: 0 -8px; rotate: -3deg; }
+  50% { translate: 0 8px; rotate: 3deg; }
+}
+@keyframes ua-etiqueta-entra {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ua-escribe {
+  from { clip-path: inset(-20% 100% -20% -2%); }
+  to { clip-path: inset(-20% -6% -20% -2%); }
+}
+@keyframes ua-etiqueta-cae {
+  0% { translate: 0 0; rotate: 0deg; opacity: 1; }
+  15% { translate: -1cqw -2cqw; rotate: -8deg; }
+  75% { opacity: 1; }
+  100% { translate: -14cqw 110cqw; rotate: -250deg; opacity: 0; }
+}
+/* el globo sube en diagonal a la derecha y se achica hasta el tamaño de un globo del racimo (el centro del racimo: ~85 % de la escena) */
+@keyframes ua-globo-vuela {
+  0% { translate: 0 0; scale: 1; opacity: 1; }
+  12% { translate: -1cqw 2cqw; scale: 1; }
+  88% { opacity: 1; }
+  100% { translate: 35cqw -4cqw; scale: 0.5; opacity: 0; }
+}
+@keyframes ua-racimo-llega {
+  0% { scale: 0.55; opacity: 0; }
+  60% { scale: 1.07; opacity: 1; }
+  100% { scale: 1; opacity: 1; }
+}

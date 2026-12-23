@@ -7,7 +7,7 @@ import { Recorte } from './Adorno.jsx'
 // sueltos. Posiciones y anchos en composicion.js (TAPA y SUELTOS), en % de la caja de la escena; capas en base.css.
 const RECORTES = ['arcoiris', 'nubeGrande', 'nubeChica', 'floresIzq', 'floresDer', 'unicornio', 'globos']
 
-export default function Escena({ evento, tema }) {
+export default function Escena({ evento, tema, children }) {
   const { assets } = tema
   const num = TAPA.numero
   return (
@@ -31,6 +31,7 @@ export default function Escena({ evento, tema }) {
       <span className="ua-escena__numero" style={{ left: `${num.x}%`, top: `${(num.y / ALTO_ESCENA) * 100}%`, zIndex: num.z }}>
         <NumeroPapel edad={evento.edad} tema={tema} ancho={`${num.ancho}cqw`} />
       </span>
+      {children}
     </div>
   )
 }

@@ -57,7 +57,7 @@ const eventoDemo = {
   anfitriones: ['Carolina y Diego'], // los papás
   dressCode: {
     texto: 'Vení cómodo para jugar',
-    descripcion: '¡Vení cómodo para jugar! Si querés, sumate a los colores del arcoíris.',
+    descripcion: '¡Vení cómodo para jugar! Si querés, sumate con algo de unicornio o arcoíris.',
     nota: '',
     vestimenta: [
       { nombre: 'Ellas', detalle: 'ropa cómoda', icono: 'vestido' },
@@ -131,17 +131,17 @@ const tema = {
   // Panel de los anfitriones (src/panel/README.md): adorno chico en el encabezado
   panel: { adorno: buscar('globo-solo'), adornoPos: 'encabezado' },
   secciones: {
-    bienvenida: lazy(() => import('./secciones/Pendiente.jsx')),
-    lugar: lazy(() => import('./secciones/Pendiente.jsx')),
-    dresscode: lazy(() => import('./secciones/Pendiente.jsx')),
-    regalos: lazy(() => import('./secciones/Pendiente.jsx')),
-    confirmacion: lazy(() => import('./secciones/Pendiente.jsx')),
-    cuentaRegresiva: lazy(() => import('./secciones/Pendiente.jsx')),
-    programa: lazy(() => import('./secciones/Pendiente.jsx')),
-    historia: lazy(() => import('./secciones/Pendiente.jsx')),
-    hospedaje: lazy(() => import('./secciones/Pendiente.jsx')),
-    mesa: lazy(() => import('./secciones/Pendiente.jsx')),
-    album: lazy(() => import('./secciones/Pendiente.jsx')),
+    bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
+    lugar: lazy(() => import('./secciones/Lugar.jsx')),
+    dresscode: lazy(() => import('./secciones/Dresscode.jsx')),
+    regalos: lazy(() => import('./secciones/Regalos.jsx')),
+    confirmacion: lazy(() => import('./secciones/Confirmacion.jsx')),
+    cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),
+    programa: lazy(() => import('./secciones/Programa.jsx')),
+    historia: lazy(() => import('./secciones/Historia.jsx')),
+    hospedaje: lazy(() => import('./secciones/Hospedaje.jsx')),
+    mesa: lazy(() => import('./secciones/Mesa.jsx')),
+    album: lazy(() => import('./secciones/Album.jsx')),
   },
   assets: {
     ...Object.fromEntries(IMAGENES.map((n) => [n, buscar(ARCHIVO(n))])),
@@ -161,6 +161,9 @@ const tema = {
     // portada y tapa
     fraseTapa: '¡Te invitamos al cumple de nuestra {apodo}!',
     apodoPorDefecto: 'princesa',
+    tapaTexto: '¡Nos encantaría compartir este día tan especial con vos!',
+    nosVemos: '¡Nos vemos!',
+    inicioFiesta: 'Inicio de la fiesta',
     anito: 'añito',
     anitos: 'añitos',
     // bienvenida
@@ -176,7 +179,7 @@ const tema = {
     // dress code
     vestimenta: '¿Cómo venir?',
     paleta: 'Paleta de la fiesta',
-    dressCodeTexto: '¡Vení cómodo para jugar! Si querés, sumate a los colores del arcoíris.',
+    dressCodeTexto: '¡Vení cómodo para jugar! Si querés, sumate con algo de unicornio o arcoíris.',
     // regalos
     regalos: 'Si querés hacerme un regalo',
     copiar: 'Copiar',

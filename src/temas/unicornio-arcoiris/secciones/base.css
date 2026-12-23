@@ -1,5 +1,5 @@
 /* Base de las secciones de "Unicornio y arcoíris": todo scoped en [data-tema="unicornio-arcoiris"] y con variables de tema.css.
-   Pendiente: las secciones se construyen en las tareas siguientes (ver composicion.js). */
+   Orden: utilidades, marco, portada/tapa (cabecera, escena, fila de datos), secciones, botones, pie, número de papel. */
 
 [data-tema="unicornio-arcoiris"] .ua-solo-lector {
   position: absolute;
@@ -9,6 +9,420 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* ---- Marco fino dorado (portada y tapa) ---- */
+[data-tema="unicornio-arcoiris"] .ua-marco {
+  position: absolute;
+  inset: 3.2cqw;
+  z-index: 8;
+  border: 1px solid var(--t-dorado);
+  pointer-events: none;
+}
+[data-tema="unicornio-arcoiris"] .ua-marco__esquina {
+  position: absolute;
+  width: 5cqw;
+  height: 5cqw;
+  border: 0 solid var(--t-dorado);
+}
+[data-tema="unicornio-arcoiris"] .ua-marco__esquina--ai { top: -1px; left: -1px; border-width: 3px 0 0 3px; }
+[data-tema="unicornio-arcoiris"] .ua-marco__esquina--ad { top: -1px; right: -1px; border-width: 3px 3px 0 0; }
+[data-tema="unicornio-arcoiris"] .ua-marco__esquina--bi { bottom: -1px; left: -1px; border-width: 0 0 3px 3px; }
+[data-tema="unicornio-arcoiris"] .ua-marco__esquina--bd { right: -1px; bottom: -1px; border-width: 0 3px 3px 0; }
+[data-tema="unicornio-arcoiris"] .ua-marco__corazon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4.6cqw;
+  max-width: 22px;
+  height: auto;
+  padding: 0 6px;
+  translate: -50% -52%;
+  background: var(--t-papel);
+  fill: var(--t-dorado);
+  box-sizing: content-box;
+}
+
+/* ---- Cabecera: la frase de la invitación ---- */
+[data-tema="unicornio-arcoiris"] .ua-cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+}
+[data-tema="unicornio-arcoiris"] .ua-cabecera__frase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-weight: 400;
+  color: var(--t-texto-frambuesa);
+}
+[data-tema="unicornio-arcoiris"] .ua-cabecera__prata {
+  font-family: var(--t-fuente-titulo);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  padding-left: 0.14em; /* compensa el espaciado de la última letra */
+}
+[data-tema="unicornio-arcoiris"] .ua-cabecera__prata--grande { font-size: clamp(19px, 6.8cqw, 30px); }
+[data-tema="unicornio-arcoiris"] .ua-cabecera__prata--chica { font-size: clamp(14px, 4.7cqw, 21px); }
+[data-tema="unicornio-arcoiris"] .ua-cabecera__destacada {
+  margin-top: 0.5cqw;
+  font-family: var(--t-fuente-frase);
+  font-size: clamp(28px, 10.4cqw, 46px);
+  font-weight: 500;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+[data-tema="unicornio-arcoiris"] .ua-filete--cabecera {
+  width: 62cqw;
+  max-width: 260px;
+  margin: 2.4cqw auto 0;
+}
+
+/* ---- Escena de papel recortado (portada y tapa) ---- */
+[data-tema="unicornio-arcoiris"] .ua-escena {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, calc((100svh - 330px) / 0.8));
+  min-width: 200px;
+  aspect-ratio: 100 / var(--ua-alto-n, 80);
+  margin: 1cqw auto 6cqw;
+  isolation: isolate; /* las capas de la escena no pasan por encima del texto de al lado */
+}
+[data-tema="unicornio-arcoiris"] .ua-obj {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+[data-tema="unicornio-arcoiris"] .ua-obj__img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+[data-tema="unicornio-arcoiris"] .ua-obj__img--sola { filter: var(--t-sombra-recorte); }
+[data-tema="unicornio-arcoiris"] .ua-obj__sombra {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+[data-tema="unicornio-arcoiris"] .ua-escena__numero {
+  position: absolute;
+  display: block;
+}
+
+/* ---- Portada ---- */
+[data-tema="unicornio-arcoiris"] .ua-portada {
+  position: relative;
+  container-type: inline-size;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background-color: var(--t-papel);
+  background-image: url("../assets/papel-crema.webp");
+  background-repeat: repeat;
+  color: var(--t-texto-frambuesa);
+  font: inherit;
+  cursor: pointer;
+  touch-action: none; /* deslizar abre la portada, no desplaza la página */
+  -webkit-tap-highlight-color: transparent;
+}
+[data-tema="unicornio-arcoiris"] .ua-portada:focus-visible {
+  outline: 2px solid var(--t-texto-frambuesa);
+  outline-offset: -8px;
+}
+[data-tema="unicornio-arcoiris"] .ua-portada--fundido {
+  opacity: 0;
+  transition: opacity var(--ua-fundido, 600ms) ease;
+}
+[data-tema="unicornio-arcoiris"] .ua-portada__contenido {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 9cqw 5cqw 8cqw;
+}
+[data-tema="unicornio-arcoiris"] .ua-portada__tocar {
+  position: relative;
+  z-index: 9;
+  margin-top: 0;
+  font-size: max(14px, 4cqw);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---- Tapa: la misma composición, con el texto, la fila de datos y "¡Nos vemos!" ---- */
+[data-tema="unicornio-arcoiris"] .ua-tapa {
+  position: relative;
+  container-type: inline-size;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-image: url("../assets/papel-crema.webp");
+  background-repeat: repeat;
+}
+[data-tema="unicornio-arcoiris"] .ua-tapa__contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10cqw 5cqw 9cqw;
+  text-align: center;
+}
+[data-tema="unicornio-arcoiris"] .ua-tapa .ua-escena { width: 100%; margin-bottom: 8cqw; }
+[data-tema="unicornio-arcoiris"] .ua-tapa__texto {
+  position: relative;
+  z-index: 9;
+  max-width: 24ch;
+  margin: 3cqw 0 0;
+  font-size: clamp(17px, 5cqw, 21px);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+[data-tema="unicornio-arcoiris"] .ua-tapa__nosvemos {
+  margin: 3cqw 0 0;
+  font-family: var(--t-fuente-frase);
+  font-size: clamp(30px, 9.6cqw, 42px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+/* Fila de datos: fecha · hora · lugar, tres columnas separadas por líneas verticales finas doradas */
+[data-tema="unicornio-arcoiris"] .ua-datos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  margin: 3.4cqw 0;
+}
+[data-tema="unicornio-arcoiris"] .ua-dato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1cqw;
+  min-width: 0;
+  padding: 0 1.6cqw;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+[data-tema="unicornio-arcoiris"] .ua-dato + .ua-dato { border-left: 1px solid var(--t-dorado); }
+[data-tema="unicornio-arcoiris"] .ua-dato__icono {
+  width: max(22px, 7cqw);
+  height: auto;
+  color: var(--t-dorado);
+}
+[data-tema="unicornio-arcoiris"] .ua-dato__grande {
+  font-family: var(--t-fuente-numero);
+  font-size: clamp(40px, 13.5cqw, 60px);
+  font-weight: 600;
+  line-height: 1;
+}
+[data-tema="unicornio-arcoiris"] .ua-dato__grande--hora { font-size: clamp(25px, 8cqw, 36px); margin-top: 1.2cqw; padding-top: 1.4cqw; }
+[data-tema="unicornio-arcoiris"] .ua-dato__prata {
+  font-family: var(--t-fuente-titulo);
+  font-size: clamp(14px, 4.4cqw, 19px);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+}
+[data-tema="unicornio-arcoiris"] .ua-dato__prata--lugar { font-size: clamp(13px, 4cqw, 17px); letter-spacing: 0.06em; margin-top: 1cqw; }
+[data-tema="unicornio-arcoiris"] .ua-dato__chico {
+  font-size: clamp(12px, 3.5cqw, 15px);
+  font-weight: 500;
+  line-height: 1.3;
+}
+[data-tema="unicornio-arcoiris"] .ua-dato__chico--caps { text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* ---- Divisor con corazoncito ---- */
+[data-tema="unicornio-arcoiris"] .ua-filete {
+  display: block;
+  width: 240px;
+  max-width: 70%;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+[data-tema="unicornio-arcoiris"] .ua-filete__linea {
+  fill: none;
+  stroke: var(--t-dorado);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+[data-tema="unicornio-arcoiris"] .ua-filete__corazon { fill: var(--t-dorado); }
+
+/* ---- Secciones ---- */
+[data-tema="unicornio-arcoiris"] .ua-s {
+  position: relative;
+  container-type: inline-size;
+  overflow: clip; /* los recortes asoman por un costado sin generar scroll horizontal */
+  padding: 14px 28px 48px;
+  font-family: var(--t-fuente-texto);
+  font-size: 18px;
+  line-height: 1.55;
+  text-align: center;
+  color: var(--t-texto-frambuesa);
+  overflow-wrap: anywhere;
+}
+[data-tema="unicornio-arcoiris"] .ua-s :where(p, h2, h3, ul, dl, dd) { margin: 0; }
+[data-tema="unicornio-arcoiris"] .ua-filete--seccion { margin: 0 auto 32px; }
+[data-tema="unicornio-arcoiris"] .ua-titulo {
+  margin: 0 0 16px;
+  font-family: var(--t-fuente-titulo);
+  font-size: clamp(20px, 6.2cqw, 28px);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--t-texto-frambuesa);
+}
+[data-tema="unicornio-arcoiris"] .ua-texto { max-width: 31ch; margin: 0 auto 14px; }
+[data-tema="unicornio-arcoiris"] .ua-firma {
+  margin-top: 8px;
+  font-family: var(--t-fuente-frase);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+[data-tema="unicornio-arcoiris"] .ua-nota { margin-top: 4px; font-size: 16px; color: var(--t-texto-suave); }
+[data-tema="unicornio-arcoiris"] .ua-etiqueta { font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+[data-tema="unicornio-arcoiris"] .ua-valor { font-size: 21px; font-weight: 600; }
+
+/* Recortes de adorno de sección: en el flujo, encima del título, asomando de un costado (nunca sobre el texto) */
+[data-tema="unicornio-arcoiris"] .ua-adorno {
+  position: relative;
+  display: block;
+  width: var(--ua-ancho, 30cqw);
+  margin-bottom: 8px;
+}
+[data-tema="unicornio-arcoiris"] .ua-adorno--izq { margin-left: -9cqw; }
+[data-tema="unicornio-arcoiris"] .ua-adorno--der { margin-left: auto; margin-right: -9cqw; }
+[data-tema="unicornio-arcoiris"] .ua-sueltos {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4cqw;
+  margin-bottom: 10px;
+}
+[data-tema="unicornio-arcoiris"] .ua-suelto { position: relative; display: block; }
+[data-tema="unicornio-arcoiris"] .ua-suelto--a { translate: 0 2px; rotate: -8deg; }
+[data-tema="unicornio-arcoiris"] .ua-suelto--b { translate: 0 -6px; rotate: 10deg; }
+
+/* Botones: píldora frambuesa con texto crema; el secundario, con borde */
+[data-tema="unicornio-arcoiris"] .ua-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 12px 32px;
+  border: 1.5px solid var(--t-texto-frambuesa);
+  border-radius: var(--t-radio-boton);
+  background: var(--t-texto-frambuesa);
+  color: var(--t-crema);
+  font-family: var(--t-fuente-texto);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: var(--t-sombra-papel);
+  cursor: pointer;
+}
+[data-tema="unicornio-arcoiris"] .ua-boton--borde { background: transparent; color: var(--t-texto-frambuesa); box-shadow: none; }
+[data-tema="unicornio-arcoiris"] .ua-boton--chico { min-height: 42px; margin-top: 0; padding: 8px 22px; font-size: 14px; }
+[data-tema="unicornio-arcoiris"] .ua-boton:focus-visible { outline: 3px solid var(--t-texto-frambuesa); outline-offset: 3px; }
+[data-tema="unicornio-arcoiris"] .ua-botones { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 12px; }
+
+/* Lugar */
+[data-tema="unicornio-arcoiris"] .ua-dato-grande { font-size: 22px; font-weight: 600; line-height: 1.35; }
+[data-tema="unicornio-arcoiris"] .ua-dato-grande--fecha::first-letter { text-transform: uppercase; }
+[data-tema="unicornio-arcoiris"] .ua-dato-lugar {
+  margin-top: 20px;
+  font-family: var(--t-fuente-titulo);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+[data-tema="unicornio-arcoiris"] .ua-lugar .ua-texto { margin-top: 4px; margin-bottom: 18px; }
+
+/* Dress code: cinco círculos de papel con su nombre */
+[data-tema="unicornio-arcoiris"] .ua-paleta {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+[data-tema="unicornio-arcoiris"] .ua-paleta li { flex: 1 1 0; min-width: 0; max-width: 68px; }
+[data-tema="unicornio-arcoiris"] .ua-circulo {
+  display: block;
+  width: min(56px, 100%);
+  aspect-ratio: 1;
+  margin: 0 auto 8px;
+  border: 2px solid var(--t-crema);
+  border-radius: 50%;
+  box-shadow: var(--t-sombra-papel);
+}
+[data-tema="unicornio-arcoiris"] .ua-paleta__nombre { display: block; font-size: clamp(12px, 3.4cqw, 15px); font-weight: 600; letter-spacing: 0.04em; overflow-wrap: normal; }
+
+/* Regalos */
+[data-tema="unicornio-arcoiris"] .ua-regalo-fila { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 12px; }
+[data-tema="unicornio-arcoiris"] .ua-regalo-fila__regalo { position: relative; display: block; width: 24cqw; max-width: 104px; }
+[data-tema="unicornio-arcoiris"] .ua-regalo-fila__lado { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+[data-tema="unicornio-arcoiris"] .ua-suelto-chico { position: relative; display: block; width: 6.4cqw; max-width: 28px; }
+[data-tema="unicornio-arcoiris"] .ua-suelto-chico--a { rotate: -10deg; }
+[data-tema="unicornio-arcoiris"] .ua-suelto-chico--b { rotate: 12deg; translate: 6px 0; }
+[data-tema="unicornio-arcoiris"] .ua-dato-copiar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 18px;
+  max-width: 340px;
+  margin: 14px auto 0;
+  padding: 14px 18px;
+  border: 1px solid var(--t-rosa);
+  border-radius: var(--t-radio);
+  background: var(--t-crema);
+  box-shadow: var(--t-sombra-papel);
+}
+[data-tema="unicornio-arcoiris"] .ua-dato-copiar .ua-etiqueta { flex-basis: 100%; }
+[data-tema="unicornio-arcoiris"] .ua-talles {
+  max-width: 340px;
+  margin: 26px auto 0;
+  padding: 16px 18px 18px;
+  border: 1.5px dotted var(--t-dorado);
+  border-radius: var(--t-radio);
+}
+[data-tema="unicornio-arcoiris"] .ua-talles__titulo {
+  margin-bottom: 8px;
+  font-family: var(--t-fuente-frase);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+[data-tema="unicornio-arcoiris"] .ua-talles dl { display: flex; justify-content: center; gap: 40px; }
+
+/* Pie */
+[data-tema="unicornio-arcoiris"] .ua-pie { padding-bottom: 34px; }
+[data-tema="unicornio-arcoiris"] .ua-pie__arcoiris { position: relative; display: block; width: 36cqw; max-width: 150px; margin: 0 auto 10px; }
+[data-tema="unicornio-arcoiris"] .ua-pie p { font-size: 16px; color: var(--t-texto-suave); }
 
 /* ---- NumeroPapel (NumeroPapel.jsx): la edad como número de papel recortado ---- */
 [data-tema="unicornio-arcoiris"] .ua-numero {
@@ -36,23 +450,42 @@
   font-size: 2.2em;
   font-weight: 700;
   line-height: 0.95;
-  color: var(--t-rosa);
-  /* borde dorado (por detrás del relleno) y la sombra de papel en tres capas desplazadas */
+  color: var(--t-rosa-numero);
+  /* borde dorado marcado (~3 px) por detrás del relleno */
   -webkit-text-stroke: 0.045em var(--t-dorado);
   paint-order: stroke fill;
+  /* sombra de papel: una capa desplazada más oscura, otra lila y, detrás de todo, una sombra difusa */
   text-shadow:
-    0.03em 0.04em 0 var(--t-crema),
-    0.07em 0.09em 0 var(--t-lila),
-    0.11em 0.15em 0.04em color-mix(in srgb, var(--t-texto-frambuesa) 28%, transparent);
+    0.04em 0.055em 0 color-mix(in srgb, var(--t-texto-frambuesa) 55%, var(--t-rosa)),
+    0.08em 0.11em 0 var(--t-lila);
+  filter: drop-shadow(0 0.07em 0.09em color-mix(in srgb, var(--t-texto-frambuesa) 42%, transparent));
+}
+/* textura sutil de papel en el relleno: el papel crema, multiplicado sobre el rosa y recortado a la forma de la cifra */
+[data-tema="unicornio-arcoiris"] .ua-numero__cifra::after {
+  content: attr(data-cifra);
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  background: url("../assets/papel-crema.webp") center / 40% auto repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  mix-blend-mode: multiply;
+  opacity: 0.7;
 }
 [data-tema="unicornio-arcoiris"] .ua-numero__corazon {
   position: absolute;
   top: 1.05em;
-  right: 0.02em;
+  left: 50%;
   z-index: 3;
-  width: 0.26em;
+  width: 0.36em;
   height: auto;
+  translate: -50% 0;
   fill: var(--t-dorado);
+  stroke: var(--t-crema);
+  stroke-width: 1.4;
+  paint-order: stroke fill;
   filter: var(--t-sombra-recorte);
 }
 [data-tema="unicornio-arcoiris"] .ua-numero__cinta {

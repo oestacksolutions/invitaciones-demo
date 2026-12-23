@@ -356,6 +356,15 @@
 .panel__lista p {
   margin: 4px 0 0;
 }
+.panel__extras {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--p-suave);
+}
 .panel__cancion {
   color: var(--p-suave);
 }

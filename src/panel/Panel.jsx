@@ -4,6 +4,7 @@ import { eventoParaTema } from '../eventos/index.js'
 import { agregarInvitado, cambiarMesa, reiniciarDemo, useAlmacenDemo } from '../logica/almacenDemo.js'
 import { copiarTexto } from '../logica/copiar.js'
 import { fechaLarga } from '../logica/fechas.js'
+import { textoDeValor } from '../comun/camposRsvp.js'
 import { generarCodigo, listaInvitados, respuestaDe } from '../logica/invitados.js'
 import { linkWhatsapp } from '../logica/whatsapp.js'
 import NoEncontrado from '../paginas/NoEncontrado.jsx'
@@ -226,6 +227,15 @@ export default function Panel() {
                   <tr key={inv.codigo}>
                     <th scope="row" data-label="Invitado">
                       {inv.nombre}
+                      {r?.extras?.length > 0 && (
+                        <ul className="panel__extras">
+                          {r.extras.map((x) => (
+                            <li key={x.id}>
+                              {x.etiqueta}: {textoDeValor(x.valor)}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </th>
                     <td data-label="Lugares">{inv.lugares}</td>
                     <td data-label="Estado">

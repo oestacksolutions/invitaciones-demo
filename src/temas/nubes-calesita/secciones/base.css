@@ -1,16 +1,411 @@
 /* Base de las secciones de "Nubes y calesita": todo scoped en [data-tema="nubes-calesita"] y con variables de tema.css.
-   Pendiente: las secciones se construyen en las tareas siguientes (ver composicion.js). */
+   Orden: escena de bordados, bloque central (portada y tapa), secciones, botones, pie. */
 
-/* Títulos chicos en versalitas (Cormorant Garamond) */
+/* ---- Utilidades ---- */
+[data-tema="nubes-calesita"] .nc-solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 [data-tema="nubes-calesita"] .nc-versalitas {
   font-variant: small-caps;
   letter-spacing: 0.08em;
 }
-
 /* Edad: número muy grande en Cormorant (cifras lining) */
 [data-tema="nubes-calesita"] .nc-edad {
   font-family: var(--t-fuente-numero);
   font-weight: 500;
   font-variant-numeric: lining-nums;
   line-height: 0.9;
+}
+
+/* ---- Escena de bordados (portada y tapa): decoración sin texto, anclada a esquinas y costados, en cqw ---- */
+[data-tema="nubes-calesita"] .nc-escena {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+[data-tema="nubes-calesita"] .nc-obj {
+  position: absolute;
+  display: block;
+}
+[data-tema="nubes-calesita"] .nc-obj__img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+[data-tema="nubes-calesita"] .nc-obj__img--sola {
+  filter: var(--t-sombra-recorte);
+}
+[data-tema="nubes-calesita"] .nc-obj__sombra {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+[data-tema="nubes-calesita"] .nc-obj--nubeRosaSup { left: -8cqw; top: -3cqw; width: 40cqw; z-index: 3; }
+[data-tema="nubes-calesita"] .nc-obj--nubeCremaSup { left: -7cqw; top: 21cqw; width: 27cqw; z-index: 2; }
+[data-tema="nubes-calesita"] .nc-obj--globo { right: -1cqw; top: -3cqw; width: 25cqw; z-index: 4; }
+[data-tema="nubes-calesita"] .nc-obj--nubeChica { left: -4cqw; bottom: 30cqw; width: 24cqw; z-index: 3; }
+[data-tema="nubes-calesita"] .nc-obj--nubeCremaInf { left: -9cqw; bottom: -3cqw; width: 40cqw; z-index: 2; }
+[data-tema="nubes-calesita"] .nc-obj--estrellaIzq { left: 12cqw; top: 54%; width: 12cqw; z-index: 3; }
+[data-tema="nubes-calesita"] .nc-obj--estrellaDer { right: 12cqw; top: 54%; width: 12cqw; z-index: 3; transform: scaleX(-1); }
+[data-tema="nubes-calesita"] .nc-obj--perla { z-index: 3; }
+[data-tema="nubes-calesita"] .nc-obj--calesita { right: -4cqw; bottom: -2cqw; width: 33cqw; z-index: 4; }
+/* el caballito va delante de la calesita, como montado en ella */
+[data-tema="nubes-calesita"] .nc-obj--caballito { left: 14%; bottom: 2%; width: 66%; z-index: 5; }
+
+/* ---- Bloque central de la portada y la tapa ---- */
+[data-tema="nubes-calesita"] .nc-centro {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 6cqw 18cqw 0;
+  text-align: center;
+  color: var(--t-texto-rosa);
+}
+[data-tema="nubes-calesita"] .nc-centro > * {
+  display: block;
+}
+[data-tema="nubes-calesita"] .nc-centro__invitacion {
+  max-width: 62cqw;
+  font-size: clamp(15px, 4.6cqw, 21px);
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+}
+[data-tema="nubes-calesita"] .nc-filete--chico {
+  width: 50cqw;
+  max-width: 220px;
+  margin: 2.5cqw 0 0;
+}
+[data-tema="nubes-calesita"] .nc-centro__nombre {
+  margin-top: 1cqw;
+  font-family: var(--t-fuente-titulo);
+  font-size: 24cqw;
+  font-weight: 400;
+  line-height: 1.1;
+}
+[data-tema="nubes-calesita"] .nc-centro__cumple {
+  margin-top: -1cqw;
+  font-size: max(21px, 6.4cqw);
+  font-weight: 500;
+  font-variant: small-caps;
+  letter-spacing: 0.16em;
+}
+[data-tema="nubes-calesita"] .nc-centro__edad {
+  margin-top: 1cqw;
+  font-size: 34cqw;
+}
+
+/* Tapa: misma composición que la portada, más la fecha entre líneas punteadas y un corazón */
+[data-tema="nubes-calesita"] .nc-tapa {
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 10 / 17;
+  overflow: hidden;
+}
+[data-tema="nubes-calesita"] .nc-fecha {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  width: 100%;
+  margin-top: 6cqw;
+}
+[data-tema="nubes-calesita"] .nc-fecha__linea {
+  flex: 1;
+  border-top: 2px dotted var(--t-dorado);
+}
+[data-tema="nubes-calesita"] .nc-fecha__texto {
+  font-size: max(19px, 5.4cqw);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+[data-tema="nubes-calesita"] .nc-tapa__corazon {
+  width: 9cqw;
+  margin-top: 4cqw;
+  filter: var(--t-sombra-recorte);
+}
+[data-tema="nubes-calesita"] .nc-tapa__corazon img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- Filete con corazoncito dorado (separador de secciones y adorno de la portada) ---- */
+[data-tema="nubes-calesita"] .nc-filete {
+  display: block;
+  width: 240px;
+  max-width: 70%;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+[data-tema="nubes-calesita"] .nc-filete__linea {
+  fill: none;
+  stroke: var(--t-dorado);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+[data-tema="nubes-calesita"] .nc-filete__punto,
+[data-tema="nubes-calesita"] .nc-filete__corazon {
+  fill: var(--t-dorado);
+}
+[data-tema="nubes-calesita"] .nc-filete--chico {
+  max-width: 220px;
+}
+
+/* ---- Secciones ---- */
+[data-tema="nubes-calesita"] .nc-s {
+  position: relative;
+  container-type: inline-size;
+  overflow: clip; /* los bordados asoman por un costado sin generar scroll horizontal */
+  padding: 12px 26px 44px;
+  font-family: var(--t-fuente-texto);
+  font-size: 21px;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--t-texto-rosa);
+  overflow-wrap: anywhere;
+}
+[data-tema="nubes-calesita"] .nc-s :where(p, h2, h3, ul, dl, dd) {
+  margin: 0;
+}
+[data-tema="nubes-calesita"] .nc-filete--seccion {
+  margin: 0 auto 30px;
+}
+[data-tema="nubes-calesita"] .nc-titulo {
+  margin: 0 0 14px;
+  font-family: var(--t-fuente-titulo);
+  font-size: clamp(38px, 11.5cqw, 52px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--t-texto-rosa);
+}
+[data-tema="nubes-calesita"] .nc-texto {
+  max-width: 30ch;
+  margin: 0 auto 14px;
+}
+[data-tema="nubes-calesita"] .nc-firma {
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 600;
+  font-style: italic;
+}
+[data-tema="nubes-calesita"] .nc-nota {
+  margin-top: 4px;
+  font-size: 18px;
+  color: var(--t-texto-suave);
+}
+[data-tema="nubes-calesita"] .nc-etiqueta {
+  font-size: 17px;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.12em;
+}
+[data-tema="nubes-calesita"] .nc-valor {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* Bordado de adorno de sección: en el flujo, encima del título, asomando de un costado (nunca sobre el texto) */
+[data-tema="nubes-calesita"] .nc-adorno {
+  position: relative;
+  display: block;
+  width: var(--nc-ancho, 30cqw);
+  margin-bottom: 6px;
+}
+[data-tema="nubes-calesita"] .nc-adorno--izq {
+  margin-left: -9cqw;
+}
+[data-tema="nubes-calesita"] .nc-adorno--der {
+  margin-left: auto;
+  margin-right: -9cqw;
+}
+
+/* Botones: píldora rosa oscuro con texto crema; el secundario, con borde */
+[data-tema="nubes-calesita"] .nc-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: 6px;
+  padding: 12px 30px;
+  border: 1.5px solid var(--t-texto-rosa);
+  border-radius: var(--t-radio-boton);
+  background: var(--t-texto-rosa);
+  color: var(--t-crema);
+  font-family: var(--t-fuente-texto);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: var(--t-sombra-objeto);
+  cursor: pointer;
+}
+[data-tema="nubes-calesita"] .nc-boton--borde {
+  background: transparent;
+  color: var(--t-texto-rosa);
+  box-shadow: none;
+}
+[data-tema="nubes-calesita"] .nc-boton--chico {
+  min-height: 40px;
+  margin-top: 0;
+  padding: 8px 20px;
+  font-size: 15px;
+}
+[data-tema="nubes-calesita"] .nc-boton:focus-visible {
+  outline: 3px solid var(--t-dorado);
+  outline-offset: 3px;
+}
+[data-tema="nubes-calesita"] .nc-botones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+/* Bienvenida */
+[data-tema="nubes-calesita"] .nc-bienvenida {
+  padding-top: 0;
+}
+
+/* Lugar */
+[data-tema="nubes-calesita"] .nc-dato {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+[data-tema="nubes-calesita"] .nc-dato--fecha::first-letter {
+  text-transform: uppercase;
+}
+[data-tema="nubes-calesita"] .nc-dato--lugar {
+  margin-top: 18px;
+  font-size: 26px;
+}
+[data-tema="nubes-calesita"] .nc-lugar .nc-texto {
+  margin-bottom: 18px;
+}
+
+/* Dress code: tres círculos con su nombre */
+[data-tema="nubes-calesita"] .nc-paleta {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  margin-top: 20px;
+  padding: 0;
+  list-style: none;
+}
+[data-tema="nubes-calesita"] .nc-circulo {
+  display: block;
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 8px;
+  border: 1.5px solid var(--t-dorado);
+  border-radius: 50%;
+  box-shadow: var(--t-sombra-objeto);
+}
+[data-tema="nubes-calesita"] .nc-paleta__nombre {
+  font-size: 19px;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.12em;
+}
+
+/* Regalos */
+[data-tema="nubes-calesita"] .nc-regalo-fila {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+[data-tema="nubes-calesita"] .nc-regalo-fila__regalo {
+  position: relative;
+  display: block;
+  width: 24cqw;
+  max-width: 110px;
+}
+[data-tema="nubes-calesita"] .nc-regalo-fila__perlas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+[data-tema="nubes-calesita"] .nc-perlita {
+  position: relative;
+  display: block;
+  width: 5.5cqw;
+  max-width: 24px;
+}
+[data-tema="nubes-calesita"] .nc-perlita--b,
+[data-tema="nubes-calesita"] .nc-perlita--c {
+  width: 4cqw;
+  max-width: 17px;
+}
+[data-tema="nubes-calesita"] .nc-dato-copiar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 18px;
+  max-width: 340px;
+  margin: 14px auto 0;
+  padding: 12px 18px;
+  border: 1px solid var(--t-beige);
+  border-radius: var(--t-radio);
+  background: var(--t-crema);
+  box-shadow: var(--t-sombra-objeto);
+}
+[data-tema="nubes-calesita"] .nc-dato-copiar .nc-etiqueta {
+  flex-basis: 100%;
+}
+[data-tema="nubes-calesita"] .nc-talles {
+  max-width: 340px;
+  margin: 26px auto 0;
+  padding: 16px 18px 18px;
+  border: 1.5px dotted var(--t-dorado);
+  border-radius: var(--t-radio);
+}
+[data-tema="nubes-calesita"] .nc-talles__titulo {
+  margin-bottom: 8px;
+  font-family: var(--t-fuente-titulo);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+[data-tema="nubes-calesita"] .nc-talles dl {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+/* Pie */
+[data-tema="nubes-calesita"] .nc-pie {
+  padding-bottom: 30px;
+}
+[data-tema="nubes-calesita"] .nc-pie__calesita {
+  position: relative;
+  display: block;
+  width: 16cqw;
+  margin: 0 auto 8px;
+}
+[data-tema="nubes-calesita"] .nc-pie p {
+  font-size: 17px;
+  color: var(--t-texto-suave);
 }

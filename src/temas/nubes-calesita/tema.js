@@ -42,16 +42,17 @@ const eventoDemo = {
   fecha: '2027-05-15', // sábado
   huso: '-03:00',
   finFiesta: '18:00', // hora de fin (se muestra con la de inicio en Lugar)
+  horaRetiro: '18:00', // se muestra como "Hora de retiro" en Lugar; sacarlo para ocultarlo
   // Un solo lugar: la ceremonia repite a la recepción
   ceremonia: { ...LUGAR },
   recepcion: { ...LUGAR },
-  fraseBienvenida: 'Emma cumple su primer añito y queremos festejarlo con todo el cariño de quienes más la quieren. ¡Vengan a jugar, a reír y a soplar su primera velita!',
-  fraseBienvenidaGrupal: 'Emma cumple su primer añito y queremos festejarlo con todo el cariño de quienes más la quieren. ¡Los esperamos a todos!',
+  fraseBienvenida: 'Estamos felices de festejar un año lleno de risas, mimos y primeras veces. ¡Nos encantaría que nos acompañes!',
+  fraseBienvenidaGrupal: 'Estamos felices de festejar un año lleno de risas, mimos y primeras veces. ¡Nos encantaría que nos acompañen!',
   anfitriones: ['Sofía y Martín'], // los papás
   dressCode: {
     texto: 'Vení cómodo para jugar',
-    descripcion: 'Habrá juegos, música y mucho lugar para correr.',
-    nota: 'Si querés sumarte a la paleta de la fiesta: rosa, crema y dorado.',
+    descripcion: '¡Vení cómodo para jugar! Si querés, sumate a la paleta de la fiesta.',
+    nota: '',
     vestimenta: [
       { nombre: 'Ellas', detalle: 'ropa cómoda', icono: 'vestido' },
       { nombre: 'Ellos', detalle: 'ropa cómoda', icono: 'traje' },
@@ -62,7 +63,7 @@ const eventoDemo = {
       { variable: '--t-dorado', nombre: 'Dorado' },
     ],
   },
-  fraseRegalos: 'Tu presencia es el mejor regalo. Si querés tener un detalle con Emma, acá van sus talles.',
+  fraseRegalos: 'Tu presencia es mi mejor regalo. Si querés tener un detalle conmigo, podés colaborar con el alias o mirar mis talles.',
   alias: 'emma.cumple1',
   titularAlias: 'Sofía Márquez',
   // Talles de Emma, para regalar ropa y calzado
@@ -111,21 +112,21 @@ const tema = {
   // Panel de los anfitriones (src/panel/README.md): adorno chico en el encabezado
   panel: { adorno: buscar('globo'), adornoPos: 'encabezado' },
   secciones: {
-    bienvenida: lazy(() => import('./secciones/Pendiente.jsx')),
-    lugar: lazy(() => import('./secciones/Pendiente.jsx')),
-    dresscode: lazy(() => import('./secciones/Pendiente.jsx')),
-    regalos: lazy(() => import('./secciones/Pendiente.jsx')),
-    confirmacion: lazy(() => import('./secciones/Pendiente.jsx')),
-    cuentaRegresiva: lazy(() => import('./secciones/Pendiente.jsx')),
-    programa: lazy(() => import('./secciones/Pendiente.jsx')),
-    historia: lazy(() => import('./secciones/Pendiente.jsx')),
-    hospedaje: lazy(() => import('./secciones/Pendiente.jsx')),
-    mesa: lazy(() => import('./secciones/Pendiente.jsx')),
-    album: lazy(() => import('./secciones/Pendiente.jsx')),
+    bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
+    lugar: lazy(() => import('./secciones/Lugar.jsx')),
+    dresscode: lazy(() => import('./secciones/Dresscode.jsx')),
+    regalos: lazy(() => import('./secciones/Regalos.jsx')),
+    confirmacion: lazy(() => import('./secciones/Confirmacion.jsx')),
+    cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),
+    programa: lazy(() => import('./secciones/Programa.jsx')),
+    historia: lazy(() => import('./secciones/Historia.jsx')),
+    hospedaje: lazy(() => import('./secciones/Hospedaje.jsx')),
+    mesa: lazy(() => import('./secciones/Mesa.jsx')),
+    album: lazy(() => import('./secciones/Album.jsx')),
   },
   assets: {
     ...Object.fromEntries(IMAGENES.map((n) => [n, buscar(ARCHIVO(n))])),
-    miniatura: buscar('nube-rosa'),
+    miniatura: buscar('globo'),
     musica,
   },
   paletaDressCode: [
@@ -137,30 +138,32 @@ const tema = {
     abrirEtiqueta: 'Abrir la invitación de {nombres}',
     tocar: 'Tocá para abrir',
     // portada y tapa
-    invitacion: 'Te invitamos a festejar',
-    cumple: '¡{nombre} cumple {edad}!',
+    teInvito: '¡Te invito a mi cumple!',
+    cumpleVerbo: 'cumple',
     // bienvenida
     bienvenida: '¡{nombre} cumple {edad}!',
-    anos: 'año',
-    anosPlural: 'años',
+    bienvenidaTexto: 'Estamos felices de festejar un año lleno de risas, mimos y primeras veces. ¡Nos encantaría que nos acompañes!',
     deParteDe: 'Con mucho cariño, {anfitriones}',
     // lugar
-    lugar: 'Dónde y cuándo',
-    desde: 'Desde las {hora} hs',
-    hasta: 'hasta las {hora} hs',
+    lugar: '¿Dónde y cuándo?',
+    horario: 'de {desde} a {hasta} h',
+    retiro: 'Hora de retiro: {hora} h',
     verUbicacion: 'Ver ubicación',
     comoLlegar: 'Cómo llegar ›',
     // dress code
     vestimenta: '¿Cómo venir?',
     paleta: 'Paleta de la fiesta',
+    dressCodeTexto: '¡Vení cómodo para jugar! Si querés, sumate a la paleta de la fiesta.',
     // regalos
-    regalos: 'Regalos',
+    regalos: 'Si querés hacerme un regalo',
     copiar: 'Copiar',
-    talles: 'Sus talles',
+    copiado: '¡Copiado!',
+    talles: 'Mis talles',
     tallesRopa: 'Ropa',
     tallesCalzado: 'Calzado',
     // confirmación
     confirmacion: '¿Venís a jugar?',
+    confirmaAntes: 'Confirmá antes del {fecha}',
     antesDel: 'antes del {fecha}',
     confirmar: '¡Voy!',
     noPodemos: 'No podemos ir',

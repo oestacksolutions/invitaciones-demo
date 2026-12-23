@@ -13,51 +13,44 @@
 //   - En eventos de una persona, evento.nombres tiene un solo elemento y no lleva "&".
 
 // ---- PORTADA / TAPA ----
-// Posiciones en % del ANCHO del collage (también y, para que no dependa del alto): x e y = esquina superior izquierda,
-// ancho = ancho del objeto, rot = grados, z = capa. VALORES DE PARTIDA: se ajustan al armar la tapa con los assets reales.
-export const COLLAGE = {
-  nubeRosaSup: { x: -6, y: -2, ancho: 46, rot: 0, z: 3 }, // esquina superior izquierda (nube-rosa)
-  nubeCremaSup: { x: -4, y: 15, ancho: 30, rot: 0, z: 2 }, // debajo de la anterior, más chica (nube-crema)
-  globo: { x: 66, y: -2, ancho: 32, rot: 0, z: 4 }, // arriba a la derecha; flota en Premium/Pro
-  nubeChica: { x: 36, y: 33, ancho: 28, rot: 0, z: 2 }, // en el centro, sobre el nombre
-  estrellaIzq: { x: 14, y: 52, ancho: 12, rot: 0, z: 3 }, // estrella fugaz a la izquierda del centro
-  estrellaDer: { x: 72, y: 52, ancho: 12, rot: 0, z: 3, espejo: true }, // a la derecha, espejada
-  nubeRosaInf: { x: -8, y: 78, ancho: 36, rot: 0, z: 3 }, // esquina inferior izquierda
-  nubeCremaInf: { x: -6, y: 90, ancho: 46, rot: 0, z: 2 }, // debajo de la anterior
-  calesita: { x: 66, y: 76, ancho: 40, rot: 0, z: 4 }, // abajo a la derecha, asomando por el borde
-  caballito: { x: 70, y: 90, ancho: 22, rot: 0, z: 5 }, // delante de la calesita
-}
-
+// La escena (nubes, globo, calesita con su caballito, estrellas fugaces y perlas) es la misma en la portada y en la tapa
+// (secciones/Escena.jsx). Cada pieza está anclada a una esquina o a un costado, con su ancho en cqw (% del ancho de la
+// portada o la tapa), así no depende del alto de la pantalla. Las posiciones y los anchos están en secciones/base.css
+// (.nc-obj--*); acá solo van las perlas, que se reparten en % del ancho (x) y del alto (y).
 // Perlas sueltas (perla-1 a perla-8; en % del ancho): chicas, repartidas alrededor de las nubes y del globo
 export const PERLAS = [
-  { n: 1, x: 44, y: 6, ancho: 3 },
-  { n: 2, x: 6, y: 10, ancho: 2.4 },
-  { n: 3, x: 20, y: 22, ancho: 2.8 },
-  { n: 4, x: 8, y: 34, ancho: 2.2 },
-  { n: 5, x: 86, y: 40, ancho: 2.6 },
-  { n: 6, x: 30, y: 74, ancho: 2.8 },
-  { n: 7, x: 58, y: 70, ancho: 2.2 },
-  { n: 8, x: 18, y: 66, ancho: 2.4 },
+  { recorte: 'perla1', x: 46, y: 5, ancho: 3.6 },
+  { recorte: 'perla2', x: 9, y: 13, ancho: 2.8 },
+  { recorte: 'perla3', x: 30, y: 19, ancho: 2.6 },
+  { recorte: 'perla4', x: 14, y: 34, ancho: 2.4 },
+  { recorte: 'perla5', x: 88, y: 41, ancho: 3 },
+  { recorte: 'perla6', x: 66, y: 50, ancho: 2.4 },
+  { recorte: 'perla7', x: 34, y: 78, ancho: 2.6 },
+  { recorte: 'perla8', x: 60, y: 66, ancho: 2.8 },
 ]
 
-// Alto del collage en % del ancho (reserva el espacio antes de que carguen las imágenes)
-export const COLLAGE_ALTO = 130
-
-// Tamaño real en px de cada recorte (ancho, alto): se completa al pegar los assets (ver assets/README.md).
-// Cada "-sombra.webp" mide el recorte más un margen igual por cada lado (MARGEN_SOMBRA).
+// Tamaño real en px de cada recorte (ancho, alto). Cada "-sombra.webp" mide el recorte más 40 px por lado (MARGEN_SOMBRA).
 export const DIMENSIONES = {
-  nubeRosa: null,
-  nubeCrema: null,
-  nubeChica: null,
-  globo: null,
-  calesita: null,
-  caballito: null,
-  estrellaFugaz: null,
-  perlas: null,
-  corazon: null,
-  regalo: null,
-  torta: null,
-  chanchito: null,
+  nubeRosa: [680, 443],
+  nubeCrema: [640, 425],
+  nubeChica: [520, 341],
+  globo: [520, 839],
+  calesita: [640, 848],
+  caballito: [600, 642],
+  estrellaFugaz: [560, 526],
+  perlas: [600, 592],
+  perla1: [160, 162],
+  perla2: [120, 121],
+  perla3: [120, 121],
+  perla4: [120, 120],
+  perla5: [120, 121],
+  perla6: [120, 119],
+  perla7: [120, 121],
+  perla8: [120, 120],
+  corazon: [380, 356],
+  regalo: [560, 607],
+  torta: [560, 733],
+  chanchito: [600, 510],
 }
 export const MARGEN_SOMBRA = { default: 40 }
 

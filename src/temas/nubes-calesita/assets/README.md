@@ -11,10 +11,10 @@ más un margen igual por cada lado (se declara en `composicion.js`). Sin ella se
 
 | Archivo | Qué es |
 |---|---|
-| `nube-rosa.webp` | Nube grande rosa empolvado bordada con mostacillas (esquinas de la portada y la tapa). Es la miniatura del catálogo. |
+| `nube-rosa.webp` | Nube grande rosa empolvado bordada con mostacillas (esquinas de la portada y la tapa). |
 | `nube-crema.webp` | Nube grande crema y dorado (esquinas, debajo de la rosa). |
 | `nube-chica.webp` | Nube chica rosa y crema (centro de la tapa y adorno de secciones). |
-| `globo.webp` | Globo aerostático rosa y crema con canasto tejido (arriba a la derecha; baja en la portada Premium). También es el adorno del panel. |
+| `globo.webp` | Globo aerostático rosa y crema con canasto tejido (arriba a la derecha; baja en la portada Premium). Es la miniatura del catálogo y el adorno del panel. |
 | `calesita.webp` | Calesita con techo rosa y crema (abajo a la derecha; gira en la portada Pro). |
 | `caballito.webp` | Caballito de la calesita, para ir delante de ella. |
 | `estrella-fugaz.webp` | Estrella fugaz bordada con perlas, mirando a la izquierda (la de la derecha se espeja en CSS). |

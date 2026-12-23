@@ -19,20 +19,22 @@
 export const CANTIDAD = { estrella: 12, corazon: 6 }
 
 // ---- TAPA / PORTADA ----
-// Posiciones de la escena en % del ancho de la tapa o la portada (x, y = esquina superior izquierda de la pieza; ancho; capa z).
-// El alto de cada pieza sale de DIMENSIONES. Orden de atrás hacia adelante: arcoíris, flores, nubes, unicornio, número, globos.
+// La escena (secciones/Escena.jsx) es la misma en la portada y en la tapa. Es una caja de ancho completo y proporción ALTO_ESCENA
+// (alto = 80 % del ancho). Cada pieza se ancla con x e y en % del ancho y del alto de la escena y su ancho en % del ancho de la escena
+// (x e y = esquina superior izquierda; z = capa, de atrás hacia adelante). El alto de cada pieza sale de DIMENSIONES. El número de
+// la edad (NumeroPapel) no es un recorte: su "ancho" es el de --ua-numero-ancho.
+export const ALTO_ESCENA = 80
 export const TAPA = {
-  arcoiris: { x: 4, y: 20, ancho: 92, z: 1 }, // detrás de todo, arqueado sobre el número
-  floresIzq: { x: -6, y: 52, ancho: 34, z: 2 }, // a los costados
-  floresDer: { x: 72, y: 56, ancho: 34, z: 2 },
-  nubeGrande: { x: -10, y: 76, ancho: 62, z: 3 }, // abajo
-  nubeChica: { x: 50, y: 82, ancho: 54, z: 3 },
-  unicornio: { x: -4, y: 40, ancho: 50, z: 4 }, // a la izquierda, abrazando el número
-  numero: { x: 30, y: 36, ancho: 44, z: 5 }, // NumeroPapel (no es un recorte)
-  globos: { x: 66, y: 2, ancho: 32, z: 4 }, // arriba a la derecha
-  globoSolo: { x: 52, y: 14, ancho: 14, z: 4 }, // un globo suelto cerca de los globos
+  arcoiris: { x: 7, y: 2, ancho: 84, z: 1 }, // detrás de todo, arqueado sobre el número
+  nubeGrande: { x: -14, y: 56, ancho: 58, z: 2 }, // abajo, a la izquierda
+  nubeChica: { x: 58, y: 62, ancho: 50, z: 2 }, // abajo, a la derecha
+  floresIzq: { x: -2, y: 52, ancho: 22, z: 3 }, // a los costados, apoyadas en las nubes
+  floresDer: { x: 80, y: 58, ancho: 22, z: 3 },
+  unicornio: { x: -4, y: 14, ancho: 50, z: 4 }, // a la izquierda, abrazando el número
+  globos: { x: 71, y: -2, ancho: 28, z: 4 }, // arriba a la derecha
+  numero: { x: 36, y: 3, ancho: 44, z: 5 }, // NumeroPapel (no es un recorte)
 }
-// Estrellas y corazones sueltos (en % del ancho; ancho también en %): se reparten entre las piezas grandes sin taparlas.
+// Estrellas y corazones sueltos (x, y en % de la escena; ancho en % del ancho de la escena): se reparten entre las piezas grandes sin taparlas.
 // El nombre del recorte se arma como estrella<N> / corazon<N> (las más grandes, las de número bajo, van más cerca del centro).
 export const SUELTOS = [
   { tipo: 'estrella', n: 1, x: 12, y: 8, ancho: 7.0 },
@@ -105,6 +107,17 @@ export const FILA_DATOS = [
 // "¡Te invitamos al cumple de nuestra princesa!": textos.fraseTapa con {apodo}. El cliente cambia solo el apodo (evento.apodo,
 // por defecto textos.apodoPorDefecto) o la frase entera (evento.fraseTapa, que tiene prioridad). Va en Dancing Script.
 export const fraseDeTapa = (evento, textos) => evento.fraseTapa ?? textos.fraseTapa.replace('{apodo}', evento.apodo ?? textos.apodoPorDefecto)
+
+// Parte la frase de la tapa para ponerla en dos estilos: lo primero en Prata (mayúsculas espaciadas) y, desde "de nuestra …", la frase
+// destacada en Dancing Script. Devuelve { arriba: [palabras…], destacada }. "¡Te invitamos al cumple de nuestra princesa!" da
+// arriba = ['¡Te invitamos', 'al cumple'] y destacada = "de nuestra princesa!". Si la frase no tiene ese corte (frase propia), va
+// entera en Dancing Script. Las dos primeras palabras forman la primera línea y el resto la segunda.
+export function partirFraseTapa(frase) {
+  const corte = /\s(?=de nuestr[oa]s?\b)/i.exec(frase)
+  if (!corte) return { arriba: [], destacada: frase }
+  const arriba = frase.slice(0, corte.index).split(' ')
+  return { arriba: [arriba.slice(0, 2).join(' '), arriba.slice(2).join(' ')].filter(Boolean), destacada: frase.slice(corte.index + 1) }
+}
 
 // ---- SECCIONES POR PLAN (reinterpretadas para infantil; mismas claves que src/planes/planes.js e iguales a nubes-calesita) ----
 //

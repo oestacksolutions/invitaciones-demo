@@ -16,6 +16,7 @@
 
   /* pasteles: adornos, rellenos y paleta de la fiesta; nunca texto */
   --t-rosa: #f4c6d0;
+  --t-rosa-numero: #e8a0b3; /* rosa medio, entre el pastel y la frambuesa: relleno del número de la edad (NumeroPapel) */
   --t-celeste: #bcdcef;
   --t-lila: #d8c8ee;
   --t-amarillo: #f7e3a6;
@@ -49,12 +50,16 @@
 /* fondo crema (con papel repetible cuando exista assets/papel-crema.webp, ver assets/README.md) */
 [data-tema="unicornio-arcoiris"] .invitacion {
   background-color: var(--t-papel);
+  background-image: url("./assets/papel-crema.webp");
+  background-repeat: repeat;
   overflow-x: clip;
 }
 
 /* ---- Panel de los anfitriones (src/panel/README.md): fondo crema rosado, encabezado crema con globo y botones frambuesa ---- */
 [data-tema="unicornio-arcoiris"] {
   --panel-fondo: var(--t-papel);
+  --panel-fondo-imagen: url("./assets/papel-crema.webp");
+  --panel-fondo-tamano: auto;
   --panel-superficie: var(--t-crema);
   --panel-borde: var(--t-rosa);
   --panel-borde-fuerte: var(--t-texto-frambuesa);

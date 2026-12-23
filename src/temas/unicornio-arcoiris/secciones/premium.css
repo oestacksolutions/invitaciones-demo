@@ -1,1 +1,454 @@
-/* Plan Premium de "Unicornio y arcoíris": pendiente (ver composicion.js). */
+/* Plan Premium de "Unicornio y arcoíris": portada "Se arma el arcoíris", cuenta regresiva, programa, historia, funciones extra y
+   animaciones. Colores solo con variables de tema.css. Las animaciones usan transform/translate/rotate/scale, opacity, filter y
+   clip-path; las de las secciones solo con .ua-anima (funciones.animaciones) y las de la portada solo con .ua-portada--animada. */
+
+/* ---- íconos de línea fina ---- */
+[data-tema="unicornio-arcoiris"] .ua-icono {
+  display: block;
+  width: 34px;
+  height: 34px;
+  color: var(--t-texto-frambuesa);
+}
+[data-tema="unicornio-arcoiris"] .ua-icono--grande { width: 44px; height: 44px; flex: none; }
+[data-tema="unicornio-arcoiris"] .ua-icono--dato { width: 28px; height: 28px; }
+[data-tema="unicornio-arcoiris"] .ua-frase {
+  margin: 0 0 22px;
+  font-family: var(--t-fuente-frase);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+/* ================= Portada "Se arma el arcoíris" ================= */
+@media (prefers-reduced-motion: no-preference) {
+  /* Estado inicial: solo las nubes de abajo, las estrellas titilan (desfasadas) y "Tocá para abrir" respira */
+  [data-tema="unicornio-arcoiris"] .ua-portada--animada:not(.ua-portada--abriendo) :is(.ua-obj--arcoiris, .ua-obj--unicornio, .ua-obj--globos, .ua-obj--floresIzq, .ua-obj--floresDer, .ua-escena__numero, .ua-obj--suelto[data-tipo="corazon"], .ua-cabecera) {
+    opacity: 0;
+  }
+  [data-tema="unicornio-arcoiris"] .ua-portada--animada .ua-obj--suelto[data-tipo="estrella"] {
+    animation: ua-titila 3.4s ease-in-out infinite;
+    animation-delay: calc(var(--ua-i, 0) * -0.7s);
+  }
+  /* con la escena casi vacía las nubes quedan solas: el texto baja (translate, sin mover el layout) para no pisarlas */
+  [data-tema="unicornio-arcoiris"] .ua-portada--animada .ua-portada__tocar { translate: 0 7cqw; animation: ua-respira 3s ease-in-out infinite; }
+
+  /* Apertura (~3,4 s). Cada pieza termina exactamente en su lugar de la tapa. */
+  [data-tema="unicornio-arcoiris"] .ua-portada--abriendo { animation: ua-portada-fade 600ms ease calc(var(--ua-total, 3400ms) - 600ms) forwards; }
+  [data-tema="unicornio-arcoiris"] .ua-portada--abriendo .ua-portada__tocar { animation: ua-se-va 400ms ease both; }
+  /* a) el arcoíris se arma en abanico desde la base izquierda y rebota al terminar */
+  [data-tema="unicornio-arcoiris"] .ua-portada--abriendo .ua-obj--arcoiris {
+    transform-origin: 50% 100%;
+    animation: ua-abanico 1.1s cubic-bezier(0.3, 0.7, 0.3, 1) 200ms both, ua-rebote 700ms ease-out 1.3s both;
+  }
+  /* b) las nubes suben un poco y se acomodan */
+  [data-tema="unicornio-arcoiris"] .ua-portada--abriendo :is(.ua-obj--nubeGrande, .ua-obj--nubeChica) { animation: ua-nube 1.2s ease-in-out 200ms both; }
+  /* c) el unicornio asoma desde atrás de la nube de abajo, con un rebote */
+  [data-tema="unicornio-arcoiris"] .ua-portada--abriendo .ua-obj--unicornio { animation: ua-asoma 1.1s cubic-bezier(0.3, 0.9, 0.4, 1) 800ms both; }
+  /* d) el número crece desde abajo (0 → 1,1 → 1) y la corona cae desde arriba y rebota al apoyarse */
+  [data-tema="unicornio-arcoiris"] .ua-portada--abriendo .ua-escena__numero { transform-origin: 50% 100%; animation: ua-numero 750ms cubic-bezier(0.3, 1.2, 0.5, 1) 1.1s both; }
+  [data-tema="unicornio-arcoiris"] .ua-portada--abriendo .ua-numero__corona { animation: ua-corona 700ms cubic-bezier(0.4, 0, 0.7, 1) 1.75s both; }
+  [data-tema="unicornio-arcoiris"] .ua-portada--abriendo .ua-numero__corazon { animation: ua-pop 500ms cubic-bezier(0.3, 1.6, 0.5, 1) 2.2s both; }
+  /* e) la cinta se desenrolla de izquierda a derecha */
+  [data-tema="unicornio-arcoiris"] .ua-portada--abriendo .ua-numero__cinta { animation: ua-cinta 750ms cubic-bezier(0.4, 0.1, 0.3, 1) 2.15s both; }
+  /* f) los globos suben desde abajo a la derecha y quedan con un balanceo suave; las flores crecen desde los costados */
+  [data-tema="unicornio-arcoiris"] .ua-portada--abriendo .ua-obj--globos {
+    transform-origin: 50% 96%;
+    animation: ua-globos 1.3s cubic-bezier(0.25, 0.9, 0.4, 1) 1s both, ua-balanceo 5s ease-in-out 2.4s infinite;
+  }
+  [data-tema="unicornio-arcoiris"] .ua-portada--abriendo .ua-obj--floresIzq { transform-origin: 0 100%; animation: ua-crece 800ms cubic-bezier(0.3, 1.4, 0.5, 1) 1.3s both; }
+  [data-tema="unicornio-arcoiris"] .ua-portada--abriendo .ua-obj--floresDer { transform-origin: 100% 100%; animation: ua-crece 800ms cubic-bezier(0.3, 1.4, 0.5, 1) 1.45s both; }
+  /* estrellas y corazones: un destello y un pop, escalonados */
+  [data-tema="unicornio-arcoiris"] .ua-portada--abriendo .ua-obj--suelto[data-tipo="estrella"] {
+    animation: ua-destello 900ms ease-in-out calc(1.7s + var(--ua-i, 0) * 45ms) both;
+  }
+  [data-tema="unicornio-arcoiris"] .ua-portada--abriendo .ua-obj--suelto[data-tipo="corazon"] {
+    animation: ua-pop 600ms cubic-bezier(0.3, 1.6, 0.5, 1) calc(2s + var(--ua-i, 0) * 45ms) both;
+  }
+  /* g) aparecen los textos de arriba */
+  [data-tema="unicornio-arcoiris"] .ua-portada--abriendo .ua-cabecera { animation: ua-baja 700ms ease-out 2.3s both; }
+}
+
+@keyframes ua-titila {
+  0%, 100% { opacity: 0.55; scale: 0.85; }
+  50% { opacity: 1; scale: 1.12; }
+}
+@keyframes ua-respira {
+  0%, 100% { opacity: 0.75; scale: 1; }
+  50% { opacity: 1; scale: 1.06; }
+}
+@keyframes ua-portada-fade { to { opacity: 0; } }
+@keyframes ua-se-va { to { opacity: 0; } }
+/* el abanico: un polígono que gira desde la base izquierda (el origen está un poco afuera para no cortar la sombra) */
+@keyframes ua-abanico {
+  0% { clip-path: polygon(-10% 110%, -10% -10%, -10% -10%, 110% -10%); }
+  50% { clip-path: polygon(-10% 110%, -10% -10%, 110% -10%, 110% -10%); }
+  100% { clip-path: polygon(-10% 110%, -10% -10%, 110% -10%, 110% 110%); }
+}
+@keyframes ua-rebote {
+  0%, 100% { scale: 1; }
+  40% { scale: 1.035; }
+  70% { scale: 0.99; }
+}
+@keyframes ua-nube {
+  0%, 100% { translate: 0 0; }
+  40% { translate: 0 -3cqw; }
+  70% { translate: 0 1cqw; }
+}
+@keyframes ua-asoma {
+  0% { translate: 0 32%; rotate: -8deg; opacity: 0; z-index: 1; }
+  15% { opacity: 1; }
+  60% { translate: 0 -6%; rotate: 3deg; z-index: 1; }
+  84% { translate: 0 2%; rotate: -1deg; z-index: 1; }
+  85% { z-index: 4; }
+  100% { translate: 0 0; rotate: 0deg; opacity: 1; z-index: 4; }
+}
+@keyframes ua-numero {
+  0% { scale: 0; opacity: 0; }
+  15% { opacity: 1; }
+  65% { scale: 1.1; }
+  100% { scale: 1; opacity: 1; }
+}
+@keyframes ua-corona {
+  0% { translate: 0 -260%; rotate: -14deg; opacity: 0; }
+  10% { opacity: 1; }
+  60% { translate: 0 0; rotate: 2deg; }
+  75% { translate: 0 -14%; rotate: -1deg; }
+  90% { translate: 0 0; }
+  100% { translate: 0 0; rotate: 0deg; opacity: 1; }
+}
+@keyframes ua-pop {
+  0% { scale: 0; opacity: 0; }
+  60% { scale: 1.3; opacity: 1; }
+  100% { scale: 1; opacity: 1; }
+}
+@keyframes ua-cinta {
+  from { clip-path: inset(-25% 100% -25% -5%); }
+  to { clip-path: inset(-25% -5% -25% -5%); }
+}
+@keyframes ua-globos {
+  0% { translate: 22% 130%; opacity: 0; rotate: 6deg; }
+  15% { opacity: 1; }
+  70% { translate: -2% -4%; rotate: -3deg; }
+  100% { translate: 0 0; rotate: 0deg; opacity: 1; }
+}
+@keyframes ua-balanceo {
+  0%, 100% { rotate: 0deg; }
+  30% { rotate: 1.6deg; }
+  70% { rotate: -1.6deg; }
+}
+@keyframes ua-crece {
+  0% { scale: 0; opacity: 0; }
+  20% { opacity: 1; }
+  70% { scale: 1.08; }
+  100% { scale: 1; opacity: 1; }
+}
+@keyframes ua-destello {
+  0%, 100% { scale: 1; }
+  45% { scale: 1.5; }
+}
+@keyframes ua-baja {
+  from { opacity: 0; translate: 0 -2cqw; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* ================= ¡Falta poquito! ================= */
+[data-tema="unicornio-arcoiris"] .ua-cuenta__tarjetas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 360px;
+  margin: 0 -6px;
+}
+[data-tema="unicornio-arcoiris"] .ua-tarjeta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--t-crema);
+  box-shadow: var(--t-sombra-papel);
+}
+[data-tema="unicornio-arcoiris"] .ua-tarjeta__numero {
+  display: grid;
+  place-items: center;
+  padding: 14px 0 12px;
+}
+[data-tema="unicornio-arcoiris"] .ua-tarjeta--rosa .ua-tarjeta__numero { background: var(--t-rosa); }
+[data-tema="unicornio-arcoiris"] .ua-tarjeta--celeste .ua-tarjeta__numero { background: var(--t-celeste); }
+[data-tema="unicornio-arcoiris"] .ua-tarjeta--lila .ua-tarjeta__numero { background: var(--t-lila); }
+[data-tema="unicornio-arcoiris"] .ua-tarjeta--amarillo .ua-tarjeta__numero { background: var(--t-amarillo); }
+[data-tema="unicornio-arcoiris"] .ua-tarjeta__numero b {
+  font-family: var(--t-fuente-numero);
+  font-size: clamp(26px, 8.4cqw, 34px);
+  font-weight: 700;
+  line-height: 1;
+}
+[data-tema="unicornio-arcoiris"] .ua-tarjeta__etiqueta {
+  padding: 7px 1px 8px;
+  font-family: var(--t-fuente-titulo);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  overflow-wrap: normal;
+}
+
+/* ================= Así va a ser la fiesta: camino de papel y nubecitas ================= */
+[data-tema="unicornio-arcoiris"] .ua-ruta {
+  position: relative;
+  max-width: 340px;
+  margin: 24px auto 0;
+}
+[data-tema="unicornio-arcoiris"] .ua-camino {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+[data-tema="unicornio-arcoiris"] .ua-camino__banda {
+  fill: none;
+  stroke-width: 6px;
+  stroke-linecap: butt;
+  vector-effect: non-scaling-stroke;
+}
+[data-tema="unicornio-arcoiris"] .ua-camino__banda--rosa { stroke: var(--t-rosa); }
+[data-tema="unicornio-arcoiris"] .ua-camino__banda--amarillo { stroke: var(--t-amarillo); }
+[data-tema="unicornio-arcoiris"] .ua-camino__banda--menta { stroke: var(--t-menta); }
+[data-tema="unicornio-arcoiris"] .ua-camino__banda--celeste { stroke: var(--t-celeste); }
+[data-tema="unicornio-arcoiris"] .ua-camino__banda--lila { stroke: var(--t-lila); }
+[data-tema="unicornio-arcoiris"] .ua-ruta__lista {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+}
+[data-tema="unicornio-arcoiris"] .ua-ruta__item { display: flex; }
+[data-tema="unicornio-arcoiris"] .ua-ruta__item--izq { justify-content: flex-start; }
+[data-tema="unicornio-arcoiris"] .ua-ruta__item--der { justify-content: flex-end; }
+/* la nubecita: una tarjeta crema con dos "bultos" arriba; la sombra es una sola para toda la silueta */
+[data-tema="unicornio-arcoiris"] .ua-nubecita {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 62%;
+  padding: 14px 14px 12px;
+  border-radius: 30px;
+  background: var(--t-crema);
+  text-align: left;
+  filter: var(--t-sombra-recorte);
+}
+[data-tema="unicornio-arcoiris"] .ua-nubecita::before,
+[data-tema="unicornio-arcoiris"] .ua-nubecita::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: var(--t-crema);
+}
+[data-tema="unicornio-arcoiris"] .ua-nubecita::before { top: -12px; left: 16%; width: 34%; aspect-ratio: 1; }
+[data-tema="unicornio-arcoiris"] .ua-nubecita::after { top: -8px; right: 14%; width: 26%; aspect-ratio: 1; }
+[data-tema="unicornio-arcoiris"] .ua-nubecita > * { position: relative; z-index: 1; }
+[data-tema="unicornio-arcoiris"] .ua-nubecita__icono { flex: none; width: 32px; height: 32px; }
+[data-tema="unicornio-arcoiris"] .ua-nubecita__texto { display: flex; flex-direction: column; min-width: 0; }
+[data-tema="unicornio-arcoiris"] .ua-nubecita__hora {
+  font-family: var(--t-fuente-numero);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+[data-tema="unicornio-arcoiris"] .ua-nubecita__actividad { font-size: 15px; font-weight: 600; line-height: 1.25; }
+
+/* ================= Todo sobre mí ================= */
+/* marco de papel con borde ondulado (como un sello): un anillo de círculos crema alrededor de un fondo crema */
+[data-tema="unicornio-arcoiris"] .ua-sello {
+  position: relative;
+  width: 62cqw;
+  max-width: 260px;
+  margin: 10px auto 28px;
+  padding: 16px;
+  filter: var(--t-sombra-recorte);
+}
+[data-tema="unicornio-arcoiris"] .ua-sello::before,
+[data-tema="unicornio-arcoiris"] .ua-sello::after { content: ""; position: absolute; }
+[data-tema="unicornio-arcoiris"] .ua-sello::before {
+  inset: 0;
+  padding: 11px;
+  background: radial-gradient(circle 10px, var(--t-crema) 96%, transparent) 0 0 / 20px 20px round;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+[data-tema="unicornio-arcoiris"] .ua-sello::after { inset: 8px; background: var(--t-crema); }
+[data-tema="unicornio-arcoiris"] .ua-sello__foto {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 8px;
+}
+[data-tema="unicornio-arcoiris"] .ua-sello__estrella { position: absolute; z-index: 2; display: block; }
+[data-tema="unicornio-arcoiris"] .ua-sello__estrella--a { top: -6px; left: -10px; width: 36px; rotate: -14deg; }
+[data-tema="unicornio-arcoiris"] .ua-sello__estrella--b { top: 38%; right: -12px; width: 26px; rotate: 12deg; }
+[data-tema="unicornio-arcoiris"] .ua-sello__estrella--c { bottom: -6px; left: 14%; width: 22px; rotate: 8deg; }
+[data-tema="unicornio-arcoiris"] .ua-datos-sobre-mi {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+[data-tema="unicornio-arcoiris"] .ua-dato-sobre-mi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 14px 8px 14px;
+  border-radius: var(--t-radio);
+  background: var(--t-crema);
+  box-shadow: var(--t-sombra-papel);
+}
+[data-tema="unicornio-arcoiris"] .ua-dato-sobre-mi__disco {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+}
+[data-tema="unicornio-arcoiris"] .ua-dato-sobre-mi__disco--rosa { background: var(--t-rosa); }
+[data-tema="unicornio-arcoiris"] .ua-dato-sobre-mi__disco--celeste { background: var(--t-celeste); }
+[data-tema="unicornio-arcoiris"] .ua-dato-sobre-mi__disco--lila { background: var(--t-lila); }
+[data-tema="unicornio-arcoiris"] .ua-dato-sobre-mi__disco--amarillo { background: var(--t-amarillo); }
+[data-tema="unicornio-arcoiris"] .ua-dato-sobre-mi .ua-etiqueta { font-size: 13px; }
+[data-tema="unicornio-arcoiris"] .ua-dato-sobre-mi .ua-valor { font-size: 19px; line-height: 1.25; }
+/* playlist */
+[data-tema="unicornio-arcoiris"] .ua-playlist {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 340px;
+  margin: 30px auto 0;
+  padding: 22px 18px 24px;
+  border: 1.5px dotted var(--t-dorado);
+  border-radius: var(--t-radio);
+}
+[data-tema="unicornio-arcoiris"] .ua-playlist__titulo {
+  margin: 6px 0 4px;
+  font-family: var(--t-fuente-frase);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+[data-tema="unicornio-arcoiris"] .ua-playlist .ua-texto { margin-bottom: 10px; }
+
+/* ---- Lugar (Agendar) y ¿Cómo venir? (íconos) ---- */
+[data-tema="unicornio-arcoiris"] .ua-botones--fila { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 12px; }
+[data-tema="unicornio-arcoiris"] .ua-vestir { display: flex; align-items: center; justify-content: center; gap: 12px; }
+[data-tema="unicornio-arcoiris"] .ua-vestir .ua-texto { margin: 0; max-width: 22ch; }
+
+/* ---- música de fondo (solo con assets/musica.mp3) ---- */
+[data-tema="unicornio-arcoiris"] .ua-musica {
+  position: fixed;
+  right: max(14px, calc(50vw - 216px));
+  bottom: 14px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--t-dorado);
+  border-radius: 50%;
+  background: var(--t-texto-frambuesa);
+  color: var(--t-crema);
+  box-shadow: var(--t-sombra-papel);
+  cursor: pointer;
+}
+[data-tema="unicornio-arcoiris"] .ua-musica .ua-icono { width: 22px; height: 22px; color: inherit; }
+[data-tema="unicornio-arcoiris"] .ua-musica--pausada { opacity: 0.8; }
+[data-tema="unicornio-arcoiris"] .ua-musica:focus-visible { outline: 3px solid var(--t-texto-frambuesa); outline-offset: 3px; }
+
+/* ================= Animaciones al entrar en pantalla (logica/useAparecer.js): solo con .ua-anima =================
+   useAparecer no marca nada con prefers-reduced-motion: todo queda estático. */
+/* los recortes entran como un papel que se despega y se apoya (se mueve y el giro se corrige) y después se balancean muy suave */
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-adorno[data-aparece="oculto"] { opacity: 0; translate: -24cqw 4cqw; rotate: -12deg; }
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-adorno--der[data-aparece="oculto"] { translate: 24cqw 4cqw; rotate: 12deg; }
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-sueltos[data-aparece="oculto"] { opacity: 0; translate: 0 -3cqw; rotate: -8deg; }
+[data-tema="unicornio-arcoiris"] .ua-anima :is(.ua-adorno, .ua-sueltos)[data-aparece="visto"] {
+  transition:
+    opacity 600ms ease var(--aparece-retraso, 0ms),
+    translate 1000ms cubic-bezier(0.25, 1.15, 0.4, 1) var(--aparece-retraso, 0ms),
+    rotate 1000ms cubic-bezier(0.25, 1.15, 0.4, 1) var(--aparece-retraso, 0ms);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-tema="unicornio-arcoiris"] .ua-anima .ua-adorno[data-aparece="visto"] { animation: ua-balanceo-suave 7s ease-in-out 1.4s infinite; }
+}
+@keyframes ua-balanceo-suave {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  30% { translate: 0 -4px; rotate: 1.2deg; }
+  70% { translate: 0 3px; rotate: -1.2deg; }
+}
+/* los divisores se dibujan desde el corazoncito */
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-filete[data-aparece="oculto"] .ua-filete__linea { stroke-dasharray: 1; stroke-dashoffset: 1; }
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-filete[data-aparece="oculto"] .ua-filete__corazon { opacity: 0; scale: 0; transform-box: fill-box; transform-origin: center; }
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-filete[data-aparece="visto"] .ua-filete__linea {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1100ms ease calc(var(--aparece-retraso, 0ms) + 250ms);
+}
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-filete[data-aparece="visto"] .ua-filete__corazon {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 300ms ease var(--aparece-retraso, 0ms), scale 600ms cubic-bezier(0.3, 1.6, 0.5, 1) var(--aparece-retraso, 0ms);
+}
+/* círculos de la paleta, tarjetitas de la cuenta regresiva y tarjetitas de "Todo sobre mí": pop uno por uno */
+[data-tema="unicornio-arcoiris"] .ua-anima :is(.ua-paleta li, .ua-tarjeta, .ua-dato-sobre-mi)[data-aparece="oculto"] { opacity: 0; scale: 0.3; }
+[data-tema="unicornio-arcoiris"] .ua-anima :is(.ua-paleta li, .ua-tarjeta, .ua-dato-sobre-mi)[data-aparece="visto"] {
+  transition:
+    opacity 400ms ease calc(var(--aparece-retraso, 0ms) + var(--ua-turno, 0) * 140ms),
+    scale 650ms cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--aparece-retraso, 0ms) + var(--ua-turno, 0) * 140ms);
+}
+/* programa: el camino se dibuja y cada nubecita aparece en orden con su ícono, que también se dibuja */
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-camino[data-aparece="oculto"] .ua-camino__banda { stroke-dasharray: 1; stroke-dashoffset: 1; }
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-camino[data-aparece="visto"] .ua-camino__banda {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2400ms ease calc(var(--aparece-retraso, 0ms) + 100ms);
+}
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-nubecita[data-aparece="oculto"] { opacity: 0; translate: 0 14px; scale: 0.9; }
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-nubecita[data-aparece="visto"] {
+  transition:
+    opacity 500ms ease calc(var(--aparece-retraso, 0ms) + var(--ua-turno, 0) * 260ms),
+    translate 600ms ease calc(var(--aparece-retraso, 0ms) + var(--ua-turno, 0) * 260ms),
+    scale 700ms cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--aparece-retraso, 0ms) + var(--ua-turno, 0) * 260ms);
+}
+[data-tema="unicornio-arcoiris"] .ua-anima [data-aparece="oculto"] .ua-traza { stroke-dasharray: 1; stroke-dashoffset: 1; }
+[data-tema="unicornio-arcoiris"] .ua-anima [data-aparece="visto"] .ua-traza {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1100ms ease calc(var(--aparece-retraso, 0ms) + var(--ua-turno, 0) * 260ms + 300ms);
+}
+/* la foto pasa de borrosa a nítida */
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-sello[data-aparece="oculto"] { opacity: 0; }
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-sello[data-aparece="oculto"] .ua-sello__foto { filter: blur(14px); }
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-sello[data-aparece="visto"] { transition: opacity 600ms ease var(--aparece-retraso, 0ms); }
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-sello[data-aparece="visto"] .ua-sello__foto { transition: filter 1400ms ease var(--aparece-retraso, 0ms); }
+/* playlist: aparece suave */
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-playlist[data-aparece="oculto"] { opacity: 0; translate: 0 16px; }
+[data-tema="unicornio-arcoiris"] .ua-anima .ua-playlist[data-aparece="visto"] { transition: opacity 600ms ease var(--aparece-retraso, 0ms), translate 700ms ease var(--aparece-retraso, 0ms); }
+/* los segundos se desvanecen al cambiar */
+@media (prefers-reduced-motion: no-preference) {
+  [data-tema="unicornio-arcoiris"] .ua-cuenta__segundos { animation: ua-segundo 450ms ease both; }
+}
+@keyframes ua-segundo {
+  from { opacity: 0.1; }
+  to { opacity: 1; }
+}

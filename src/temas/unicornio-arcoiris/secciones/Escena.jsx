@@ -20,10 +20,10 @@ export default function Escena({ evento, tema }) {
           </span>
         )
       })}
-      {SUELTOS.map(({ tipo, n, x, y, ancho }) => {
+      {SUELTOS.map(({ tipo, n, x, y, ancho }, i) => {
         const recorte = `${tipo}${n}`
         return assets[recorte] ? (
-          <span key={recorte} className="ua-obj ua-obj--suelto" aria-hidden="true" style={{ left: `${x}%`, top: `${(y / ALTO_ESCENA) * 100}%`, width: `${ancho}%`, zIndex: 6 }}>
+          <span key={recorte} className="ua-obj ua-obj--suelto" data-tipo={tipo} aria-hidden="true" style={{ left: `${x}%`, top: `${(y / ALTO_ESCENA) * 100}%`, width: `${ancho}%`, zIndex: 6, '--ua-i': i }}>
             <Recorte recorte={recorte} assets={assets} />
           </span>
         ) : null

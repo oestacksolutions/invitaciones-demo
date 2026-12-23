@@ -22,8 +22,8 @@ export default function Escena({ assets }) {
           <Recorte recorte={recorte} assets={assets} />
         </span>
       ))}
-      {PERLAS.map(({ recorte, x, y, ancho }) => (
-        <span key={recorte} className="nc-obj nc-obj--perla" style={{ left: `${x}%`, top: `${y}%`, width: `${ancho}cqw` }}>
+      {PERLAS.map(({ recorte, x, y, ancho }, i) => (
+        <span key={recorte} className="nc-obj nc-obj--perla" style={{ left: `${x}%`, top: `${y}%`, width: `${ancho}cqw`, '--nc-i': i }}>
           <Recorte recorte={recorte} assets={assets} />
         </span>
       ))}

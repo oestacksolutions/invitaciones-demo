@@ -169,15 +169,16 @@ const tema = {
     noPodemos: 'No podemos ir',
     pie: 'Invitación hecha por OESTACK',
     // Premium
-    cuentaFrase: 'Faltan…',
+    cuentaFrase: '¡Falta poquito!',
     cuentaTitulo: 'para la fiesta',
     cuentaLlego: '¡Llegó el día!',
     programa: 'Así va a ser la fiesta',
     historia: 'Todo sobre mí',
-    playlist: 'Nuestra playlist',
+    playlist: 'Las canciones de {nombre}',
     playlistTexto: 'Sumá una canción para bailar en la fiesta.',
     sumarCancion: 'Sumar canción',
     agendar: 'Agregar al calendario',
+    agendarCorto: 'Agendar',
     // Pro
     para: 'Para',
     paraVos: 'vos',

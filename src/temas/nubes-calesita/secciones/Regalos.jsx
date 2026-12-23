@@ -4,7 +4,7 @@ import Seccion from './Seccion.jsx'
 
 // "Si querés hacerme un regalo": el regalo bordado chico arriba (con perlas sueltas a los costados), el texto, alias y CBU con
 // "Copiar" y el recuadro "Mis talles" (evento.talles: ropa y calzado).
-export default function Regalos({ evento, tema }) {
+export default function Regalos({ evento, tema, funciones }) {
   const { aviso, copiar } = useCopiar()
   const { textos, assets } = tema
   const datos = [
@@ -17,7 +17,7 @@ export default function Regalos({ evento, tema }) {
   ].filter(([, valor]) => valor)
 
   return (
-    <Seccion clase="nc-regalos" id="nc-regalos">
+    <Seccion funciones={funciones} clase="nc-regalos" id="nc-regalos">
       <span className="nc-regalo-fila" aria-hidden="true">
         <span className="nc-regalo-fila__perlas">
           <span className="nc-perlita nc-perlita--a"><Recorte recorte="perla3" assets={assets} /></span>

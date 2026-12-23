@@ -7,7 +7,7 @@ const externo = { target: '_blank', rel: 'noopener noreferrer' }
 
 // "¿Venís a jugar?": "Confirmá antes del [fecha]" y los dos botones de WhatsApp; la nube rosa asoma de un costado.
 // Después, el pie: la calesita chica y "Invitación hecha por OESTACK".
-export default function Confirmacion({ evento, tema }) {
+export default function Confirmacion({ evento, tema, funciones }) {
   const { textos, assets } = tema
   const nombre = evento.nombres[0]
   const confirmar = linkWhatsapp(`¡Hola! Confirmo que vamos al cumple de ${nombre} (${fechaLarga(evento.fecha)}).`)
@@ -15,7 +15,7 @@ export default function Confirmacion({ evento, tema }) {
 
   return (
     <>
-      <Seccion clase="nc-confirmacion" id="nc-confirmacion">
+      <Seccion funciones={funciones} clase="nc-confirmacion" id="nc-confirmacion">
         <Adorno recorte="nubeRosa" assets={assets} clase="nc-adorno--der" ancho={34} />
         <h2 className="nc-titulo">{textos.confirmacion}</h2>
         <p className="nc-texto">{textos.confirmaAntes.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>
@@ -28,7 +28,7 @@ export default function Confirmacion({ evento, tema }) {
           </a>
         </div>
       </Seccion>
-      <Seccion como="footer" clase="nc-pie">
+      <Seccion funciones={funciones} como="footer" clase="nc-pie">
         <span className="nc-pie__calesita" aria-hidden="true">
           <Recorte recorte="calesita" assets={assets} diferida />
         </span>

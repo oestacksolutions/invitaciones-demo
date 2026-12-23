@@ -99,5 +99,5 @@ export const ORDEN = {
 //     al tocar el cartelito cae y sigue la apertura de Premium.
 // Tiempos de las portadas, en milisegundos desde el toque (valores de partida)
 export const APERTURA_SIMPLE = { fundido: 600 } // Estándar (y Premium/Pro con prefers-reduced-motion)
-export const APERTURA_PREMIUM = { total: 3600 } // "Llega el globo"
+export const APERTURA_PREMIUM = { total: 3200 } // "Llega el globo": el globo sale (0-1,3 s), el telón de nubes (0,2-2,2 s), las estrellas (0,4-1,7 s), pop de la edad y lluvia de perlas (1,4-2,8 s) y fundido a la tapa (2,6-3,2 s)
 export const APERTURA_PRO = { total: 4200, previa: 600 } // "Tu calesita": el cartelito cae (previa) y sigue la de Premium

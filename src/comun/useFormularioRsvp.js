@@ -3,6 +3,7 @@ import { guardarRespuesta, useAlmacenDemo } from '../logica/almacenDemo.js'
 import { fechaDiaMes } from '../logica/fechas.js'
 import { claveRespuesta, respuestaDe } from '../logica/invitados.js'
 import { useInvitado } from '../logica/useInvitado.js'
+import { campoVisible, cantidadEdades, extrasParaGuardar, totalCupo, validarExtras, valoresIniciales } from './camposRsvp.js'
 
 const MAX_SIN_CODIGO = 4
 
@@ -42,7 +43,9 @@ export function useFormularioRsvp(evento) {
 
 // Campos, validación y envío. prefijo: el de las clases del tema, para los ids de los errores.
 // Cada campo que pueda fallar lleva data-campo="nombre|asiste|menuOtro" (ahí va el foco).
-export function useCamposRsvp({ evento, invitado, inicial, maximo, prefijo, onEnviar }) {
+// campos (opcional): campos extra declarados por el tema (tema.formulario.campos, ver comun/README-formulario.md). Sin ellos el
+// comportamiento y lo que se guarda son los de siempre; con ellos el hook devuelve además `extra` y lo guardado suma `extras`.
+export function useCamposRsvp({ evento, invitado, inicial, maximo, prefijo, onEnviar, campos }) {
   const menusFijos = evento.menusEspeciales
   const menuInicial = !inicial?.menu ? 'Ninguno' : menusFijos.includes(inicial.menu) ? inicial.menu : 'Otro'
   const [nombre, setNombre] = useState(invitado?.nombre ?? inicial?.nombre ?? '')
@@ -54,6 +57,11 @@ export function useCamposRsvp({ evento, invitado, inicial, maximo, prefijo, onEn
   const [mensaje, setMensaje] = useState(inicial?.mensaje ?? '')
   const [errores, setErrores] = useState({})
   const formulario = useRef(null)
+  const extraDefinido = Array.isArray(campos) && campos.length > 0
+  const camposExtra = extraDefinido ? campos : []
+  const [valores, setValores] = useState(() => valoresIniciales(camposExtra, inicial))
+  const camposCupo = camposExtra.filter((c) => c.tipo === 'numero' && c.cupo)
+  const cupo = { campos: camposCupo, maximo }
 
   const enviar = (e) => {
     e.preventDefault()
@@ -61,21 +69,42 @@ export function useCamposRsvp({ evento, invitado, inicial, maximo, prefijo, onEn
     if (!nombre.trim()) err.nombre = 'Escribí tu nombre.'
     if (asiste === null) err.asiste = 'Elegí una opción.'
     if (asiste && menu === 'Otro' && !menuOtro.trim()) err.menuOtro = 'Contanos qué menú necesitás.'
+    if (extraDefinido) Object.assign(err, validarExtras(camposExtra, valores, asiste, cupo))
     setErrores(err)
     const primero = Object.keys(err)[0]
     if (primero) {
-      formulario.current.querySelector(`[data-campo="${primero}"]`)?.focus()
+      formulario.current.querySelector(`[data-campo="${primero === 'extra.cupo' ? `extra.${camposCupo[0]?.id}` : primero}"]`)?.focus()
       return
     }
+    // con cupo repartido, "cuántos" es la suma de esos campos (el panel cuenta lugares con ese número)
+    const cuantosFinal = extraDefinido && camposCupo.length > 0 ? totalCupo(camposCupo, valores) : cuantos
     onEnviar({
       nombre: nombre.trim(),
       asiste,
-      cuantos: asiste ? cuantos : 0,
+      cuantos: asiste ? cuantosFinal : 0,
       menu: asiste ? (menu === 'Otro' ? menuOtro.trim() : menu) : '',
       cancion: cancion.trim(),
       mensaje: mensaje.trim(),
+      ...(extraDefinido ? { extras: extrasParaGuardar(camposExtra, valores, asiste) } : {}),
     })
   }
+
+  // Campos extra: los visibles según si asiste, con sus valores y funciones para cambiarlos (sin estilos: ver comun/CamposRsvpExtra.jsx)
+  const extra = extraDefinido
+    ? {
+        campos: camposExtra.filter((c) => campoVisible(c, asiste)),
+        valores,
+        cupo: { campos: camposCupo, maximo, usado: totalCupo(camposCupo, valores) },
+        cantidadEdades: (c) => cantidadEdades(c, valores),
+        cambiar: (id, valor) => setValores((v) => ({ ...v, [id]: valor })),
+        cambiarEdad: (id, i, valor) =>
+          setValores((v) => {
+            const lista = [...(v[id] ?? [])]
+            lista[i] = valor
+            return { ...v, [id]: lista }
+          }),
+      }
+    : null
 
   const idError = (campo) => `${prefijo}-err-${campo}`
   const invalido = (campo) => ({ 'aria-invalid': Boolean(errores[campo]), 'aria-describedby': errores[campo] ? idError(campo) : undefined })
@@ -97,6 +126,7 @@ export function useCamposRsvp({ evento, invitado, inicial, maximo, prefijo, onEn
     setCancion,
     mensaje,
     setMensaje,
+    extra,
     errores,
     idError,
     invalido,

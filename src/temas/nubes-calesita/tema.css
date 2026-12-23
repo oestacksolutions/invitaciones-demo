@@ -10,6 +10,11 @@
   /* texto: rosa oscuro. 5,8:1 sobre el papel rosado, 6,1:1 sobre la crema y 4,6:1 sobre el beige; la crema sobre él da 6,1:1 */
   --t-texto-rosa: #8a4a5a;
   --t-texto-claro: var(--t-crema);
+  /* código QR del álbum: tinta negra sobre blanco, para que se lea con cualquier cámara */
+  --t-qr-fondo: #ffffff;
+  --t-qr-tinta: #000000;
+  /* borde de los campos: rosa más firme que --t-rosa (3,2:1 sobre la crema) */
+  --t-borde-campo: color-mix(in srgb, var(--t-texto-rosa) 55%, var(--t-rosa));
   --t-texto-suave: color-mix(in srgb, var(--t-texto-rosa) 95%, var(--t-papel)); /* 5,3:1 sobre el papel */
 
   /* paleta de la fiesta: rosa, crema y dorado (--t-rosa, --t-crema, --t-dorado) */

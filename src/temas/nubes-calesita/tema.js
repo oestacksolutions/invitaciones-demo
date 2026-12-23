@@ -107,6 +107,17 @@ const tema = {
     'https://fonts.googleapis.com/css2?family=Ephesis&family=Cormorant+Garamond:wght@400;500;600&display=swap',
   ],
   eventoDemo,
+  // Campos extra del formulario de confirmación (src/comun/README-formulario.md): el ejemplo infantil
+  formulario: {
+    campos: [
+      { id: 'responsable', tipo: 'texto', etiqueta: 'Adulto responsable', requerido: true, siempre: true, maxLength: 80 },
+      { id: 'chicos', tipo: 'numero', etiqueta: 'Chicos', min: 0, cupo: true },
+      { id: 'adultos', tipo: 'numero', etiqueta: 'Adultos', min: 0, cupo: true },
+      { id: 'edades', tipo: 'lista-edades', etiqueta: 'Edades de los chicos', cantidadDe: 'chicos' },
+      { id: 'alergias', tipo: 'textarea', etiqueta: 'Alergias o restricciones' },
+      { id: 'mensajeCumple', tipo: 'textarea', etiqueta: 'Mensaje para Emma' },
+    ],
+  },
   Portada: lazy(() => import('./Portada.jsx')),
   Extras,
   // Panel de los anfitriones (src/panel/README.md): adorno chico en el encabezado
@@ -193,15 +204,15 @@ const tema = {
     rsvpSi: '¡Voy!',
     rsvpNo: 'No podemos ir',
     rsvpGracias: '¡Gracias! Tu respuesta les llegó a los papás de Emma.',
-    // Formulario infantil: responsable, cantidad de chicos y adultos, edades, alergias, mensaje
-    responsable: 'Adulto responsable',
-    cantidadChicos: 'Cantidad de chicos',
-    cantidadAdultos: 'Cantidad de adultos',
-    edadesChicos: 'Edades de los chicos',
-    alergias: 'Alergias o restricciones alimentarias',
-    mensajeCumpleanera: 'Mensaje para la cumpleañera',
+    paraVosCompleto: '¡Para vos!',
+    rsvpLegend: 'Tu respuesta',
+    nombreInvitado: 'Invitado o familia',
+    confirmarEnviar: '¡Confirmar!',
+    cambiarRespuesta: 'Cambiar mi respuesta',
+    teEsperamos: '¡Te esperamos!',
+    rsvpNoGracias: 'Lamentamos que no puedan venir. ¡Gracias por avisar!',
     // regalo en dinero como alcancía
-    alcancia: 'La alcancía de {nombre}',
+    alcancia: 'Mi alcancía',
     regaloDinero: 'Si querés colaborar con la alcancía de Emma, elegí un monto o escribí el tuyo.',
     // "Para los papás" (hospedaje)
     hospedaje: 'Para los papás',
@@ -209,7 +220,7 @@ const tema = {
     verMapa: 'Ver mapa',
     mesa: 'Tu mesa',
     mesaTexto: 'Escribí tu nombre y te contamos dónde te sentás.',
-    album: 'Compartí tus fotos',
+    album: 'Las fotos del cumple',
     albumTexto: 'Escaneá el código y subí tus fotos de la fiesta.',
     verFotos: 'Ver fotos',
     subirFotos: 'Subir fotos',

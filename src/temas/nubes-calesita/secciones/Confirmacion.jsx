@@ -1,0 +1,39 @@
+import { fechaDiaMes, fechaLarga } from '../../../logica/fechas.js'
+import { linkWhatsapp } from '../../../logica/whatsapp.js'
+import Adorno, { Recorte } from './Adorno.jsx'
+import Seccion from './Seccion.jsx'
+
+const externo = { target: '_blank', rel: 'noopener noreferrer' }
+
+// "¿Venís a jugar?": "Confirmá antes del [fecha]" y los dos botones de WhatsApp; la nube rosa asoma de un costado.
+// Después, el pie: la calesita chica y "Invitación hecha por OESTACK".
+export default function Confirmacion({ evento, tema }) {
+  const { textos, assets } = tema
+  const nombre = evento.nombres[0]
+  const confirmar = linkWhatsapp(`¡Hola! Confirmo que vamos al cumple de ${nombre} (${fechaLarga(evento.fecha)}).`)
+  const rechazar = linkWhatsapp(`¡Hola! Lamentablemente no vamos a poder ir al cumple de ${nombre}.`)
+
+  return (
+    <>
+      <Seccion clase="nc-confirmacion" id="nc-confirmacion">
+        <Adorno recorte="nubeRosa" assets={assets} clase="nc-adorno--der" ancho={34} />
+        <h2 className="nc-titulo">{textos.confirmacion}</h2>
+        <p className="nc-texto">{textos.confirmaAntes.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>
+        <div className="nc-botones">
+          <a className="nc-boton" href={confirmar} {...externo}>
+            {textos.confirmar}
+          </a>
+          <a className="nc-boton nc-boton--borde" href={rechazar} {...externo}>
+            {textos.noPodemos}
+          </a>
+        </div>
+      </Seccion>
+      <Seccion como="footer" clase="nc-pie">
+        <span className="nc-pie__calesita" aria-hidden="true">
+          <Recorte recorte="calesita" assets={assets} diferida />
+        </span>
+        <p>{textos.pie}</p>
+      </Seccion>
+    </>
+  )
+}

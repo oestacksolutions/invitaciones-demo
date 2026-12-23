@@ -1,13 +1,39 @@
-/* Portada de "Nubes y calesita": pendiente. Por ahora, un botón de pantalla completa sobre el papel rosado. */
+/* Portada simple de "Nubes y calesita": papel rosado con la escena de bordados y el bloque central (la escena y el bloque
+   central comparten estilos con la tapa: ver secciones/base.css). Se funde (600 ms) al abrir. */
 [data-tema="nubes-calesita"] .nc-portada {
-  display: grid;
-  place-items: center;
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
+  max-width: 460px;
   height: 100%;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
   border: 0;
-  background: var(--t-papel);
-  color: var(--t-texto);
+  background-color: var(--t-papel);
+  background-image: url("./assets/papel-rosado.webp");
+  background-repeat: repeat;
+  color: var(--t-texto-rosa);
   font: inherit;
-  font-size: 18px;
   cursor: pointer;
+  touch-action: none; /* deslizar abre la portada, no desplaza la página */
+  -webkit-tap-highlight-color: transparent;
+}
+[data-tema="nubes-calesita"] .nc-portada:focus-visible {
+  outline: 2px solid var(--t-texto-rosa);
+  outline-offset: -8px;
+}
+[data-tema="nubes-calesita"] .nc-portada--fundido {
+  opacity: 0;
+  transition: opacity var(--nc-fundido, 600ms) ease;
+}
+[data-tema="nubes-calesita"] .nc-portada__tocar {
+  margin-top: 6cqw;
+  font-size: max(15px, 4.4cqw);
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.12em;
 }

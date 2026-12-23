@@ -6,8 +6,9 @@ Tarjeta de cumpleaños infantil (categoría `infantil`, catálogo "Cumpleaños i
 aerostático, una calesita con su caballito, estrellas fugaces y perlas sueltas. Rosa empolvado, crema y dorado. Títulos y el
 nombre en Ephesis; textos, versalitas y números en Cormorant Garamond (cifras lining), con la edad en Cormorant muy grande.
 
-**Estado:** solo la base (Tarea 0). Falta construir las portadas y las secciones, y registrar el tema en `src/temas/index.js`.
-`Portada.jsx` y `secciones/Pendiente.jsx` son marcadores que se reemplazan. El plano de todo está en `composicion.js`.
+**Estado:** plan Estándar hecho (portada simple, tapa, las 5 secciones y el pie) y tema registrado en `src/temas/index.js`.
+Premium y Pro: sus secciones propias (`cuentaRegresiva`, `programa`, `historia`, `hospedaje`, `mesa`, `album`) son marcadores con solo el
+título (`secciones/Esqueleto.jsx`) y faltan sus portadas animadas. El plano de todo está en `composicion.js`.
 
 ## Estructura
 

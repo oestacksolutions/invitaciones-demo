@@ -2,7 +2,7 @@ import { Suspense, useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { temas } from '../temas/index.js'
 import { planes } from '../planes/planes.js'
-import { eventoDeCategoria } from '../eventos/index.js'
+import { eventoParaTema } from '../eventos/index.js'
 import { useInvitado } from '../logica/useInvitado.js'
 import BarraDemo, { ALTO_BARRA } from '../comun/BarraDemo.jsx'
 import ContenedorCelular from '../comun/ContenedorCelular.jsx'
@@ -21,7 +21,7 @@ export default function Demo() {
   const yaAbrio = useRef(false)
   // control de la música del tema (lo completa Extras, si el plan tiene música)
   const musica = useRef(null)
-  const evento = eventoDeCategoria(categoria)
+  const evento = eventoParaTema(categoria, tema)
   const invitado = useInvitado(evento)
 
   // Al abrirse la portada, el foco pasa al primer título de la invitación.

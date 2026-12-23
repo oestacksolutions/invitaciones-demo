@@ -22,10 +22,11 @@ webp con alpha de la sombra suave, para apoyarlo sobre el fondo. El archivo de s
 | `flores-izq.webp`, `flores-der.webp` | Flores de los costados. |
 | `torta.webp` | Torta con velitas (Programa y Confirmación). |
 | `regalo.webp` | Paquete de regalo (sección Regalos). |
+| `chanchito.webp` | Chanchito alcancía (regalo en dinero, Pro). |
 
 Sombras: `unicornio-sombra.webp`, `arcoiris-sombra.webp`, `nube-grande-sombra.webp`, `nube-chica-sombra.webp`, `globos-sombra.webp`,
 `globo-solo-sombra.webp`, `corona-sombra.webp`, `cinta-sombra.webp`, `flores-izq-sombra.webp`, `flores-der-sombra.webp`,
-`torta-sombra.webp`, `regalo-sombra.webp`.
+`torta-sombra.webp`, `regalo-sombra.webp`, `chanchito-sombra.webp`.
 
 ## Estrellas y corazones sueltos
 

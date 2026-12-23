@@ -20,7 +20,7 @@ const musica = Object.values(audios)[0] ?? null
 
 // Recortes con transparencia (cada uno tiene su "-sombra"), estrellas y corazones sueltos, foto y papel. Papel recortado en capas.
 // Cuántas estrellas y corazones sueltos hay: CANTIDAD en composicion.js (estrella-1…, corazon-1…).
-const RECORTES = ['unicornio', 'arcoiris', 'nubeGrande', 'nubeChica', 'globos', 'globoSolo', 'corona', 'cinta', 'floresIzq', 'floresDer', 'torta', 'regalo']
+const RECORTES = ['unicornio', 'arcoiris', 'nubeGrande', 'nubeChica', 'globos', 'globoSolo', 'corona', 'cinta', 'floresIzq', 'floresDer', 'torta', 'regalo', 'chanchito']
 const ESTRELLAS = Array.from({ length: CANTIDAD.estrella }, (_, i) => `estrella${i + 1}`)
 const CORAZONES = Array.from({ length: CANTIDAD.corazon }, (_, i) => `corazon${i + 1}`)
 const SUELTOS = [...ESTRELLAS, ...CORAZONES]

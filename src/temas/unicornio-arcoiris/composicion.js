@@ -70,6 +70,7 @@ export const DIMENSIONES = {
   floresDer: [520, 482],
   torta: [560, 731],
   regalo: [520, 561],
+  chanchito: [520, 498],
   estrella1: [123, 125],
   estrella2: [116, 118],
   estrella3: [108, 113],
@@ -124,7 +125,7 @@ export const fraseDeTapa = (evento, textos) => evento.fraseTapa ?? textos.fraseT
 //   invitado        "¡Hola, {nombre}!" y los pases reservados (con ?i=CODIGO).
 //   formulario      formulario infantil (tema.formulario.campos, ver src/comun/README-formulario.md): adulto responsable, chicos y
 //                   adultos con cupo repartido, edades de los chicos, alergias o restricciones y mensaje para la cumpleañera.
-//   regaloDinero    "alcancía" con montos y monto libre, simulado en la demo (sin asset de chanchito: se resuelve en su tarea).
+//   regaloDinero    "alcancía" con montos y monto libre, simulado en la demo, con el chanchito (assets/chanchito.webp).
 //   hospedaje       reinterpretado como "Para los papás": estacionamiento, cambiador y rincón de descanso (evento.hospedaje).
 //   mesa, album     igual que en los otros temas.
 //   Íconos animados.

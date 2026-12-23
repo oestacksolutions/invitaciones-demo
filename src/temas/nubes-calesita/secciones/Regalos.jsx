@@ -1,9 +1,10 @@
 import { useCopiar } from '../../../comun/useCopiar.js'
 import { Recorte } from './Adorno.jsx'
+import RegaloDinero from './RegaloDinero.jsx'
 import Seccion from './Seccion.jsx'
 
 // "Si querés hacerme un regalo": el regalo bordado chico arriba (con perlas sueltas a los costados), el texto, alias y CBU con
-// "Copiar" y el recuadro "Mis talles" (evento.talles: ropa y calzado).
+// "Copiar" y el recuadro "Mis talles" (evento.talles: ropa y calzado). Pro (funciones.regaloDinero): debajo, "Mi alcancía".
 export default function Regalos({ evento, tema, funciones }) {
   const { aviso, copiar } = useCopiar()
   const { textos, assets } = tema
@@ -58,6 +59,7 @@ export default function Regalos({ evento, tema, funciones }) {
           </dl>
         </div>
       )}
+      {funciones?.regaloDinero && <RegaloDinero evento={evento} tema={tema} funciones={funciones} />}
     </Seccion>
   )
 }

@@ -1,0 +1,91 @@
+[data-tema="nubes-calesita"] {
+  /* fondos */
+  --t-papel: #fbeee9; /* papel rosado de la invitación */
+  --t-crema: #fbf6ef; /* tarjetas y bloques claros */
+  --t-beige: #e9d6bf; /* filetes, bordes y fondos suaves */
+  /* rosa empolvado: fondos y adornos (nubes, perlas, círculos); NUNCA texto (1,6:1 sobre el papel) */
+  --t-rosa: #e8b4bc;
+  /* dorado: solo adornos y filetes; nunca texto (2,1:1 sobre el papel) */
+  --t-dorado: #c9a46a;
+  /* texto: rosa oscuro. 5,8:1 sobre el papel rosado, 6,1:1 sobre la crema y 4,6:1 sobre el beige; la crema sobre él da 6,1:1 */
+  --t-texto-rosa: #8a4a5a;
+  --t-texto-claro: var(--t-crema);
+  --t-texto-suave: color-mix(in srgb, var(--t-texto-rosa) 95%, var(--t-papel)); /* 5,3:1 sobre el papel */
+
+  /* paleta de la fiesta: rosa, crema y dorado (--t-rosa, --t-crema, --t-dorado) */
+
+  /* bordados de mostacillas y perlas: sombras suaves, como relieve apoyado sobre el papel.
+     objeto = box-shadow (tarjetas, botones); recorte = drop-shadow (webp con alpha) */
+  --t-sombra-objeto: 0 6px 14px -6px color-mix(in srgb, var(--t-texto-rosa) 38%, transparent), 0 1px 3px color-mix(in srgb, var(--t-texto-rosa) 18%, transparent);
+  --t-sombra-recorte: drop-shadow(0 5px 6px color-mix(in srgb, var(--t-texto-rosa) 30%, transparent));
+
+  /* radios: redondeados y suaves, como las nubes */
+  --t-radio: 18px; /* tarjetas */
+  --t-radio-boton: 999px;
+
+  /* nombres que usan el contenedor y la capa de la portada */
+  --t-fondo: var(--t-papel);
+  --t-fondo-2: var(--t-crema);
+  --t-texto: var(--t-texto-rosa);
+
+  /* Ephesis: títulos y el nombre (caligrafía fina). Cormorant Garamond: textos, versalitas en títulos chicos y números
+     (cifras lining); la edad va en Cormorant muy grande. */
+  --t-fuente-titulo: "Ephesis", "Snell Roundhand", "Apple Chancery", cursive;
+  --t-fuente-nombres: var(--t-fuente-titulo);
+  --t-fuente-serif: "Cormorant Garamond", Georgia, serif;
+  --t-fuente-texto: var(--t-fuente-serif);
+  --t-fuente-numero: var(--t-fuente-serif);
+
+  font-family: var(--t-fuente-texto);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  color: var(--t-texto-rosa);
+}
+
+/* papel rosado repetible debajo de todo */
+[data-tema="nubes-calesita"] .invitacion {
+  background-color: var(--t-papel);
+  background-image: url("./assets/papel-rosado.webp");
+  background-repeat: repeat;
+  overflow-x: clip;
+}
+
+/* ---- Panel de los anfitriones (src/panel/README.md): papel rosado, encabezado crema con el globo y botones de rosa oscuro ---- */
+[data-tema="nubes-calesita"] {
+  --panel-fondo: var(--t-papel);
+  --panel-fondo-imagen: url("./assets/papel-rosado.webp");
+  --panel-fondo-tamano: auto;
+  --panel-superficie: var(--t-crema);
+  --panel-borde: var(--t-beige);
+  --panel-borde-fuerte: var(--t-texto-rosa);
+  --panel-texto: var(--t-texto-rosa);
+  --panel-texto-suave: var(--t-texto-suave);
+  --panel-acento: var(--t-texto-rosa);
+  --panel-acento-texto: var(--t-crema);
+  --panel-tabla-encabezado: color-mix(in srgb, var(--t-beige) 55%, var(--t-crema));
+  --panel-aviso-fondo: color-mix(in srgb, var(--t-dorado) 18%, var(--t-crema));
+  --panel-aviso-borde: var(--t-dorado);
+  --panel-aviso-texto: var(--t-texto-rosa);
+  /* estados */
+  --panel-ok: #dfe8d3;
+  --panel-ok-texto: #34461f;
+  --panel-pendiente: #f3e5bd;
+  --panel-pendiente-texto: #5c4310;
+  --panel-no: #f4d6d6;
+  --panel-no-texto: #7a2430;
+  --panel-encabezado-fondo: var(--t-crema);
+  --panel-encabezado-texto: var(--t-texto-rosa);
+  --panel-encabezado-texto-suave: var(--t-texto-suave);
+  --panel-encabezado-relleno: 16px 20px;
+  --panel-fuente-titulo: var(--t-fuente-titulo);
+  --panel-fuente-texto: var(--t-fuente-texto);
+  --panel-radio: 14px;
+  --panel-radio-boton: 999px;
+  --panel-radio-campo: 8px;
+  --panel-sombra: var(--t-sombra-objeto);
+}
+.panel[data-tema="nubes-calesita"] h1 {
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.1;
+}

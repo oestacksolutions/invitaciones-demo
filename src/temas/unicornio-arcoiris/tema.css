@@ -1,0 +1,91 @@
+[data-tema="unicornio-arcoiris"] {
+  /* fondos */
+  --t-papel: #fbf0ea; /* fondo crema rosado de la invitación */
+  --t-crema: #fffaf6; /* tarjetas y bloques claros; texto sobre frambuesa */
+  /* texto: rosa frambuesa. 4,6:1 sobre el fondo y 5,0:1 sobre la crema; la crema sobre él da 5,0:1 */
+  --t-texto-frambuesa: #b24a68;
+  --t-texto: var(--t-texto-frambuesa);
+  --t-texto-claro: var(--t-crema);
+  /* "añito" sobre la cinta (crema #fcecdc, de #ece3d6 a #f9eede según el relieve): la frambuesa da 4,5:1 de media y 4,1:1 en lo más
+     sombreado; este tono, apenas más oscuro, da 5,0:1 en el centro y 4,5:1 en lo más oscuro */
+  --t-texto-cinta: #a8435f;
+  /* texto secundario: un ciruela apagado, más suave que la frambuesa y aun así ≥ 4,5:1 sobre el fondo y la crema */
+  --t-texto-suave: #85596a;
+  /* dorado: solo adornos, bordes y filetes; nunca texto (2,1:1 sobre el fondo) */
+  --t-dorado: #c9a24f;
+
+  /* pasteles: adornos, rellenos y paleta de la fiesta; nunca texto */
+  --t-rosa: #f4c6d0;
+  --t-celeste: #bcdcef;
+  --t-lila: #d8c8ee;
+  --t-amarillo: #f7e3a6;
+  --t-menta: #cfe9d9;
+
+  /* papel recortado en capas: dos sombras suaves superpuestas (objeto = box-shadow; recorte = drop-shadow en dos capas) */
+  --t-sombra-papel: 0 1px 2px color-mix(in srgb, var(--t-texto-frambuesa) 20%, transparent), 0 8px 16px -6px color-mix(in srgb, var(--t-texto-frambuesa) 30%, transparent);
+  --t-sombra-recorte: drop-shadow(0 1px 1px color-mix(in srgb, var(--t-texto-frambuesa) 22%, transparent)) drop-shadow(0 6px 7px color-mix(in srgb, var(--t-texto-frambuesa) 22%, transparent));
+  --t-sombra-objeto: var(--t-sombra-papel);
+
+  /* radios: suaves, como el papel recortado con tijera de punta redonda */
+  --t-radio: 20px; /* tarjetas */
+  --t-radio-boton: 999px;
+
+  /* nombres que usan el contenedor y la capa de la portada */
+  --t-fondo: var(--t-papel);
+  --t-fondo-2: var(--t-crema);
+
+  /* Prata: títulos en mayúsculas espaciadas. Dancing Script: frases destacadas. Quicksand: textos. Fredoka: la edad. */
+  --t-fuente-titulo: "Prata", Georgia, serif;
+  --t-fuente-frase: "Dancing Script", "Segoe Script", cursive;
+  --t-fuente-nombres: var(--t-fuente-frase);
+  --t-fuente-texto: "Quicksand", "Segoe UI", system-ui, sans-serif;
+  --t-fuente-numero: "Fredoka", "Quicksand", system-ui, sans-serif;
+
+  font-family: var(--t-fuente-texto);
+  font-weight: 500;
+  color: var(--t-texto-frambuesa);
+}
+
+/* fondo crema (con papel repetible cuando exista assets/papel-crema.webp, ver assets/README.md) */
+[data-tema="unicornio-arcoiris"] .invitacion {
+  background-color: var(--t-papel);
+  overflow-x: clip;
+}
+
+/* ---- Panel de los anfitriones (src/panel/README.md): fondo crema rosado, encabezado crema con globo y botones frambuesa ---- */
+[data-tema="unicornio-arcoiris"] {
+  --panel-fondo: var(--t-papel);
+  --panel-superficie: var(--t-crema);
+  --panel-borde: var(--t-rosa);
+  --panel-borde-fuerte: var(--t-texto-frambuesa);
+  --panel-texto: var(--t-texto-frambuesa);
+  --panel-texto-suave: var(--t-texto-suave);
+  --panel-acento: var(--t-texto-frambuesa);
+  --panel-acento-texto: var(--t-crema);
+  --panel-tabla-encabezado: color-mix(in srgb, var(--t-rosa) 45%, var(--t-crema));
+  --panel-aviso-fondo: color-mix(in srgb, var(--t-amarillo) 55%, var(--t-crema));
+  --panel-aviso-borde: var(--t-dorado);
+  --panel-aviso-texto: var(--t-texto-suave);
+  /* estados */
+  --panel-ok: #dfe8d3;
+  --panel-ok-texto: #34461f;
+  --panel-pendiente: #f3e5bd;
+  --panel-pendiente-texto: #5c4310;
+  --panel-no: #f4d6d6;
+  --panel-no-texto: #7a2430;
+  --panel-encabezado-fondo: var(--t-crema);
+  --panel-encabezado-texto: var(--t-texto-frambuesa);
+  --panel-encabezado-texto-suave: var(--t-texto-suave);
+  --panel-encabezado-relleno: 16px 20px;
+  --panel-fuente-titulo: var(--t-fuente-frase);
+  --panel-fuente-texto: var(--t-fuente-texto);
+  --panel-radio: 16px;
+  --panel-radio-boton: 999px;
+  --panel-radio-campo: 10px;
+  --panel-sombra: var(--t-sombra-papel);
+}
+.panel[data-tema="unicornio-arcoiris"] h1 {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.1;
+}

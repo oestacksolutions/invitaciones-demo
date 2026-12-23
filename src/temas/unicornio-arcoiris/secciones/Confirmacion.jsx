@@ -1,11 +1,12 @@
 import { fechaDiaMes, fechaLarga } from '../../../logica/fechas.js'
 import { linkWhatsapp } from '../../../logica/whatsapp.js'
 import Adorno, { Recorte } from './Adorno.jsx'
+import FormularioRsvp from './FormularioRsvp.jsx'
 import Seccion from './Seccion.jsx'
 
 const externo = { target: '_blank', rel: 'noopener noreferrer' }
 
-// "¿Venís a jugar?": "Confirmá antes del [fecha]" y los dos botones de WhatsApp; la nube grande asoma de un costado.
+// "¿Venís a jugar?": "Confirmá antes del [fecha]" y los dos botones de WhatsApp (con funciones.formulario, el formulario de Pro); la nube grande asoma de un costado.
 // Después, el pie: el arcoíris chico y "Invitación hecha por OESTACK".
 export default function Confirmacion({ evento, tema, funciones }) {
   const { textos, assets } = tema
@@ -18,15 +19,19 @@ export default function Confirmacion({ evento, tema, funciones }) {
       <Seccion funciones={funciones} clase="ua-confirmacion" id="ua-confirmacion">
         <Adorno recorte="nubeGrande" assets={assets} clase="ua-adorno--der" ancho={44} />
         <h2 className="ua-titulo">{textos.confirmacion}</h2>
-        <p className="ua-texto">{textos.confirmaAntes.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>
-        <div className="ua-botones">
-          <a className="ua-boton" href={confirmar} {...externo}>
-            {textos.confirmar}
-          </a>
-          <a className="ua-boton ua-boton--borde" href={rechazar} {...externo}>
-            {textos.noPodemos}
-          </a>
-        </div>
+        {!funciones?.formulario && <p className="ua-texto">{textos.confirmaAntes.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>}
+        {funciones?.formulario ? (
+          <FormularioRsvp evento={evento} tema={tema} />
+        ) : (
+          <div className="ua-botones">
+            <a className="ua-boton" href={confirmar} {...externo}>
+              {textos.confirmar}
+            </a>
+            <a className="ua-boton ua-boton--borde" href={rechazar} {...externo}>
+              {textos.noPodemos}
+            </a>
+          </div>
+        )}
       </Seccion>
       <Seccion funciones={funciones} como="footer" clase="ua-pie">
         <span className="ua-pie__arcoiris" aria-hidden="true">

@@ -1,22 +1,32 @@
 import { useEffect, useRef, useState } from 'react'
-import { APERTURA_SIMPLE } from './composicion.js'
+import { APERTURA_PREMIUM, APERTURA_SIMPLE } from './composicion.js'
 import Cabecera from './secciones/Cabecera.jsx'
 import Escena from './secciones/Escena.jsx'
 import Marco from './secciones/Marco.jsx'
 import './Portada.css'
 
-// Portada simple (Estándar; Premium y Pro usan esta misma hasta que se construyan "Se arma el arcoíris" y "Un globo para vos"):
-// papel crema con un marco fino dorado, la frase de la invitación, la escena de papel recortado (arcoíris, unicornio abrazando el
-// número de la edad, nubes, globos, flores, estrellas y corazones) y "Tocá para abrir". Se funde (600 ms) al tocar, con Enter,
-// Espacio o deslizando; con prefers-reduced-motion también (el fundido es lo único que se mueve).
+// Portada.
+// - Estándar: papel crema con un marco fino dorado, la frase de la invitación, la escena de papel recortado (arcoíris, unicornio
+//   abrazando el número de la edad, nubes, globos, flores, estrellas y corazones) y "Tocá para abrir". Se funde (600 ms) al tocar,
+//   con Enter, Espacio o deslizando.
+// - Premium y Pro (funciones.portadaAnimada) "Se arma el arcoíris" (Pro la hereda hasta tener "Un globo para vos"): al principio
+//   solo están las nubes de abajo, las estrellas titilan y "Tocá para abrir" respira. Al tocar, Enter, Espacio o deslizar hacia arriba
+//   (~3,4 s) la escena se arma pieza por pieza, con rebote suave de papel: el arcoíris se abre en abanico, las nubes se acomodan, el
+//   unicornio asoma desde atrás de la nube, el número crece, la corona cae y se apoya, la cinta se desenrolla, los globos suben, las
+//   flores crecen y aparecen los textos de arriba; y la portada se funde en la tapa. Todo es CSS (transform, opacity, filter, clip-path):
+//   ver secciones/premium.css. Con prefers-reduced-motion: fundido de 600 ms y nada animándose.
 const SALTO_DESLIZAR = 40 // px para contar como deslizamiento
 
-export default function Portada({ evento, tema, onAbierta, onGesto }) {
+export default function Portada({ evento, tema, funciones, onAbierta, onGesto }) {
   const [abriendo, setAbriendo] = useState(false)
   const yaTocada = useRef(false) // bloquea dobles toques aunque todavía no se haya redibujado
   const inicio = useRef(null)
   const timer = useRef(0)
   const { textos } = tema
+  const animada = Boolean(funciones?.portadaAnimada)
+  const reducido = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  // con movimiento reducido la portada animada se comporta como la simple
+  const [conMovimiento] = useState(() => animada && !reducido())
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
@@ -25,7 +35,7 @@ export default function Portada({ evento, tema, onAbierta, onGesto }) {
     yaTocada.current = true
     onGesto?.() // dentro del gesto: acá arranca la música
     setAbriendo(true)
-    timer.current = setTimeout(onAbierta, APERTURA_SIMPLE.fundido)
+    timer.current = setTimeout(onAbierta, conMovimiento ? APERTURA_PREMIUM.total : APERTURA_SIMPLE.fundido)
   }
 
   const alEmpezarToque = (e) => {
@@ -36,14 +46,19 @@ export default function Portada({ evento, tema, onAbierta, onGesto }) {
     inicio.current = null
     if (!desde) return
     const hasta = e.changedTouches[0]
-    if (Math.hypot(hasta.clientX - desde.clientX, hasta.clientY - desde.clientY) > SALTO_DESLIZAR) abrir()
+    const dx = hasta.clientX - desde.clientX
+    const dy = hasta.clientY - desde.clientY
+    if (conMovimiento) {
+      // la portada animada pide deslizar hacia arriba
+      if (-dy > SALTO_DESLIZAR && -dy > Math.abs(dx)) abrir()
+    } else if (Math.hypot(dx, dy) > SALTO_DESLIZAR) abrir()
   }
 
   return (
     <button
       type="button"
-      className={`ua-portada${abriendo ? ' ua-portada--fundido' : ''}`}
-      style={{ '--ua-fundido': `${APERTURA_SIMPLE.fundido}ms` }}
+      className={['ua-portada', conMovimiento && 'ua-portada--animada', abriendo && (conMovimiento ? 'ua-portada--abriendo' : 'ua-portada--fundido')].filter(Boolean).join(' ')}
+      style={{ '--ua-fundido': `${APERTURA_SIMPLE.fundido}ms`, '--ua-total': `${APERTURA_PREMIUM.total}ms` }}
       aria-label={textos.abrirEtiqueta.replace('{nombres}', evento.nombres[0])}
       onClick={abrir}
       onTouchStart={alEmpezarToque}

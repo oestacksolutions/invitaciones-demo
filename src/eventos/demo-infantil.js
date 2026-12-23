@@ -3,6 +3,7 @@ const demoInfantil = {
   categoria: 'infantil',
   tipo: 'persona',
   nombres: ['Benja'],
+  edad: 5, // años que cumple (los temas pueden mostrarlo o pisarlo con eventoDemo)
   iniciales: ['B'],
   fecha: '2027-04-10',
   // Sin ceremonia aparte: mismo lugar y hora que la fiesta (los temas muestran un solo bloque "Ubicación")

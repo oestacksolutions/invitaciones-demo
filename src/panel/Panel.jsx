@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { eventoDeCategoria } from '../eventos/index.js'
+import { eventoParaTema } from '../eventos/index.js'
 import { agregarInvitado, cambiarMesa, reiniciarDemo, useAlmacenDemo } from '../logica/almacenDemo.js'
 import { copiarTexto } from '../logica/copiar.js'
 import { fechaLarga } from '../logica/fechas.js'
@@ -24,7 +24,7 @@ export default function Panel() {
   const { plan: idPlan, categoria, tema: idTema } = useParams()
   const tema = Object.hasOwn(temas, idTema) ? temas[idTema] : undefined
   const plan = Object.hasOwn(planes, idPlan) ? planes[idPlan] : undefined
-  const evento = eventoDeCategoria(categoria)
+  const evento = eventoParaTema(categoria, tema)
   const datos = useAlmacenDemo(evento)
   const [pestana, setPestana] = useState(0)
   const [agregando, setAgregando] = useState(false)

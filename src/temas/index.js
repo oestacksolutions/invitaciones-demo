@@ -12,7 +12,7 @@ import salviaPolaroid from './salvia-polaroid/tema.js'
 export const categorias = {
   casamiento: 'Casamiento',
   quince: '15 años',
-  infantil: 'Infantil',
+  infantil: 'Cumpleaños infantiles',
   cumpleanos: 'Cumpleaños',
 }
 

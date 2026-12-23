@@ -1,0 +1,16 @@
+/* Base de las secciones de "Nubes y calesita": todo scoped en [data-tema="nubes-calesita"] y con variables de tema.css.
+   Pendiente: las secciones se construyen en las tareas siguientes (ver composicion.js). */
+
+/* Títulos chicos en versalitas (Cormorant Garamond) */
+[data-tema="nubes-calesita"] .nc-versalitas {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+}
+
+/* Edad: número muy grande en Cormorant (cifras lining) */
+[data-tema="nubes-calesita"] .nc-edad {
+  font-family: var(--t-fuente-numero);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  line-height: 0.9;
+}

@@ -118,4 +118,4 @@ export const ORDEN = {
 // Tiempos en milisegundos desde el toque (valores de partida)
 export const APERTURA_SIMPLE = { fundido: 600 } // Estándar (y Premium/Pro con prefers-reduced-motion)
 export const APERTURA_PREMIUM = { total: 3400 } // "Despega el avión"
-export const APERTURA_PRO = { total: 4400, previa: 800 } // "Un globo con tu nombre": el cartel se suelta y el globo sube (previa) y sigue la de Premium
+export const APERTURA_PRO = { total: 4200, previa: 800 } // "Un globo con tu nombre": el cartel se suelta y el globo sube (previa) y sigue la de Premium

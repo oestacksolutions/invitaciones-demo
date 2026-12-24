@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { APERTURA_PREMIUM, APERTURA_SIMPLE } from './composicion.js'
+import { APERTURA_PREMIUM, APERTURA_PRO, APERTURA_SIMPLE } from './composicion.js'
 import { Recorte } from './secciones/Adorno.jsx'
 import Cabecera from './secciones/Cabecera.jsx'
 import Escena from './secciones/Escena.jsx'
@@ -8,7 +8,7 @@ import './Portada.css'
 // Portada.
 // - Estándar: papel lavanda con estrellitas, la foto con marco beige fino, las nubes y el osito aviador, debajo el nombre, "1 añito"
 //   y una flechita, y "Tocá para abrir". Se funde (600 ms) al tocar, con Enter, Espacio o deslizando.
-// - Premium y Pro (funciones.portadaAnimada) "Despega el avión" (Pro la hereda hasta tener "Un globo con tu nombre"): al principio
+// - Premium (funciones.portadaAnimada) "Despega el avión": al principio
 //   solo hay papel lavanda con una acuarela de cielo, tres nubes que se desplazan muy lento y estrellas que titilan; el osito aviador
 //   cruza la pantalla de izquierda a derecha arrastrando con una cuerdita un cartel de tela que dice "¡Tocá para abrir!" (loop de
 //   ~6 s con un leve sube y baja). Al tocar, Enter, Espacio o deslizar hacia arriba (~3,4 s): el avión acelera y sale por arriba a la
@@ -16,9 +16,15 @@ import './Portada.css'
 //   la foto aparece (scale 0,9 → 1 y de borrosa a nítida), el osito entra volando hasta su lugar de la tapa con un rebote, el nombre
 //   se escribe, "1 añito" hace pop y aparece la flechita; y la portada se funde en la tapa. Todo es CSS (transform, opacity, filter,
 //   clip-path): ver secciones/premium.css. Con prefers-reduced-motion: fundido de 600 ms y nada animándose.
+// - Pro (además funciones.invitadoPersonal) "Un globo con tu nombre": el mismo cielo (acuarela, nubes a la deriva, estrellas), sin el avión
+//   del loop. El osito del globo baja despacio desde arriba hasta el centro (~1,5 s) y queda flotando; de la canasta cuelga, con dos
+//   hilos, un cartel de tela con "Para" y el nombre del invitado, que se escribe de izquierda a derecha ("¡Para vos!" sin código o con
+//   un código que no existe). Al tocar el cartel se suelta y cae girando, el globo sube y sale por arriba, y entra el avión para seguir la
+//   apertura de Premium (APERTURA_PRO, ~4,2 s). Con prefers-reduced-motion: fundido de 600 ms y el cartel quieto con el nombre fijo.
+//   Estilos en secciones/pro.css.
 const SALTO_DESLIZAR = 40 // px para contar como deslizamiento
 
-export default function Portada({ evento, tema, funciones, onAbierta, onGesto }) {
+export default function Portada({ evento, tema, funciones, onAbierta, onGesto, invitado }) {
   const [abriendo, setAbriendo] = useState(false)
   const [salida, setSalida] = useState({ px: 0, x: 40, y: 30 }) // dónde estaba el avión al tocar (px y % de la portada): de ahí sale
   const yaTocada = useRef(false) // bloquea dobles toques aunque todavía no se haya redibujado
@@ -31,6 +37,8 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
   const reducido = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   // con movimiento reducido la portada animada se comporta como la simple
   const [conMovimiento] = useState(() => animada && !reducido())
+  const pro = animada && Boolean(funciones?.invitadoPersonal)
+  const apertura = pro ? APERTURA_PRO : APERTURA_PREMIUM
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
@@ -42,10 +50,10 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
       // el avión sale desde donde esté ahora (el loop ya no cuenta)
       const v = vuelo.current.getBoundingClientRect()
       const r = raiz.current.getBoundingClientRect()
-      setSalida({ px: Math.round(v.left - r.left), x: ((v.left - r.left + v.width * 0.8) / r.width) * 100, y: ((v.top - r.top + v.height / 2) / r.height) * 100 })
+      setSalida({ px: Math.round(v.left - r.left), x: pro ? 34 : ((v.left - r.left + v.width * 0.8) / r.width) * 100, y: ((v.top - r.top + v.height / 2) / r.height) * 100 })
     }
     setAbriendo(true)
-    timer.current = setTimeout(onAbierta, conMovimiento ? APERTURA_PREMIUM.total : APERTURA_SIMPLE.fundido)
+    timer.current = setTimeout(onAbierta, conMovimiento ? apertura.total : APERTURA_SIMPLE.fundido)
   }
 
   const alEmpezarToque = (e) => {
@@ -68,19 +76,21 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
     <button
       ref={raiz}
       type="button"
-      className={['oa-portada', conMovimiento && 'oa-portada--animada', abriendo && (conMovimiento ? 'oa-portada--abriendo' : 'oa-portada--fundido')].filter(Boolean).join(' ')}
-      style={{ '--oa-fundido': `${APERTURA_SIMPLE.fundido}ms`, '--oa-total': `${APERTURA_PREMIUM.total}ms`, '--oa-salida': `${salida.px}px` }}
-      aria-label={textos.abrirEtiqueta.replace('{nombres}', evento.nombres[0])}
+      className={['oa-portada', pro && 'oa-portada--pro', conMovimiento && 'oa-portada--animada', abriendo && (conMovimiento ? 'oa-portada--abriendo' : 'oa-portada--fundido')].filter(Boolean).join(' ')}
+      style={{ '--oa-fundido': `${APERTURA_SIMPLE.fundido}ms`, '--oa-total': `${apertura.total}ms`, '--oa-previa': `${pro ? APERTURA_PRO.previa : 0}ms`, '--oa-salida': `${salida.px}px` }}
+      aria-label={textos.abrirEtiqueta.replace('{nombres}', evento.nombres[0]) + (pro && invitado ? `. ${textos.para} ${invitado.nombre}` : '')}
       onClick={abrir}
       onTouchStart={alEmpezarToque}
       onTouchEnd={alTerminarToque}
     >
-      {conMovimiento && <span className="oa-portada__cielo" aria-hidden="true" />}
+      {(conMovimiento || pro) && <span className="oa-portada__cielo" aria-hidden="true" />}
       <span className="oa-portada__contenido">
         <Escena tema={tema} conNube3={conMovimiento} />
         <Cabecera evento={evento} tema={tema} />
-        {!conMovimiento && <span className="oa-portada__tocar">{textos.tocar}</span>}
+        {!conMovimiento && !pro && <span className="oa-portada__tocar">{textos.tocar}</span>}
       </span>
+      {pro && <GloboPara textos={textos} assets={assets} invitado={invitado} />}
+      {pro && <span className="oa-portada__tocar oa-portada__tocar--pro">{textos.tocar}</span>}
       {conMovimiento && (
         <>
           {abriendo && (
@@ -90,14 +100,18 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
           )}
           <span className="oa-vuelo" ref={vuelo} aria-hidden="true">
             <span className="oa-vuelo__bob">
-              <span className="oa-cartel">
-                <span className="oa-cartel__tela">
-                  <span className="oa-cartel__texto">{textos.tocarCartel}</span>
-                </span>
-              </span>
-              <svg className="oa-cuerda" viewBox="0 0 40 10" preserveAspectRatio="none" focusable="false">
-                <path d="M0 5 Q 20 9 40 4" />
-              </svg>
+              {!pro && (
+                <>
+                  <span className="oa-cartel">
+                    <span className="oa-cartel__tela">
+                      <span className="oa-cartel__texto">{textos.tocarCartel}</span>
+                    </span>
+                  </span>
+                  <svg className="oa-cuerda" viewBox="0 0 40 10" preserveAspectRatio="none" focusable="false">
+                    <path d="M0 5 Q 20 9 40 4" />
+                  </svg>
+                </>
+              )}
               <span className="oa-vuelo__avion">
                 <Recorte recorte="ositoAvion" assets={assets} />
               </span>
@@ -106,5 +120,34 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
         </>
       )}
     </button>
+  )
+}
+
+// El globo con el osito y, colgando de dos hilos, el cartel de tela. El nombre va en una sola línea: la letra baja con el largo
+// (--oa-largo, en letras) y el texto se "escribe" con un clip-path de izquierda a derecha (ver pro.css).
+function GloboPara({ textos, assets, invitado }) {
+  const nombre = invitado?.nombre
+  const texto = nombre ?? textos.paraVosCompleto
+  return (
+    <span className="oa-globo-pro" aria-hidden="true">
+      <span className="oa-globo-pro__baja">
+        <span className="oa-globo-pro__flota">
+          <span className="oa-globo-pro__globo">
+            <Recorte recorte="ositoGlobo" assets={assets} />
+          </span>
+          <svg className="oa-hilos" viewBox="0 0 62 8" preserveAspectRatio="none" focusable="false">
+            <path d="M25 0 L8 8 M37 0 L54 8" />
+          </svg>
+          <span className="oa-cartel-pro">
+            <span className="oa-cartel-pro__papel">
+              {nombre && <span className="oa-cartel-pro__para">{textos.para}</span>}
+              <span className="oa-cartel-pro__nombre" style={{ '--oa-largo': texto.length }}>
+                <span className="oa-cartel-pro__tinta">{texto}</span>
+              </span>
+            </span>
+          </span>
+        </span>
+      </span>
+    </span>
   )
 }

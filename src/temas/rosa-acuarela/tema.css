@@ -15,6 +15,8 @@
   --t-rosa-texto: #a05064;
   /* rosa pastel: recuadros, manchas y la paleta de la fiesta (el texto marrón sobre él da 4,7:1) */
   --t-rosa-pastel: #e8b7bd;
+  /* dorado suave: solo la coronita y las estrellitas (decorativo, nunca texto) */
+  --t-dorado: #c9a45c;
   /* borde rosa suave: líneas finas de los recuadros, divisores y línea punteada del itinerario (decorativo, nunca texto) */
   --t-borde-rosa: #ebcfd2;
   /* paleta de dress code */

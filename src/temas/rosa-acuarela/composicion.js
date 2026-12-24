@@ -19,16 +19,17 @@
 // superpuestas y rotadas con su cinta washi, el sello redondo a la derecha con el mono debajo, el ramo de esquina abajo a la
 // izquierda, corazoncitos y estrellitas sueltos; después "Te invitamos a celebrar" / "El primer cumple de Martina" en Allura y la
 // fila de datos. Caja de ancho completo; x, y en % del ancho de la caja (esquina superior izquierda; z = capa), ancho en % del ancho.
-export const ALTO_ENCABEZADO = 118 // alto de la caja de las polaroids, en % de su ancho
+export const ALTO_ENCABEZADO = 116 // alto de la caja de las polaroids, en % de su ancho
 export const POLAROID = { proporcion: 1.2, hueco: { x: 36, y: 36, lado: 528 }, marco: [600, 720] } // polaroid-marco.webp: hueco de la foto
 export const ENCABEZADO = {
-  polaroidA: { foto: 'foto1', x: 5, y: 3, ancho: 56, rotar: -6, z: 2 }, // arriba a la izquierda
-  polaroidB: { foto: 'foto2', x: 40, y: 44, ancho: 54, rotar: 5, z: 3 }, // abajo a la derecha, tapa un poco a la otra
-  cintaA: { x: 17, y: 0, ancho: 26, rotar: -12, z: 4 }, // washi rosa pegada arriba de la polaroid A
-  cintaB: { x: 62, y: 41, ancho: 22, rotar: 10, z: 5 }, // washi arriba de la polaroid B
-  sello: { x: 71, y: 1, ancho: 25, z: 4 }, // círculo rosa pastel con el texto del sello (CSS)
-  mono: { x: 72, y: 23, ancho: 23, z: 4 }, // el moño, debajo del sello
-  ramoEsquina: { x: -6, y: 79, ancho: 38, z: 4 }, // abajo a la izquierda
+  polaroidA: { foto: 'foto1', x: 4, y: 2, ancho: 56, rotar: -5, z: 2 }, // arriba a la izquierda
+  polaroidB: { foto: 'foto2', x: 44, y: 46, ancho: 48, rotar: 4, z: 3 }, // abajo a la derecha, superpuesta a la otra
+  // La cinta washi va pegada a la esquina de cada polaroid (posición relativa a la polaroid, en % de su ancho; gira con ella)
+  cintaA: { x: -8, y: -4, ancho: 38, rotar: -38 }, // esquina superior izquierda de la A
+  cintaB: { x: 70, y: -4, ancho: 38, rotar: 38 }, // esquina superior derecha de la B
+  sello: { x: 69, y: 0, ancho: 28, z: 4 }, // círculo rosa pastel con el texto del sello (CSS)
+  mono: { x: 74, y: 24, ancho: 17, z: 4 }, // el moño, debajo del sello
+  ramoEsquina2: { x: -7, y: 80, ancho: 36, z: 4 }, // asoma abajo a la izquierda de la foto grande
 }
 // Corazoncitos y estrellitas sueltos: son chicos, dibujados con CSS/SVG (sin imagen), en rosa viejo, salvia y dorado suave. x, y en % de la caja.
 export const SUELTOS = [

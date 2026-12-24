@@ -1,1 +1,264 @@
-/* Estilos base de "Rosa acuarela": se llenan al construir las secciones (plano en composicion.js). */
+/* Base de "Rosa acuarela": todo scoped en [data-tema="rosa-acuarela"] y con variables de tema.css.
+   Orden: utilidades, portada, encabezado (tapa), secciones, botones, lugar, dress code, regalos, confirmación y pie, barra de navegación. */
+
+[data-tema="rosa-acuarela"] {
+  --ra-nav-alto: 60px; /* alto de la barra de navegación fija de abajo */
+}
+[data-tema="rosa-acuarela"] .ra-solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* deja lugar abajo para la barra fija y evita que tape el pie */
+[data-tema="rosa-acuarela"] .invitacion { padding-bottom: calc(var(--ra-nav-alto) + env(safe-area-inset-bottom, 0px)); }
+/* las anclas de la barra no quedan bajo la barra de la demo */
+[data-tema="rosa-acuarela"] [id^="ra-"] { scroll-margin-top: calc(var(--barra-alto, 0px) + 6px); }
+
+/* ---- Portada simple ---- */
+[data-tema="rosa-acuarela"] .ra-portada {
+  position: relative;
+  container-type: size;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background-color: var(--t-fondo-crema);
+  background-image: url("../assets/papel-crema.webp");
+  background-repeat: repeat;
+  color: var(--t-texto-marron);
+  font: inherit;
+  cursor: pointer;
+  touch-action: none; /* deslizar abre la portada, no desplaza la página */
+  -webkit-tap-highlight-color: transparent;
+}
+[data-tema="rosa-acuarela"] .ra-portada:focus-visible { outline: 2px solid var(--t-rosa-viejo); outline-offset: -8px; }
+[data-tema="rosa-acuarela"] .ra-portada--fundido { opacity: 0; transition: opacity var(--ra-fundido, 600ms) ease; }
+[data-tema="rosa-acuarela"] .ra-portada__contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 6px 0 12px;
+}
+/* las polaroids se achican si la pantalla es baja, para que todo entre sin desplazar (el resto del bloque mide ~360 px) */
+[data-tema="rosa-acuarela"] .ra-portada .ra-enc { --ra-fotos-ancho: min(100%, calc((100cqh - 366px) / 1.16)); }
+[data-tema="rosa-acuarela"] .ra-portada__tocar { margin-top: 10px; font-size: 12px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--t-texto-suave); }
+
+/* ---- Encabezado (portada y tapa) ---- */
+[data-tema="rosa-acuarela"] .ra-tapa { container-type: inline-size; padding: 18px 0 24px; overflow: clip; }
+[data-tema="rosa-acuarela"] .ra-enc {
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 16px;
+  text-align: center;
+  color: var(--t-texto-marron);
+}
+[data-tema="rosa-acuarela"] .ra-enc__titulo { position: relative; margin: 4px 0 6px; }
+[data-tema="rosa-acuarela"] .ra-enc__estrellita { position: absolute; top: 8px; left: 6%; width: 14px; fill: var(--t-dorado); }
+[data-tema="rosa-acuarela"] .ra-enc__corazon { position: absolute; top: 14px; right: 6%; width: 14px; fill: var(--t-rosa-viejo); opacity: 0.75; }
+[data-tema="rosa-acuarela"] .ra-enc__h1 { display: flex; flex-direction: column; align-items: center; margin: 0; font-weight: 400; }
+[data-tema="rosa-acuarela"] .ra-enc__festejemos { font-family: var(--t-fuente-titulo); font-size: clamp(38px, 12cqw, 54px); line-height: 1.05; }
+[data-tema="rosa-acuarela"] .ra-enc__nombre { font-family: var(--t-fuente-serif); font-size: clamp(21px, 6.6cqw, 30px); font-weight: 600; letter-spacing: 0.06em; line-height: 1.15; text-transform: uppercase; text-wrap: balance; }
+
+/* las dos polaroids, el sello, el moño, el ramo y los sueltos: todo en % de esta caja (ENCABEZADO en composicion.js) */
+[data-tema="rosa-acuarela"] .ra-fotos { container-type: inline-size; position: relative; isolation: isolate; width: var(--ra-fotos-ancho, 100%); margin: 0 auto; aspect-ratio: 100 / var(--ra-alto-n, 116); }
+[data-tema="rosa-acuarela"] .ra-polaroid { position: absolute; display: block; aspect-ratio: 600 / 720; rotate: var(--ra-rot, 0deg); pointer-events: none; }
+[data-tema="rosa-acuarela"] .ra-polaroid__sombra { position: absolute; max-width: none; height: auto; }
+[data-tema="rosa-acuarela"] .ra-polaroid__foto { position: absolute; display: block; max-width: none; object-fit: cover; }
+[data-tema="rosa-acuarela"] .ra-polaroid__marco { position: relative; display: block; width: 100%; height: auto; }
+[data-tema="rosa-acuarela"] .ra-cinta { position: absolute; z-index: 2; display: block; max-width: none; height: auto; rotate: var(--ra-rot, 0deg); }
+[data-tema="rosa-acuarela"] .ra-obj { position: absolute; display: block; pointer-events: none; }
+[data-tema="rosa-acuarela"] .ra-obj__img { position: relative; display: block; width: 100%; height: auto; }
+[data-tema="rosa-acuarela"] .ra-obj__sombra { position: absolute; max-width: none; height: auto; pointer-events: none; }
+[data-tema="rosa-acuarela"] .ra-suelto { position: absolute; display: block; aspect-ratio: 1; pointer-events: none; }
+[data-tema="rosa-acuarela"] .ra-suelto svg { display: block; width: 100%; height: 100%; }
+[data-tema="rosa-acuarela"] .ra-suelto--corazon { opacity: 0.7; }
+[data-tema="rosa-acuarela"] .ra-corazon { fill: currentColor; color: var(--t-rosa-viejo); }
+[data-tema="rosa-acuarela"] .ra-estrellita { fill: var(--t-dorado); }
+/* el sello: círculo rosa pastel con borde rosa fino y el texto en Allura */
+[data-tema="rosa-acuarela"] .ra-sello {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  min-width: 70px; /* a 360 px el texto de 13 px tiene que entrar en dos líneas */
+  padding: 2%;
+  overflow: hidden;
+  border: 1.5px solid color-mix(in srgb, var(--t-rosa-viejo) 45%, var(--t-rosa-pastel));
+  border-radius: 50%;
+  background: var(--t-rosa-pastel);
+  box-shadow: var(--t-sombra-suave);
+  text-align: center;
+}
+[data-tema="rosa-acuarela"] .ra-sello__texto { font-family: var(--t-fuente-titulo); font-size: clamp(13px, 5.2cqw, 22px); line-height: 1; text-wrap: balance; color: var(--t-texto-marron); }
+
+[data-tema="rosa-acuarela"] .ra-enc__esperamos { margin: 4px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.22em; line-height: 1.4; text-transform: uppercase; }
+[data-tema="rosa-acuarela"] .ra-enc__cumple { margin: 0; font-family: var(--t-fuente-titulo); font-size: clamp(36px, 11cqw, 48px); line-height: 1.1; color: var(--t-rosa-texto); text-wrap: balance; }
+[data-tema="rosa-acuarela"] .ra-linea { display: flex; align-items: center; gap: 10px; width: min(78%, 300px); margin: 4px auto 10px; }
+[data-tema="rosa-acuarela"] .ra-linea::before,
+[data-tema="rosa-acuarela"] .ra-linea::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--t-rosa-viejo) 35%, var(--t-papel)); }
+[data-tema="rosa-acuarela"] .ra-linea .ra-corazon { width: 12px; flex: none; opacity: 0.8; }
+[data-tema="rosa-acuarela"] .ra-fecha__fila { display: flex; align-items: center; justify-content: center; margin: 0; }
+[data-tema="rosa-acuarela"] .ra-fecha__num { font-family: var(--t-fuente-serif); font-size: clamp(30px, 9cqw, 38px); font-weight: 600; line-height: 1; }
+[data-tema="rosa-acuarela"] .ra-fecha__mes { margin: 0 14px; padding: 4px 14px; border-right: 1px solid var(--t-texto-suave); border-left: 1px solid var(--t-texto-suave); font-size: 13px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; }
+[data-tema="rosa-acuarela"] .ra-fecha__dia { margin: 4px 0 0; padding-left: 0.3em; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--t-texto-suave); }
+[data-tema="rosa-acuarela"] .ra-datos { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 8px 0; }
+[data-tema="rosa-acuarela"] .ra-dato { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; line-height: 1.35; text-align: left; text-transform: uppercase; }
+[data-tema="rosa-acuarela"] .ra-dato__icono { width: 22px; height: 22px; flex: none; }
+[data-tema="rosa-acuarela"] .ra-dato__linea { display: block; }
+[data-tema="rosa-acuarela"] .ra-dato--lugar { text-align: left; }
+
+/* ---- Secciones ---- */
+[data-tema="rosa-acuarela"] .ra-s {
+  position: relative;
+  container-type: inline-size;
+  overflow: clip; /* las franjas y los recortes no generan scroll horizontal */
+  padding: 30px 24px 34px;
+  font-family: var(--t-fuente-texto);
+  font-size: 15px;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--t-texto-marron);
+  overflow-wrap: anywhere;
+}
+[data-tema="rosa-acuarela"] .ra-s :where(p, h2, h3, ul, dl, dd) { margin: 0; }
+[data-tema="rosa-acuarela"] .ra-s > :not(.ra-franja) { position: relative; } /* por encima de las franjas de acuarela */
+[data-tema="rosa-acuarela"] .ra-titulo { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 10px; font-family: var(--t-fuente-titulo); font-size: clamp(40px, 12cqw, 52px); font-weight: 400; line-height: 1.1; }
+[data-tema="rosa-acuarela"] .ra-titulo__texto { text-wrap: balance; }
+[data-tema="rosa-acuarela"] .ra-titulo__rama { width: auto; height: 44px; flex: none; }
+[data-tema="rosa-acuarela"] .ra-titulo__rama--der { scale: -1 1; }
+[data-tema="rosa-acuarela"] .ra-titulo__corona { width: 30px; flex: none; color: var(--t-dorado); translate: 0 -6px; }
+[data-tema="rosa-acuarela"] .ra-titulo__corazon { width: 16px; flex: none; }
+[data-tema="rosa-acuarela"] .ra-titulo--chico { font-size: clamp(32px, 9.6cqw, 40px); }
+[data-tema="rosa-acuarela"] .ra-texto { max-width: 30ch; margin: 0 auto 8px; text-wrap: pretty; }
+[data-tema="rosa-acuarela"] .ra-nota { margin-top: 4px; font-size: 13px; color: var(--t-texto-suave); }
+[data-tema="rosa-acuarela"] .ra-etiqueta { font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--t-texto-suave); }
+[data-tema="rosa-acuarela"] .ra-valor { font-family: var(--t-fuente-serif); font-size: 24px; font-weight: 600; line-height: 1.3; }
+[data-tema="rosa-acuarela"] .ra-adorno { position: relative; display: block; width: var(--ra-ancho, 30cqw); }
+[data-tema="rosa-acuarela"] .ra-adorno--centro { margin: 6px auto 10px; }
+[data-tema="rosa-acuarela"] .ra-franja { position: absolute; inset: 6% -8% 0; background-position: center; background-repeat: no-repeat; background-size: 100% 100%; mix-blend-mode: multiply; opacity: 0.6; pointer-events: none; }
+[data-tema="rosa-acuarela"] .ra-franja--rosa { inset: 0 -8%; opacity: 0.85; }
+
+/* Bienvenida: el recuadro "Una pequeña princesa" */
+[data-tema="rosa-acuarela"] .ra-bienvenida { padding-top: 8px; }
+[data-tema="rosa-acuarela"] .ra-caja { position: relative; isolation: isolate; box-sizing: border-box; max-width: 340px; margin: 0 auto; padding: 24px 22px 20px; overflow: hidden; border: 1px solid var(--t-borde-rosa); border-radius: 16px; background: color-mix(in srgb, var(--t-rosa-pastel) 14%, var(--t-papel)); }
+[data-tema="rosa-acuarela"] .ra-caja__mancha { position: absolute; inset: -18% -8%; z-index: -1; background-position: center; background-repeat: no-repeat; background-size: 100% 100%; mix-blend-mode: multiply; opacity: 0.5; }
+[data-tema="rosa-acuarela"] .ra-titulo--caja { font-size: clamp(34px, 10cqw, 44px); }
+[data-tema="rosa-acuarela"] .ra-caja .ra-texto { margin-bottom: 4px; }
+[data-tema="rosa-acuarela"] .ra-caja__corazon { display: block; width: 12px; margin: 8px auto 0; opacity: 0.8; }
+
+/* Botones: píldora rosa viejo con texto blanco; el secundario, con borde rosa viejo */
+[data-tema="rosa-acuarela"] .ra-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 12px 32px;
+  border: 1.5px solid var(--t-rosa-viejo);
+  border-radius: var(--t-radio-boton);
+  background: var(--t-rosa-viejo);
+  color: var(--t-texto-boton);
+  font-family: var(--t-fuente-texto);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+[data-tema="rosa-acuarela"] .ra-boton--borde { background: transparent; color: var(--t-rosa-texto); }
+[data-tema="rosa-acuarela"] .ra-boton--chico { min-height: 44px; padding: 8px 20px; font-size: 12px; }
+[data-tema="rosa-acuarela"] .ra-boton:focus-visible,
+[data-tema="rosa-acuarela"] .ra-red:focus-visible,
+[data-tema="rosa-acuarela"] .ra-nav__item:focus-visible { outline: 3px solid var(--t-texto-marron); outline-offset: 3px; }
+[data-tema="rosa-acuarela"] .ra-botones { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 16px; }
+
+/* Lugar */
+[data-tema="rosa-acuarela"] .ra-dato-lugar { margin: 4px 0 6px; font-family: var(--t-fuente-serif); font-size: clamp(24px, 7cqw, 30px); font-weight: 600; letter-spacing: 0.06em; line-height: 1.2; text-transform: uppercase; }
+[data-tema="rosa-acuarela"] .ra-dato-grande { margin-top: 10px; font-family: var(--t-fuente-serif); font-size: 24px; font-weight: 600; line-height: 1.3; }
+
+/* Dress code */
+[data-tema="rosa-acuarela"] .ra-paleta { display: flex; justify-content: center; gap: 16px; margin: 20px 0 0; padding: 0; list-style: none; }
+[data-tema="rosa-acuarela"] .ra-circulo { display: block; width: clamp(54px, 15cqw, 64px); aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t-texto-marron) 10%, transparent); }
+
+/* Regalos y nota */
+[data-tema="rosa-acuarela"] .ra-regalos__titulo { margin-top: 26px; }
+[data-tema="rosa-acuarela"] .ra-dato-copiar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 18px; max-width: 340px; margin: 14px auto 0; padding: 14px 18px; border: 1px solid var(--t-borde-rosa); border-radius: 14px; background: var(--t-papel); box-shadow: var(--t-sombra-suave); }
+[data-tema="rosa-acuarela"] .ra-dato-copiar .ra-etiqueta { flex-basis: 100%; }
+[data-tema="rosa-acuarela"] .ra-talles { max-width: 340px; margin: 22px auto 0; padding: 16px 18px 18px; border: 1.5px dotted var(--t-rosa-pastel); border-radius: 14px; }
+[data-tema="rosa-acuarela"] .ra-talles__titulo { margin-bottom: 8px; font-family: var(--t-fuente-titulo); font-size: 32px; font-weight: 400; line-height: 1.1; }
+[data-tema="rosa-acuarela"] .ra-talles dl { display: flex; justify-content: center; gap: 40px; }
+
+/* Confirmación y pie */
+[data-tema="rosa-acuarela"] .ra-confirmacion { padding-top: 34px; padding-bottom: 38px; }
+[data-tema="rosa-acuarela"] .ra-pie { padding: 12px 24px 28px; }
+[data-tema="rosa-acuarela"] .ra-pie__seguinos { font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; }
+[data-tema="rosa-acuarela"] .ra-redes { display: flex; justify-content: center; gap: 14px; margin: 12px 0 16px; }
+[data-tema="rosa-acuarela"] .ra-red { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--t-rosa-viejo); color: var(--t-blanco); }
+[data-tema="rosa-acuarela"] .ra-red .ra-icono { width: 24px; height: 24px; }
+[data-tema="rosa-acuarela"] .ra-pie__marca { font-size: 13px; color: var(--t-texto-suave); }
+
+/* ---- Barra de navegación fija ---- */
+[data-tema="rosa-acuarela"] .ra-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  z-index: 6;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 460px;
+  translate: -50% 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top: 1px solid var(--t-borde-rosa);
+  background: var(--t-papel);
+  box-shadow: 0 -6px 14px -10px color-mix(in srgb, var(--t-texto-marron) 35%, transparent);
+}
+[data-tema="rosa-acuarela"] .ra-nav__item {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: var(--ra-nav-alto);
+  padding: 8px 2px;
+  color: var(--t-texto-suave);
+  font-family: var(--t-fuente-texto);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+[data-tema="rosa-acuarela"] .ra-nav__item[aria-current="true"] { color: var(--t-rosa-texto); font-weight: 600; }
+[data-tema="rosa-acuarela"] .ra-nav__item[aria-current="true"]::before { content: ""; position: absolute; top: -1px; left: 50%; width: 30px; height: 3px; translate: -50% 0; border-radius: 0 0 3px 3px; background: var(--t-rosa-viejo); }
+[data-tema="rosa-acuarela"] .ra-nav__icono { width: 22px; height: 22px; }
+@media (max-width: 380px) {
+  [data-tema="rosa-acuarela"] .ra-nav__item { font-size: 11px; letter-spacing: 0.01em; }
+}
+
+/* El fundido de la portada (solo opacidad, sin movimiento) se mantiene aunque la persona pida menos animación;
+   la regla global de styles/base.css lo dejaría instantáneo */
+@media (prefers-reduced-motion: reduce) {
+  [data-tema="rosa-acuarela"] .ra-portada--fundido { transition-duration: var(--ra-fundido, 600ms) !important; }
+}

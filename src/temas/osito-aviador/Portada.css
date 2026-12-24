@@ -1,1 +1,83 @@
-/* La portada simple de "Osito aviador" se estila en secciones/base.css (.oa-portada, escena, cabecera). */
+/* La portada simple de Estándar, "La postal del cielo" (.oa-pp*). El resto de la portada (.oa-portada y el fundido) se estila en
+   secciones/base.css. Capas: cielo de acuarela, fondo (nubes lejanas, estrellas, estela, osito aviador y osito globo), la postal con su
+   "Tocá para abrir" y, delante, la nube grande de abajo. Todo quieto. */
+[data-tema="osito-aviador"] .oa-portada--postal { container-type: size; } /* también se mide con el alto (cqh) */
+[data-tema="osito-aviador"] .oa-pp { position: absolute; inset: 0; display: block; overflow: hidden; }
+[data-tema="osito-aviador"] .oa-pp__cielo { position: absolute; inset: 0; display: block; background: url("./assets/acuarela-cielo.webp") center / cover no-repeat; mix-blend-mode: multiply; opacity: 0.55; pointer-events: none; }
+[data-tema="osito-aviador"] .oa-pp__fondo,
+[data-tema="osito-aviador"] .oa-pp__frente { position: absolute; inset: 0; display: block; pointer-events: none; }
+[data-tema="osito-aviador"] .oa-pp__fondo { z-index: 1; }
+[data-tema="osito-aviador"] .oa-pp__frente { z-index: 4; }
+
+/* nubes en tres profundidades: la 3 lejana (clara y apenas borrosa), la 2 media y la 1 grande, abajo, asomando del borde */
+[data-tema="osito-aviador"] .oa-pp__nube3 { left: 6cqw; top: 13%; width: 58cqw; opacity: 0.45; filter: blur(1.2px); }
+[data-tema="osito-aviador"] .oa-pp__nube2 { right: -9cqw; top: 58%; width: 34cqw; opacity: 0.95; }
+[data-tema="osito-aviador"] .oa-pp__nube1 { left: -10cqw; bottom: -8cqw; width: 66cqw; }
+[data-tema="osito-aviador"] .oa-pp__estrella { opacity: 0.95; }
+[data-tema="osito-aviador"] .oa-pp__globo { left: 11cqw; bottom: 13cqw; width: 15cqw; }
+[data-tema="osito-aviador"] .oa-pp__avion { right: -7cqw; top: 3.5%; width: 47cqw; rotate: -12deg; z-index: 3; }
+/* estela punteada fina: viene de abajo a la izquierda, hace un rulo y termina en el osito aviador */
+[data-tema="osito-aviador"] .oa-pp__estela { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--t-texto-suave); stroke-width: 1.3; stroke-linecap: round; stroke-dasharray: 1 6; opacity: 0.8; }
+
+/* columna central: la postal y "Tocá para abrir" */
+[data-tema="osito-aviador"] .oa-pp__centro { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6cqw; padding: 18% 0 12cqw; }
+/* postal de correo aéreo: borde de rayas diagonales celeste y beige, papel crema, sombra suave, apenas girada */
+[data-tema="osito-aviador"] .oa-pp__postal {
+  position: relative;
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  width: min(82cqw, 350px);
+  padding: 3.2cqw;
+  rotate: -2deg;
+  background: repeating-linear-gradient(-45deg, var(--t-celeste) 0 2.6cqw, var(--t-blanco) 2.6cqw 3.4cqw, var(--t-beige) 3.4cqw 6cqw, var(--t-blanco) 6cqw 6.8cqw);
+  box-shadow: var(--t-sombra-suave), 0 14px 24px -14px color-mix(in srgb, var(--t-texto-noche) 35%, transparent);
+}
+[data-tema="osito-aviador"] .oa-pp__papel {
+  display: flex;
+  gap: 2cqw;
+  box-sizing: border-box;
+  padding: 4cqw 3.6cqw 3.6cqw 4.4cqw;
+  background-color: color-mix(in srgb, var(--t-crema) 55%, var(--t-blanco));
+  color: var(--t-texto-noche);
+}
+[data-tema="osito-aviador"] .oa-pp__izq { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; text-align: left; }
+[data-tema="osito-aviador"] .oa-pp__invito { display: block; font-family: var(--t-fuente-titulo); font-size: 6.2cqw; line-height: 1.1; text-wrap: balance; }
+[data-tema="osito-aviador"] .oa-pp__nombre { display: block; margin-top: 1.6cqw; font-family: var(--t-fuente-titulo); font-size: 17cqw; line-height: 1; }
+/* tres renglones finos, como de dirección */
+[data-tema="osito-aviador"] .oa-pp__direccion { display: flex; flex-direction: column; margin-top: auto; padding-top: 3cqw; font-family: var(--t-fuente-texto); font-size: max(13px, 4cqw); font-weight: 500; line-height: 1; }
+[data-tema="osito-aviador"] .oa-pp__direccion > span { display: block; padding: 1.6cqw 0 0.8cqw; border-bottom: 1px solid color-mix(in srgb, var(--t-texto-noche) 45%, transparent); white-space: nowrap; }
+[data-tema="osito-aviador"] .oa-pp__der { position: relative; flex: none; width: 29cqw; display: flex; flex-direction: column; align-items: center; }
+/* estampilla de borde dentado (la máscara recorta semicírculos en los cuatro lados) con la foto adentro */
+[data-tema="osito-aviador"] .oa-pp__estampilla {
+  --r: 1.15cqw;
+  --p: 3.6cqw;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 2.4cqw;
+  background: var(--t-blanco);
+  box-shadow: 0 0 0 1px var(--t-beige);
+  mask:
+    radial-gradient(circle at 50% 0, transparent var(--r), black calc(var(--r) + 0.5px)) 0 0 / var(--p) 100% round no-repeat,
+    radial-gradient(circle at 50% 100%, transparent var(--r), black calc(var(--r) + 0.5px)) 0 0 / var(--p) 100% round no-repeat,
+    radial-gradient(circle at 0 50%, transparent var(--r), black calc(var(--r) + 0.5px)) 0 0 / 100% var(--p) no-repeat round,
+    radial-gradient(circle at 100% 50%, transparent var(--r), black calc(var(--r) + 0.5px)) 0 0 / 100% var(--p) no-repeat round;
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+[data-tema="osito-aviador"] .oa-pp__foto { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--t-celeste); }
+[data-tema="osito-aviador"] .oa-pp__foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* matasellos de línea fina azul noche encima de la estampilla (por abajo lleva el texto en arco) */
+[data-tema="osito-aviador"] .oa-pp__matasellos { position: absolute; left: -2.5cqw; top: 19cqw; width: 33cqw; height: auto; overflow: visible; fill: none; stroke: var(--t-texto-noche); stroke-width: 1.1; }
+[data-tema="osito-aviador"] .oa-pp__matasellos text { fill: var(--t-texto-noche); stroke: none; font-family: var(--t-fuente-texto); font-size: 9px; font-weight: 600; letter-spacing: 0.3px; font-variant-numeric: lining-nums; }
+/* sello "VÍA AÉREA" en un rectángulo de borde fino */
+[data-tema="osito-aviador"] .oa-pp__via { display: block; margin-top: auto; padding: 0.9cqw 1.8cqw; border: 1px solid var(--t-texto-noche); font-family: var(--t-fuente-texto); font-size: max(10px, 2.8cqw); font-weight: 600; letter-spacing: 0.14em; line-height: 1; text-transform: uppercase; white-space: nowrap; rotate: 3deg; }
+
+[data-tema="osito-aviador"] .oa-pp__tocar { position: relative; display: flex; flex: none; align-items: center; gap: 2.4cqw; font-family: var(--t-fuente-texto); font-size: max(15px, 4.2cqw); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--t-texto-noche); }
+[data-tema="osito-aviador"] .oa-pp__flecha { width: 17px; height: auto; fill: none; stroke: var(--t-texto-noche); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* el fundido de 600 ms se mantiene también con prefers-reduced-motion (la regla global de la app anula las transiciones) */
+@media (prefers-reduced-motion: reduce) {
+  [data-tema="osito-aviador"] .oa-portada--postal.oa-portada--fundido { transition-duration: var(--oa-fundido, 600ms) !important; }
+}

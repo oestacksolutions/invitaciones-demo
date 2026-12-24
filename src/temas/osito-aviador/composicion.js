@@ -116,6 +116,17 @@ export const ORDEN = {
 //   Pro "Un globo con tu nombre": el osito del globo flota en el centro con un cartel "Para {nombre}" ("¡Para vos!" sin código);
 //     al tocar el cartel se suelta y el globo sube, y sigue la apertura de Premium.
 // Tiempos en milisegundos desde el toque (valores de partida)
+// Portada simple de Estándar "La postal del cielo": estrellas sueltas (x, y en % de la portada; ancho en cqw)
+export const POSTAL_ESTRELLAS = [
+  { n: 1, x: 7, y: 8, ancho: 7 },
+  { n: 3, x: 40, y: 5, ancho: 4.4 },
+  { n: 2, x: 90, y: 31, ancho: 5.4 },
+  { n: 5, x: 5, y: 47, ancho: 4.4 },
+  { n: 4, x: 92, y: 62, ancho: 4 },
+  { n: 6, x: 58, y: 91, ancho: 4.6 },
+  { n: 7, x: 82, y: 86, ancho: 3.6 },
+  { n: 8, x: 24, y: 27, ancho: 3.6 },
+]
 export const APERTURA_SIMPLE = { fundido: 600 } // Estándar (y Premium/Pro con prefers-reduced-motion)
 export const APERTURA_PREMIUM = { total: 3400 } // "Despega el avión"
 export const APERTURA_PRO = { total: 4200, previa: 800 } // "Un globo con tu nombre": el cartel se suelta y el globo sube (previa) y sigue la de Premium

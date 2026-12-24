@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
-import { APERTURA_PREMIUM, APERTURA_PRO, APERTURA_SIMPLE } from './composicion.js'
+import { APERTURA_PREMIUM, APERTURA_PRO, APERTURA_SIMPLE, POSTAL_ESTRELLAS } from './composicion.js'
 import { Recorte } from './secciones/Adorno.jsx'
 import Cabecera from './secciones/Cabecera.jsx'
 import Escena from './secciones/Escena.jsx'
+import { horaCorta } from './secciones/hora.js'
 import './Portada.css'
 
 // Portada.
-// - Estándar: papel lavanda con estrellitas, la foto con marco beige fino, las nubes y el osito aviador, debajo el nombre, "1 añito"
-//   y una flechita, y "Tocá para abrir". Se funde (600 ms) al tocar, con Enter, Espacio o deslizando.
+// - Estándar (portadaAnimada false) "La postal del cielo": una postal de correo aéreo (borde de rayas, estampilla con la foto, matasellos,
+//   la invitación, el nombre y la fecha, la hora y el lugar) sobre un cielo de acuarela con nubes en tres profundidades, estrellas, una
+//   estela punteada con rulo que termina en el osito aviador, y "Tocá para abrir". Sin animación: se funde (600 ms) al tocar, con Enter,
+//   Espacio o deslizando. Estilos en Portada.css (.oa-pp*).
+// - Premium/Pro con prefers-reduced-motion muestran la portada de antes (escena + cabecera de la tapa).
 // - Premium (funciones.portadaAnimada) "Despega el avión": al principio
 //   solo hay papel lavanda con una acuarela de cielo, tres nubes que se desplazan muy lento y estrellas que titilan; el osito aviador
 //   cruza la pantalla de izquierda a derecha arrastrando con una cuerdita un cartel de tela que dice "¡Tocá para abrir!" (loop de
@@ -38,6 +42,7 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto, i
   // con movimiento reducido la portada animada se comporta como la simple
   const [conMovimiento] = useState(() => animada && !reducido())
   const pro = animada && Boolean(funciones?.invitadoPersonal)
+  const postal = !animada // Estándar: portada propia, distinta de la tapa
   const apertura = pro ? APERTURA_PRO : APERTURA_PREMIUM
 
   useEffect(() => () => clearTimeout(timer.current), [])
@@ -76,7 +81,7 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto, i
     <button
       ref={raiz}
       type="button"
-      className={['oa-portada', pro && 'oa-portada--pro', conMovimiento && 'oa-portada--animada', abriendo && (conMovimiento ? 'oa-portada--abriendo' : 'oa-portada--fundido')].filter(Boolean).join(' ')}
+      className={['oa-portada', postal && 'oa-portada--postal', pro && 'oa-portada--pro', conMovimiento && 'oa-portada--animada', abriendo && (conMovimiento ? 'oa-portada--abriendo' : 'oa-portada--fundido')].filter(Boolean).join(' ')}
       style={{ '--oa-fundido': `${APERTURA_SIMPLE.fundido}ms`, '--oa-total': `${apertura.total}ms`, '--oa-previa': `${pro ? APERTURA_PRO.previa : 0}ms`, '--oa-salida': `${salida.px}px` }}
       aria-label={textos.abrirEtiqueta.replace('{nombres}', evento.nombres[0]) + (pro && invitado ? `. ${textos.para} ${invitado.nombre}` : '')}
       onClick={abrir}
@@ -84,11 +89,15 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto, i
       onTouchEnd={alTerminarToque}
     >
       {(conMovimiento || pro) && <span className="oa-portada__cielo" aria-hidden="true" />}
-      <span className="oa-portada__contenido">
-        <Escena tema={tema} conNube3={conMovimiento} />
-        <Cabecera evento={evento} tema={tema} />
-        {!conMovimiento && !pro && <span className="oa-portada__tocar">{textos.tocar}</span>}
-      </span>
+      {postal ? (
+        <Postal evento={evento} tema={tema} />
+      ) : (
+        <span className="oa-portada__contenido">
+          <Escena tema={tema} conNube3={conMovimiento} />
+          <Cabecera evento={evento} tema={tema} />
+          {!conMovimiento && !pro && <span className="oa-portada__tocar">{textos.tocar}</span>}
+        </span>
+      )}
       {pro && <GloboPara textos={textos} assets={assets} invitado={invitado} />}
       {pro && <span className="oa-portada__tocar oa-portada__tocar--pro">{textos.tocar}</span>}
       {conMovimiento && (
@@ -147,6 +156,100 @@ function GloboPara({ textos, assets, invitado }) {
             </span>
           </span>
         </span>
+      </span>
+    </span>
+  )
+}
+
+// ---- "La postal del cielo" ----
+const fechaCorta = (fecha) => {
+  const [a, m, d] = fecha.split('-')
+  return `${d}.${m}.${a.slice(-2)}`
+}
+const fechaDireccion = (fecha) => {
+  const [a, m, d] = fecha.split('-').map(Number)
+  const t = new Date(a, m - 1, d).toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '')
+  return t.charAt(0).toUpperCase() + t.slice(1)
+}
+
+// Matasellos: dos círculos de línea fina y, por abajo, el texto en arco ("1 AÑITO · 03.07.27", textPath). El id del arco es único
+// por portada (solo hay una a la vez).
+function Matasellos({ texto }) {
+  return (
+    <svg className="oa-pp__matasellos" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <defs>
+        <path id="oa-pp-arco" d="M11 50 A39 39 0 0 0 89 50" />
+      </defs>
+      <circle cx="50" cy="50" r="47" />
+      <circle cx="50" cy="50" r="29" />
+      <text>
+        <textPath href="#oa-pp-arco" startOffset="50%" textAnchor="middle">
+          {texto}
+        </textPath>
+      </text>
+    </svg>
+  )
+}
+
+function Postal({ evento, tema }) {
+  const { assets, textos } = tema
+  const nombre = evento.nombres[0]
+  const etiqueta = evento.edad === 1 ? textos.anito : textos.anitos
+  const objeto = (recorte, clase) => (
+    <span className={`oa-obj oa-pp__${clase}`}>
+      <Recorte recorte={recorte} assets={assets} />
+    </span>
+  )
+  return (
+    <span className="oa-pp">
+      <span className="oa-pp__cielo" aria-hidden="true" />
+      <span className="oa-pp__fondo" aria-hidden="true">
+        {objeto('nube3', 'nube3')}
+        {objeto('nube2', 'nube2')}
+        {POSTAL_ESTRELLAS.map(({ n, x, y, ancho }) =>
+          assets[`estrella${n}`] ? (
+            <span key={n} className="oa-obj oa-pp__estrella" style={{ left: `${x}%`, top: `${y}%`, width: `${ancho}cqw` }}>
+              <Recorte recorte={`estrella${n}`} assets={assets} />
+            </span>
+          ) : null,
+        )}
+        <svg className="oa-pp__estela" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+          <path d="M-3 96 C 6 92, 4 60, 8 38 C 11 24, 15 20, 22 17 C 30 13, 40 17, 36 24 C 32 31, 21 26, 28 17 C 34 9, 54 9, 71 13" vectorEffect="non-scaling-stroke" />
+        </svg>
+        {objeto('ositoAvion', 'avion')}
+        {objeto('ositoGlobo', 'globo')}
+      </span>
+      <span className="oa-pp__centro">
+        <span className="oa-pp__postal">
+          <span className="oa-pp__papel">
+            <span className="oa-pp__izq">
+              <span className="oa-pp__invito">{textos.teInvito}</span>
+              <span className="oa-pp__nombre">{nombre}</span>
+              <span className="oa-pp__direccion">
+                <span>{fechaDireccion(evento.fecha)}</span>
+                <span>{textos.aLas.replace('{hora}', horaCorta(evento.recepcion.hora))}</span>
+                <span>{evento.recepcion.lugar}</span>
+              </span>
+            </span>
+            <span className="oa-pp__der">
+              <span className="oa-pp__estampilla">
+                <span className="oa-pp__foto">{assets.foto1 && <img src={assets.foto1} alt="" width="800" height="1001" decoding="async" />}</span>
+              </span>
+              <Matasellos texto={`${evento.edad} ${etiqueta.toUpperCase()} · ${fechaCorta(evento.fecha)}`} />
+              <span className="oa-pp__via">{textos.viaAerea}</span>
+            </span>
+          </span>
+        </span>
+        <span className="oa-pp__tocar">
+          {textos.tocar}
+          <svg className="oa-pp__flecha" viewBox="0 0 28 16" aria-hidden="true" focusable="false">
+            <path d="M3 2 L11 8 L3 14" />
+            <path d="M13 2 L21 8 L13 14" />
+          </svg>
+        </span>
+      </span>
+      <span className="oa-pp__frente" aria-hidden="true">
+        {objeto('nube1', 'nube1')}
       </span>
     </span>
   )

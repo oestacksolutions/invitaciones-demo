@@ -51,7 +51,7 @@ con cupo repartido, edades de los chicos, alergias o restricciones y mensaje par
 
 ## Portadas
 
-- **Estándar:** la escena de la tapa y "Tocá para abrir"; se funde (600 ms).
+- **Estándar:** portada propia "La postal del cielo" (`Portada.jsx` + `Portada.css`, clases `oa-pp*`): postal de correo aéreo con estampilla, matasellos y estela sobre un cielo de acuarela; fundido (600 ms) hacia la tapa, también con reduced-motion. Premium y Pro con reduced-motion siguen con la portada de antes (escena + cabecera).
 - **Premium "Despega el avión":** el avión del osito cruza arrastrando un cartelito y deja una estela punteada; la foto y los textos aparecen detrás.
 - **Pro "Un globo con tu nombre":** el osito del globo flota con el cartel "Para {nombre}" ("¡Para vos!" sin código); al tocar, el cartel se suelta y el globo sube.
 

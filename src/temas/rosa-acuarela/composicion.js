@@ -40,18 +40,20 @@ export const SUELTOS = [
   { tipo: 'estrella', x: 90, y: 92, tam: 2.4 },
 ]
 
-// Tamaño real en px de cada recorte (ancho, alto), medido de los archivos de assets/ cuando se peguen (valores de partida).
+// Tamaño real en px de cada recorte (ancho, alto), medido de los archivos de assets/.
 // Cada "-sombra.webp" mide el recorte más MARGEN_SOMBRA px por lado; cinta-washi no lleva sombra.
 export const DIMENSIONES = {
-  ramoEsquina: [520, 520],
-  ramoEsquina2: [520, 520],
-  ramito: [300, 330],
-  ramaFina: [600, 160],
-  ramasPar: [420, 200],
-  mono: [380, 300],
+  ramoEsquina: [600, 651],
+  ramoEsquina2: [520, 534],
+  ramito: [460, 162], // horizontal
+  ramaFina: [300, 503], // vertical
+  ramasPar: [520, 436],
+  mono: [360, 472], // vertical
   polaroidMarco: [600, 720],
-  cintaWashi: [420, 120],
+  cintaWashi: [360, 80], // sin sombra
 }
+// Fotos (webp sin alpha): foto-1, foto-4 y foto-5 800×1001 (4:5), foto-2 700×700 (1:1), foto-3 900×675 (4:3, horizontal). El hueco de la
+// polaroid es cuadrado (528×528): las fotos se recortan al centro (object-fit: cover).
 export const MARGEN_SOMBRA = { default: 40 }
 
 // ---- FILA DE DATOS (debajo del encabezado) ----

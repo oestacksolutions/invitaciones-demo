@@ -14,9 +14,9 @@ sombra suave. El archivo de sombra mide el recorte más un margen igual por cada
 | `ramo-esquina.webp` | Ramo de flores rosas con hojas, para la esquina de abajo a la izquierda del encabezado. |
 | `ramo-esquina-2.webp` | Otro ramo de esquina (galería y confirmación). |
 | `ramito.webp` | Ramito chico de flores (adorno de títulos y panel). |
-| `rama-fina.webp` | Rama fina horizontal con hojitas (separador y cuenta regresiva). |
+| `rama-fina.webp` | Rama fina vertical con hojitas (300 × 503; se usa girada como separador y en la cuenta regresiva). |
 | `ramas-par.webp` | Dos ramitas enfrentadas, para los costados de un título. |
-| `mono.webp` | Moño de cinta rosa (debajo del sello del encabezado). |
+| `mono.webp` | Moño de cinta rosa, vertical (360 × 472; debajo del sello del encabezado). |
 
 Sombras: `ramo-esquina-sombra.webp`, `ramo-esquina-2-sombra.webp`, `ramito-sombra.webp`, `rama-fina-sombra.webp`, `ramas-par-sombra.webp`, `mono-sombra.webp`.
 
@@ -31,7 +31,7 @@ Sombras: `ramo-esquina-sombra.webp`, `ramo-esquina-2-sombra.webp`, `ramito-sombr
 
 | Archivo | Qué es |
 |---|---|
-| `foto-1.webp` … `foto-5.webp` | Fotos de la cumpleañera, cuadradas (o recortadas a 1:1 por el hueco de la polaroid). `foto-1` y `foto-2` van en el encabezado; `foto-3`, `foto-4`, `foto-5`, `foto-1` y `foto-2` forman la galería. |
+| `foto-1.webp` … `foto-5.webp` | Fotos de la cumpleañera. Tamaños: `foto-1`, `foto-4` y `foto-5` 800 × 1001; `foto-2` 700 × 700; `foto-3` 900 × 675 (horizontal). El hueco de la polaroid es cuadrado: se recortan al centro. `foto-1` y `foto-2` van en el encabezado; `foto-3`, `foto-4`, `foto-5`, `foto-1` y `foto-2` forman la galería. |
 
 ## Fondos
 

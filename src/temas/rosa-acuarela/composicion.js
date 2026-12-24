@@ -135,6 +135,15 @@ export const PORTADA_BRILLOS = [
 //   Pro "Un sobre con tu nombre": un sobre crema con una etiqueta "Para {nombre}" ("¡Para vos!" sin código) y un sello de rosa viejo;
 //     al tocar, la solapa se abre, las polaroids salen del sobre y se acomodan, y sigue la secuencia de Premium.
 // Tiempos en milisegundos desde el toque (valores de partida)
+// Portada simple de Estándar "La tarjetita": corazoncitos y estrellitas quietos sueltos en el papel (x, y en % de la portada, tam en px)
+export const TARJETA_BRILLOS = [
+  { tipo: 'estrella', x: 70, y: 9, tam: 15 },
+  { tipo: 'corazon', x: 86, y: 18, tam: 13 },
+  { tipo: 'estrella', x: 12, y: 74, tam: 14 },
+  { tipo: 'corazon', x: 24, y: 86, tam: 12 },
+  { tipo: 'estrella', x: 90, y: 64, tam: 11 },
+  { tipo: 'corazon', x: 8, y: 36, tam: 11 },
+]
 export const APERTURA_SIMPLE = { fundido: 600 } // Estándar (y Premium/Pro con prefers-reduced-motion)
 export const APERTURA_PREMIUM = { total: 3600, salida: 300 } // salida: el fundido final hacia la tapa, dentro del total // "Se pegan las fotos"
 export const APERTURA_PRO = { total: 4200, previa: 600, salida: 300 } // "Un sobre con tu nombre": se abre la solapa y sale la polaroid (previa, ~0,6 s) y sigue la de Premium corrida esa previa

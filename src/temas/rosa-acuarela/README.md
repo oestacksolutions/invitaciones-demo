@@ -8,7 +8,7 @@ navegación fija abajo. Títulos a mano en Allura, el nombre en mayúsculas ("MA
 los textos y botones en Montserrat en mayúsculas espaciadas.
 
 **Estado:** los tres planes (**Estándar**, **Premium** y **Pro**) están hechos y registrados en `src/temas/index.js` (cuarta tarjeta de «Cumpleaños infantiles», miniatura `foto-2`).
-- Estándar: portada simple (fundido de 600 ms), encabezado/tapa, Bienvenida, Lugar, Dress code, Regalos, Confirmación, pie y barra de navegación fija.
+- Estándar: portada simple «La tarjetita» (`Portada.jsx` + `Portada.css`: tarjeta con corona de ramas, moño, edad y fecha corta; fundido de 600 ms; Premium y Pro con reduced-motion siguen mostrando el encabezado), encabezado/tapa, Bienvenida, Lugar, Dress code, Regalos, Confirmación, pie y barra de navegación fija.
 - Premium: portada «Se pegan las fotos» (`Portada.jsx` + `secciones/premium.css`; Pro la hereda hasta tener la suya), cuenta regresiva, itinerario, galería con visor
   (`Visor.jsx`), «Agendar» en Lugar, íconos del dress code, playlist en Regalos, «Fotos» en la barra, música (`Musica.jsx`, solo si existe `assets/musica.*`) y
   animaciones de entrada (`Seccion.jsx` + `useAparecer`; los bloques llevan `data-aparece`).

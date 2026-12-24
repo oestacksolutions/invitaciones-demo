@@ -17,6 +17,10 @@
   --t-dorado: #d9b36a;
   /* marco de las fotos: beige fino */
   --t-marco-foto: 1.5px solid var(--t-beige);
+  /* Pro: borde de los campos (lavanda azulado algo más firme que el botón, para que se vea sobre el blanco) y colores del QR (siempre blanco y negro para que se lea) */
+  --t-borde-campo: color-mix(in srgb, var(--t-boton) 55%, var(--t-texto-noche));
+  --t-qr-fondo: #ffffff;
+  --t-qr-tinta: #000000;
 
   /* sombras suaves: objetos (box-shadow) y recortes con alpha (drop-shadow) */
   --t-sombra-suave: 0 1px 2px color-mix(in srgb, var(--t-texto-noche) 10%, transparent), 0 8px 18px -8px color-mix(in srgb, var(--t-texto-noche) 22%, transparent);

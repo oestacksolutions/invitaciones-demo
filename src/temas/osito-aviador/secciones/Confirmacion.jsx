@@ -33,7 +33,7 @@ export default function Confirmacion({ evento, tema, funciones }) {
       <Seccion funciones={funciones} clase="oa-cierre" id="oa-cierre" divisor={false}>
         <div className="oa-cierre__escena" aria-hidden="true">
           {assets.foto2 && (
-            <span className="oa-foto oa-cierre__foto">
+            <span className="oa-foto oa-cierre__foto" data-aparece>
               <img src={assets.foto2} alt="" width="800" height="1001" loading="lazy" decoding="async" />
             </span>
           )}

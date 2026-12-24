@@ -1,1 +1,300 @@
-/* Plan Premium de "Osito aviador": portada "Despega el avión", cuenta regresiva, programa, logros y animaciones (pendiente). */
+/* Plan Premium de "Osito aviador": portada "Despega el avión", cuenta regresiva, programa, logros, funciones extra y animaciones.
+   Colores solo con variables de tema.css. Las animaciones usan transform/translate/rotate/scale, opacity, filter, clip-path y
+   stroke-dashoffset; las de las secciones solo con .oa-anima (funciones.animaciones) y las de la portada solo con .oa-portada--animada. */
+
+/* ---- piezas comunes ---- */
+[data-tema="osito-aviador"] .oa-deriva { position: relative; display: block; }
+[data-tema="osito-aviador"] .oa-icono { display: block; width: 36px; height: 36px; color: var(--t-texto-noche); }
+[data-tema="osito-aviador"] .oa-icono--grande { width: 44px; height: 44px; flex: none; }
+[data-tema="osito-aviador"] .oa-botones--fila { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 12px; }
+[data-tema="osito-aviador"] .oa-vestir { display: flex; align-items: center; justify-content: center; gap: 12px; }
+[data-tema="osito-aviador"] .oa-vestir .oa-texto { margin: 0; max-width: 18ch; }
+[data-tema="osito-aviador"] .oa-foto--cuadrada { position: relative; aspect-ratio: 1; width: 100%; }
+
+/* ---- música de fondo (solo con assets/musica.mp3) ---- */
+[data-tema="osito-aviador"] .oa-musica {
+  position: fixed;
+  right: max(14px, calc(50vw - 216px));
+  bottom: 14px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--t-texto-noche);
+  border-radius: 50%;
+  background: var(--t-boton);
+  color: var(--t-texto-boton);
+  box-shadow: var(--t-sombra-suave);
+  cursor: pointer;
+}
+[data-tema="osito-aviador"] .oa-musica .oa-icono { width: 22px; height: 22px; color: inherit; }
+[data-tema="osito-aviador"] .oa-musica--pausada { opacity: 0.8; }
+[data-tema="osito-aviador"] .oa-musica:focus-visible { outline: 3px solid var(--t-texto-noche); outline-offset: 3px; }
+
+/* ================= Portada "Despega el avión" ================= */
+[data-tema="osito-aviador"] .oa-portada__cielo {
+  position: absolute;
+  inset: 0;
+  background: url("../assets/acuarela-cielo.webp") center / cover no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+  pointer-events: none;
+}
+[data-tema="osito-aviador"] .oa-portada__contenido { z-index: 1; }
+/* el avión con su cartel: un solo bloque que cruza la pantalla */
+[data-tema="osito-aviador"] .oa-vuelo { position: absolute; top: 24%; left: 0; z-index: 8; display: block; width: 90cqw; translate: -95cqw 0; pointer-events: none; }
+[data-tema="osito-aviador"] .oa-vuelo__bob { display: flex; align-items: center; width: 100%; }
+[data-tema="osito-aviador"] .oa-vuelo__avion { position: relative; display: block; flex: none; width: 36cqw; }
+[data-tema="osito-aviador"] .oa-cuerda { flex: none; width: 10cqw; height: 4cqw; margin: 0 -1cqw; overflow: visible; }
+[data-tema="osito-aviador"] .oa-cuerda path { fill: none; stroke: var(--t-texto-noche); stroke-width: 1; vector-effect: non-scaling-stroke; }
+/* el cartel de tela: banderín crema con borde azul noche fino y colas en V */
+[data-tema="osito-aviador"] .oa-cartel { position: relative; display: block; flex: none; width: 44cqw; filter: var(--t-sombra-recorte); }
+[data-tema="osito-aviador"] .oa-cartel__tela {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 14cqw;
+  padding: 1cqw 3cqw 1cqw 7cqw;
+  background: var(--t-texto-noche);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 6cqw 50%);
+}
+[data-tema="osito-aviador"] .oa-cartel__tela::before {
+  content: "";
+  position: absolute;
+  inset: 0.5cqw;
+  background: var(--t-blanco);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 5.6cqw 50%);
+}
+[data-tema="osito-aviador"] .oa-cartel__texto { position: relative; font-family: var(--t-fuente-titulo); font-size: clamp(15px, 5.1cqw, 24px); line-height: 1.1; white-space: nowrap; }
+[data-tema="osito-aviador"] .oa-estela { position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+[data-tema="osito-aviador"] .oa-estela__linea { fill: none; stroke: var(--t-texto-suave); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 0.1 8; vector-effect: non-scaling-stroke; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Estado inicial: solo el cielo, tres nubes que se mecen muy lento hacia los costados y estrellas que titilan; el avión cruza con su cartel */
+  [data-tema="osito-aviador"] .oa-portada--animada:not(.oa-portada--abriendo) :is(.oa-escena__foto, .oa-obj--ositoAvion, .oa-cabecera__edad, .oa-flecha) { opacity: 0; }
+  [data-tema="osito-aviador"] .oa-portada--animada:not(.oa-portada--abriendo) .oa-cabecera__nombre { clip-path: inset(-20% 100% -20% 0); }
+  [data-tema="osito-aviador"] .oa-portada__cielo { animation: oa-cielo-entra 900ms ease both; }
+  [data-tema="osito-aviador"] .oa-portada--animada .oa-obj--nube1 { translate: 37cqw -34cqw; }
+  [data-tema="osito-aviador"] .oa-portada--animada .oa-obj--nube2 { translate: 67cqw 23cqw; }
+  [data-tema="osito-aviador"] .oa-portada--animada:not(.oa-portada--abriendo) .oa-obj--nube1 .oa-deriva { animation: oa-deriva 18s ease-in-out -4s infinite alternate; }
+  [data-tema="osito-aviador"] .oa-portada--animada:not(.oa-portada--abriendo) .oa-obj--nube2 .oa-deriva { animation: oa-deriva 22s ease-in-out -9s infinite alternate-reverse; }
+  [data-tema="osito-aviador"] .oa-portada--animada:not(.oa-portada--abriendo) .oa-obj--nube3 .oa-deriva { animation: oa-deriva 16s ease-in-out infinite alternate; }
+  [data-tema="osito-aviador"] .oa-portada--animada:not(.oa-portada--abriendo) .oa-obj--suelto { animation: oa-titila 3.4s ease-in-out infinite; animation-delay: calc(var(--oa-i, 0) * -0.7s); }
+  [data-tema="osito-aviador"] .oa-portada--animada:not(.oa-portada--abriendo) .oa-vuelo { animation: oa-cruza 6.5s linear infinite; }
+  [data-tema="osito-aviador"] .oa-portada--animada:not(.oa-portada--abriendo) .oa-vuelo__bob { animation: oa-bob 2.4s ease-in-out infinite; }
+
+  /* Apertura (~3,4 s) */
+  [data-tema="osito-aviador"] .oa-portada--abriendo { animation: oa-portada-fade 600ms ease calc(var(--oa-total, 3400ms) - 600ms) forwards; }
+  /* a) el avión acelera y sale por arriba a la derecha dejando una estela punteada; el cartel se suelta y cae girando */
+  [data-tema="osito-aviador"] .oa-portada--abriendo .oa-vuelo { animation: oa-sale 1.3s cubic-bezier(0.5, 0, 0.9, 0.55) both; }
+  [data-tema="osito-aviador"] .oa-portada--abriendo .oa-cuerda { animation: oa-fuera 250ms ease both; }
+  [data-tema="osito-aviador"] .oa-portada--abriendo .oa-cartel { animation: oa-cartel-cae 1.3s cubic-bezier(0.55, 0, 0.85, 0.4) both; }
+  [data-tema="osito-aviador"] .oa-portada--abriendo .oa-estela { animation: oa-estela-revela 1.1s ease-out 100ms both, oa-fuera 700ms ease 1.2s both; }
+  /* b) las nubes se corren hacia los costados como un telón; el cielo se va yendo */
+  [data-tema="osito-aviador"] .oa-portada--abriendo .oa-obj--nube1 { animation: oa-telon-1 1.3s cubic-bezier(0.45, 0, 0.3, 1) 100ms both; }
+  [data-tema="osito-aviador"] .oa-portada--abriendo .oa-obj--nube2 { animation: oa-telon-2 1.3s cubic-bezier(0.45, 0, 0.3, 1) 150ms both; }
+  [data-tema="osito-aviador"] .oa-portada--abriendo .oa-obj--nube3 { animation: oa-telon-3 1.3s cubic-bezier(0.45, 0, 0.3, 1) 100ms both; }
+  [data-tema="osito-aviador"] .oa-portada--abriendo .oa-portada__cielo { animation: oa-cielo-sale 1.4s ease 1.6s both; }
+  /* c) la foto aparece en su marco (scale 0,9 → 1 y de borrosa a nítida) */
+  [data-tema="osito-aviador"] .oa-portada--abriendo .oa-escena__foto { animation: oa-foto-sale 900ms ease-out 900ms both; }
+  /* d) el osito entra volando hasta su lugar de la tapa, con un rebote suave */
+  [data-tema="osito-aviador"] .oa-portada--abriendo .oa-obj--ositoAvion { animation: oa-avion-llega 1s ease-out 1.5s both; }
+  /* e) el nombre se escribe, "1 añito" hace pop y aparece la flechita */
+  [data-tema="osito-aviador"] .oa-portada--abriendo .oa-cabecera__nombre { animation: oa-escribe 800ms cubic-bezier(0.45, 0.05, 0.4, 1) 2s both; }
+  [data-tema="osito-aviador"] .oa-portada--abriendo .oa-cabecera__edad { animation: oa-pop 500ms cubic-bezier(0.3, 1.6, 0.5, 1) 2.6s both; }
+  [data-tema="osito-aviador"] .oa-portada--abriendo .oa-flecha { animation: oa-baja 400ms ease-out 3s both; }
+  [data-tema="osito-aviador"] .oa-portada--abriendo .oa-obj--suelto { animation: oa-destello 900ms ease-in-out calc(1.8s + var(--oa-i, 0) * 40ms) both; }
+}
+@keyframes oa-deriva { from { translate: -2.5cqw 0; } to { translate: 2.5cqw 0; } }
+@keyframes oa-titila {
+  0%, 100% { opacity: 0.55; scale: 0.85; }
+  50% { opacity: 1; scale: 1.12; }
+}
+@keyframes oa-cruza { from { translate: -95cqw 0; } to { translate: 100cqw 0; } }
+@keyframes oa-bob { 0%, 100% { translate: 0 -5px; } 50% { translate: 0 5px; } }
+@keyframes oa-portada-fade { to { opacity: 0; } }
+@keyframes oa-fuera { to { opacity: 0; } }
+@keyframes oa-sale {
+  from { translate: var(--oa-salida, 0px) 0; rotate: 0deg; opacity: 1; }
+  80% { opacity: 1; }
+  to { translate: calc(var(--oa-salida, 0px) + 90cqw) -80cqw; rotate: -14deg; opacity: 0; }
+}
+@keyframes oa-cartel-cae {
+  0% { translate: 0 0; rotate: 0deg; opacity: 1; }
+  15% { translate: -2cqw -2cqw; rotate: -6deg; }
+  75% { opacity: 1; }
+  100% { translate: -20cqw 140cqw; rotate: -240deg; opacity: 0; }
+}
+@keyframes oa-estela-revela {
+  from { clip-path: inset(-20% 100% -20% 0); }
+  to { clip-path: inset(-20% 0 -20% 0); }
+}
+@keyframes oa-telon-1 { from { translate: 37cqw -34cqw; } to { translate: 0 0; } }
+@keyframes oa-telon-2 { from { translate: 67cqw 23cqw; } to { translate: 0 0; } }
+@keyframes oa-telon-3 { from { translate: 0 0; opacity: 1; } to { translate: 90cqw -6cqw; opacity: 0; } }
+@keyframes oa-cielo-entra { from { opacity: 0; } }
+@keyframes oa-cielo-sale { to { opacity: 0; } }
+@keyframes oa-foto-sale {
+  from { opacity: 0; scale: 0.9; filter: blur(12px); }
+  to { opacity: 1; scale: 1; filter: blur(0); }
+}
+@keyframes oa-avion-llega {
+  0% { translate: -80cqw 20cqw; rotate: -10deg; opacity: 0; }
+  12% { opacity: 1; }
+  60% { translate: 3cqw -2cqw; rotate: 3deg; }
+  80% { translate: -1cqw 1cqw; rotate: -1deg; }
+  100% { translate: 0 0; rotate: 0deg; opacity: 1; }
+}
+@keyframes oa-escribe {
+  from { clip-path: inset(-20% 100% -20% 0); }
+  to { clip-path: inset(-20% -5% -20% 0); }
+}
+@keyframes oa-pop {
+  0% { scale: 0.4; opacity: 0; }
+  60% { scale: 1.15; opacity: 1; }
+  100% { scale: 1; opacity: 1; }
+}
+@keyframes oa-baja {
+  from { opacity: 0; translate: 0 -6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes oa-destello {
+  0%, 100% { scale: 1; }
+  45% { scale: 1.5; }
+}
+
+/* ================= Para la fiesta faltan ================= */
+[data-tema="osito-aviador"] .oa-cuenta__cielo {
+  position: absolute;
+  top: 36px;
+  right: -6cqw;
+  left: -6cqw;
+  z-index: 0;
+  height: 56cqw;
+  background: url("../assets/acuarela-cielo.webp") center / cover no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.4;
+  -webkit-mask-image: radial-gradient(ellipse 52% 50% at 50% 50%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 52% 50% at 50% 50%, #000 40%, transparent 100%);
+  pointer-events: none;
+}
+[data-tema="osito-aviador"] .oa-cuenta > :not(.oa-cuenta__cielo) { position: relative; z-index: 1; }
+[data-tema="osito-aviador"] .oa-cuenta__fila { display: flex; justify-content: center; gap: 22px; margin-top: 18px; }
+[data-tema="osito-aviador"] .oa-cuenta__unidad { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+[data-tema="osito-aviador"] .oa-cuenta__dos { position: absolute; top: 0; left: -14px; translate: -50% 0; font-size: clamp(34px, 10cqw, 44px); line-height: 1.1; }
+[data-tema="osito-aviador"] .oa-cuenta__numero b { font-family: var(--t-fuente-texto); font-size: clamp(40px, 12.4cqw, 52px); font-weight: 600; line-height: 1.1; }
+[data-tema="osito-aviador"] .oa-cuenta__etiqueta { margin-top: 2px; padding-left: 0.1em; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* ================= Detalles de la fiesta ================= */
+[data-tema="osito-aviador"] .oa-lista { display: flex; flex-direction: column; max-width: 320px; margin: 22px auto 0; padding: 0; list-style: none; text-align: left; }
+[data-tema="osito-aviador"] .oa-lista__item { display: grid; grid-template-columns: 36px 64px 1fr; align-items: center; gap: 0 14px; padding: 12px 0; border-bottom: 1px solid var(--t-beige); }
+[data-tema="osito-aviador"] .oa-lista__item:last-child { border-bottom: 0; }
+[data-tema="osito-aviador"] .oa-lista__icono { width: 34px; height: 34px; }
+[data-tema="osito-aviador"] .oa-lista__hora { font-size: 26px; font-weight: 600; line-height: 1.1; }
+[data-tema="osito-aviador"] .oa-lista__actividad { font-size: 22px; line-height: 1.2; }
+
+/* ================= Mis logros del año ================= */
+[data-tema="osito-aviador"] .oa-logros { position: relative; max-width: 340px; margin: 26px auto 0; }
+[data-tema="osito-aviador"] .oa-camino { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+[data-tema="osito-aviador"] .oa-camino__linea { fill: none; stroke: var(--t-texto-suave); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 0.1 8; vector-effect: non-scaling-stroke; }
+[data-tema="osito-aviador"] .oa-logros__lista { position: relative; display: flex; flex-direction: column; gap: 34px; margin: 0; padding: 0; list-style: none; }
+[data-tema="osito-aviador"] .oa-logros__item { position: relative; display: flex; }
+[data-tema="osito-aviador"] .oa-logros__item--izq { justify-content: flex-start; }
+[data-tema="osito-aviador"] .oa-logros__item--der { justify-content: flex-end; }
+/* la nube de CSS: blanca, con borde celeste suave (la sombra "dibuja" el contorno de toda la silueta) y sombra leve */
+[data-tema="osito-aviador"] .oa-nube {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 62%;
+  min-height: 92px;
+  padding: 18px 20px 14px;
+  border-radius: 46px;
+  background: var(--t-blanco);
+  filter: drop-shadow(1px 0 0 var(--t-celeste)) drop-shadow(-1px 0 0 var(--t-celeste)) drop-shadow(0 1px 0 var(--t-celeste)) drop-shadow(0 -1px 0 var(--t-celeste)) drop-shadow(0 6px 8px color-mix(in srgb, var(--t-texto-noche) 12%, transparent));
+}
+[data-tema="osito-aviador"] .oa-nube::before,
+[data-tema="osito-aviador"] .oa-nube::after { content: ""; position: absolute; border-radius: 50%; background: var(--t-blanco); }
+[data-tema="osito-aviador"] .oa-nube::before { top: -22px; left: 16%; width: 38%; aspect-ratio: 1; }
+[data-tema="osito-aviador"] .oa-nube::after { top: -14px; right: 12%; width: 30%; aspect-ratio: 1; }
+[data-tema="osito-aviador"] .oa-nube__texto { position: relative; z-index: 1; font-family: var(--t-fuente-mano); font-size: 26px; font-weight: 600; line-height: 1.1; text-wrap: balance; }
+[data-tema="osito-aviador"] .oa-logros__estrella { position: absolute; bottom: -24px; display: block; width: 24px; }
+[data-tema="osito-aviador"] .oa-logros__item--izq .oa-logros__estrella { left: 4%; }
+[data-tema="osito-aviador"] .oa-logros__item--der .oa-logros__estrella { right: 4%; }
+[data-tema="osito-aviador"] .oa-logros__foto { position: relative; width: 64%; max-width: 230px; margin: 40px auto 0; }
+[data-tema="osito-aviador"] .oa-logros__estrellita { position: absolute; top: -14px; right: -14px; z-index: 2; display: block; width: 30px; }
+
+/* ================= Animaciones al entrar en pantalla (logica/useAparecer.js): solo con .oa-anima =================
+   useAparecer no marca nada con prefers-reduced-motion: todo queda estático. */
+/* los recortes entran flotando desde su costado y después se mecen muy suave (el osito, con un leve sube y baja, como volando) */
+[data-tema="osito-aviador"] .oa-anima .oa-adorno[data-aparece="oculto"] { opacity: 0; translate: -24cqw 3cqw; }
+[data-tema="osito-aviador"] .oa-anima .oa-adorno--der[data-aparece="oculto"] { translate: 24cqw 3cqw; }
+[data-tema="osito-aviador"] .oa-anima .oa-sueltos[data-aparece="oculto"] { opacity: 0; translate: 0 -3cqw; }
+[data-tema="osito-aviador"] .oa-anima :is(.oa-adorno, .oa-sueltos)[data-aparece="visto"] {
+  transition: opacity 700ms ease var(--aparece-retraso, 0ms), translate 1100ms cubic-bezier(0.25, 1, 0.4, 1) var(--aparece-retraso, 0ms);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-tema="osito-aviador"] .oa-anima .oa-adorno[data-aparece="visto"] .oa-deriva,
+  [data-tema="osito-aviador"] .oa-anima .oa-adorno[data-aparece="visto"] .oa-obj__img { animation: oa-mece 7s ease-in-out 1.4s infinite; }
+  [data-tema="osito-aviador"] .oa-bienvenida.oa-anima .oa-adorno[data-aparece="visto"] .oa-obj__img { animation: oa-vuela 4.6s ease-in-out 1.4s infinite; }
+}
+@keyframes oa-mece {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -4px; rotate: 1.2deg; }
+}
+@keyframes oa-vuela {
+  0%, 100% { translate: 0 3px; rotate: 1deg; }
+  50% { translate: 0 -5px; rotate: -1.5deg; }
+}
+/* los divisores se dibujan desde la estrellita */
+[data-tema="osito-aviador"] .oa-anima .oa-filete[data-aparece="oculto"] .oa-filete__linea { stroke-dasharray: 1; stroke-dashoffset: 1; }
+[data-tema="osito-aviador"] .oa-anima .oa-filete[data-aparece="oculto"] .oa-filete__estrella { opacity: 0; scale: 0; transform-box: fill-box; transform-origin: center; }
+[data-tema="osito-aviador"] .oa-anima .oa-filete[data-aparece="visto"] .oa-filete__linea { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1100ms ease calc(var(--aparece-retraso, 0ms) + 250ms); }
+[data-tema="osito-aviador"] .oa-anima .oa-filete[data-aparece="visto"] .oa-filete__estrella { transform-box: fill-box; transform-origin: center; transition: opacity 300ms ease var(--aparece-retraso, 0ms), scale 600ms cubic-bezier(0.3, 1.6, 0.5, 1) var(--aparece-retraso, 0ms); }
+/* círculos de la paleta y cifras de la cuenta regresiva: pop uno por uno */
+[data-tema="osito-aviador"] .oa-anima :is(.oa-paleta li, .oa-cuenta__unidad)[data-aparece="oculto"] { opacity: 0; scale: 0.3; }
+[data-tema="osito-aviador"] .oa-anima :is(.oa-paleta li, .oa-cuenta__unidad)[data-aparece="visto"] {
+  transition: opacity 400ms ease calc(var(--aparece-retraso, 0ms) + var(--oa-turno, 0) * 140ms), scale 650ms cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--aparece-retraso, 0ms) + var(--oa-turno, 0) * 140ms);
+}
+/* programa: cada ítem aparece en orden y su ícono se dibuja */
+[data-tema="osito-aviador"] .oa-anima .oa-lista__item[data-aparece="oculto"] { opacity: 0; translate: 0 12px; }
+[data-tema="osito-aviador"] .oa-anima .oa-lista__item[data-aparece="visto"] {
+  transition: opacity 500ms ease calc(var(--aparece-retraso, 0ms) + var(--oa-turno, 0) * 220ms), translate 600ms ease calc(var(--aparece-retraso, 0ms) + var(--oa-turno, 0) * 220ms);
+}
+[data-tema="osito-aviador"] .oa-anima .oa-lista__item[data-aparece="oculto"] .oa-traza { stroke-dasharray: 1; stroke-dashoffset: 1; }
+[data-tema="osito-aviador"] .oa-anima .oa-lista__item[data-aparece="visto"] .oa-traza {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1100ms ease calc(var(--aparece-retraso, 0ms) + var(--oa-turno, 0) * 220ms + 250ms);
+}
+/* logros: el caminito se dibuja (de arriba hacia abajo) y cada nube aparece en orden con un pop mientras titila su estrellita */
+[data-tema="osito-aviador"] .oa-anima .oa-camino[data-aparece="oculto"] { clip-path: inset(0 0 100% 0); }
+[data-tema="osito-aviador"] .oa-anima .oa-camino[data-aparece="visto"] { clip-path: inset(-5% -5% -5% -5%); transition: clip-path 2800ms ease calc(var(--aparece-retraso, 0ms) + 100ms); }
+[data-tema="osito-aviador"] .oa-anima .oa-nube[data-aparece="oculto"] { opacity: 0; scale: 0.4; }
+[data-tema="osito-aviador"] .oa-anima .oa-nube[data-aparece="visto"] {
+  transition: opacity 400ms ease calc(var(--aparece-retraso, 0ms) + var(--oa-turno, 0) * 600ms), scale 700ms cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--aparece-retraso, 0ms) + var(--oa-turno, 0) * 600ms);
+}
+[data-tema="osito-aviador"] .oa-anima .oa-logros__estrella[data-aparece="oculto"] { opacity: 0; }
+[data-tema="osito-aviador"] .oa-anima .oa-logros__estrella[data-aparece="visto"] { transition: opacity 400ms ease calc(var(--aparece-retraso, 0ms) + var(--oa-turno, 0) * 600ms + 500ms); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-tema="osito-aviador"] .oa-anima .oa-logros__estrella[data-aparece="visto"] { animation: oa-titila 2.6s ease-in-out calc(var(--oa-turno, 0) * 600ms + 900ms) infinite; }
+}
+/* las fotos pasan de borrosas a nítidas */
+[data-tema="osito-aviador"] .oa-anima .oa-foto[data-aparece="oculto"] { opacity: 0; }
+[data-tema="osito-aviador"] .oa-anima .oa-foto[data-aparece="oculto"] img { filter: blur(14px); }
+[data-tema="osito-aviador"] .oa-anima .oa-foto[data-aparece="visto"] { transition: opacity 600ms ease var(--aparece-retraso, 0ms); }
+[data-tema="osito-aviador"] .oa-anima .oa-foto[data-aparece="visto"] img { transition: filter 1400ms ease var(--aparece-retraso, 0ms); }
+/* los segundos se desvanecen al cambiar */
+@media (prefers-reduced-motion: no-preference) {
+  [data-tema="osito-aviador"] .oa-cuenta__segundos { animation: oa-segundo 450ms ease both; }
+}
+@keyframes oa-segundo {
+  from { opacity: 0.1; }
+  to { opacity: 1; }
+}

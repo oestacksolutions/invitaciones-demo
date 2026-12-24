@@ -1,4 +1,4 @@
-import { ALTO_ESCENA, SUELTOS, TAPA } from '../composicion.js'
+import { ALTO_ESCENA, PORTADA_NUBE3, SUELTOS, TAPA } from '../composicion.js'
 import { Recorte } from './Adorno.jsx'
 
 // Escena de la portada y la tapa (decoración, aria-hidden): la foto (foto-1) en un marco rectangular de borde beige fino, con una
@@ -7,7 +7,7 @@ import { Recorte } from './Adorno.jsx'
 // caja de la escena; capas en base.css. También sirve para el cierre (foto-2) con otra disposición: ver Confirmacion.jsx.
 const RECORTES = ['nube2', 'nube1', 'ositoAvion']
 
-export default function Escena({ tema }) {
+export default function Escena({ tema, conNube3 = false }) {
   const { assets } = tema
   const f = TAPA.foto
   return (
@@ -21,14 +21,23 @@ export default function Escena({ tema }) {
         const { x, y, ancho, z } = TAPA[r]
         return (
           <span key={r} className={`oa-obj oa-obj--${r}`} style={{ left: `${x}%`, top: `${(y / ALTO_ESCENA) * 100}%`, width: `${ancho}%`, zIndex: z }}>
-            <Recorte recorte={r} assets={assets} />
+            <span className="oa-deriva">
+              <Recorte recorte={r} assets={assets} />
+            </span>
           </span>
         )
       })}
-      {SUELTOS.map(({ n, x, y, ancho }) => {
+      {conNube3 && (
+        <span className="oa-obj oa-obj--nube3" style={{ left: `${PORTADA_NUBE3.x}%`, top: `${(PORTADA_NUBE3.y / ALTO_ESCENA) * 100}%`, width: `${PORTADA_NUBE3.ancho}%`, zIndex: 3 }}>
+          <span className="oa-deriva">
+            <Recorte recorte="nube3" assets={assets} />
+          </span>
+        </span>
+      )}
+      {SUELTOS.map(({ n, x, y, ancho }, i) => {
         const recorte = `estrella${n}`
         return assets[recorte] ? (
-          <span key={recorte} className="oa-obj oa-obj--suelto" style={{ left: `${x}%`, top: `${(y / ALTO_ESCENA) * 100}%`, width: `${ancho}%`, zIndex: 5 }}>
+          <span key={recorte} className="oa-obj oa-obj--suelto" style={{ left: `${x}%`, top: `${(y / ALTO_ESCENA) * 100}%`, width: `${ancho}%`, zIndex: 5, '--oa-i': i }}>
             <Recorte recorte={recorte} assets={assets} />
           </span>
         ) : null

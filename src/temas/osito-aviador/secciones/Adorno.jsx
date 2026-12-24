@@ -32,7 +32,7 @@ export function Recorte({ recorte, assets, diferida = false }) {
 export default function Adorno({ recorte, assets, clase = '', ancho }) {
   if (!assets[recorte]) return null
   return (
-    <span className={`oa-adorno ${clase}`} style={ancho ? { '--oa-ancho': `${ancho}cqw` } : undefined} aria-hidden="true">
+    <span className={`oa-adorno ${clase}`} style={ancho ? { '--oa-ancho': `${ancho}cqw` } : undefined} data-aparece aria-hidden="true">
       <Recorte recorte={recorte} assets={assets} diferida />
     </span>
   )
@@ -41,7 +41,7 @@ export default function Adorno({ recorte, assets, clase = '', ancho }) {
 // Varias piezas chicas sueltas en fila (estrellas o corazones): ['estrella3', 'estrella7', …] con su ancho en cqw
 export function Sueltos({ piezas, assets, clase = '' }) {
   return (
-    <span className={`oa-sueltos ${clase}`} aria-hidden="true">
+    <span className={`oa-sueltos ${clase}`} data-aparece aria-hidden="true">
       {piezas.map(([recorte, ancho], i) =>
         assets[recorte] ? (
           <span key={recorte} className={`oa-suelto oa-suelto--${i % 2 ? 'b' : 'a'}`} style={{ width: `${ancho}cqw` }}>

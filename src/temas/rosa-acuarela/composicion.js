@@ -108,6 +108,24 @@ export const ORDEN = {
   pro: ['bienvenida', 'cuentaRegresiva', 'lugar', 'programa', 'historia', 'dresscode', 'hospedaje', 'mesa', 'regalos', 'album', 'confirmacion'],
 }
 
+// ---- PORTADA PREMIUM: piezas propias del estado inicial (el resto es el encabezado de Estándar) ----
+// Ramos de las esquinas (se corren hacia afuera y se desvanecen al abrir): ancho en % del ancho de la portada.
+export const PORTADA_RAMOS = [
+  { recorte: 'ramoEsquina', lado: 'a', ancho: 46 }, // arriba a la izquierda (espejado en vertical)
+  { recorte: 'ramoEsquina2', lado: 'b', ancho: 42 }, // abajo a la derecha (girado 180°)
+]
+// Corazoncitos y estrellitas que titilan en el papel vacío; x, y en % de la portada, tam en px, ritmo en ms
+export const PORTADA_BRILLOS = [
+  { tipo: 'corazon', x: 14, y: 30, tam: 12, retraso: 0 },
+  { tipo: 'estrella', x: 80, y: 24, tam: 16, retraso: 600 },
+  { tipo: 'estrella', x: 28, y: 52, tam: 14, retraso: 1200 },
+  { tipo: 'corazon', x: 76, y: 54, tam: 14, retraso: 300 },
+  { tipo: 'estrella', x: 50, y: 30, tam: 10, retraso: 1700 },
+  { tipo: 'corazon', x: 86, y: 62, tam: 12, retraso: 900 },
+  { tipo: 'estrella', x: 18, y: 72, tam: 12, retraso: 1500 },
+  { tipo: 'corazon', x: 58, y: 66, tam: 10, retraso: 2100 },
+]
+
 // ---- PORTADAS ----
 //   Estándar: portada simple con el encabezado (polaroids, sello, ramo) y "Tocá para abrir". Se funde al tocar, Enter, Espacio o
 //     deslizar (600 ms).
@@ -118,5 +136,5 @@ export const ORDEN = {
 //     al tocar, la solapa se abre, las polaroids salen del sobre y se acomodan, y sigue la secuencia de Premium.
 // Tiempos en milisegundos desde el toque (valores de partida)
 export const APERTURA_SIMPLE = { fundido: 600 } // Estándar (y Premium/Pro con prefers-reduced-motion)
-export const APERTURA_PREMIUM = { total: 3600 } // "Se pegan las fotos"
+export const APERTURA_PREMIUM = { total: 3600, salida: 300 } // salida: el fundido final hacia la tapa, dentro del total // "Se pegan las fotos"
 export const APERTURA_PRO = { total: 4600, previa: 1000 } // "Un sobre con tu nombre": la solapa se abre y salen las fotos (previa) y sigue la de Premium

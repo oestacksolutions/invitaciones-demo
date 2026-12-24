@@ -31,7 +31,7 @@ export function Recorte({ recorte, assets, diferida = false, sombra = true }) {
 export default function Adorno({ recorte, assets, clase = '', ancho, sombra = true }) {
   if (!assets[recorte]) return null
   return (
-    <span className={`ra-adorno ${clase}`} style={ancho ? { '--ra-ancho': `${ancho}cqw` } : undefined} aria-hidden="true">
+    <span className={`ra-adorno ${clase}`} style={ancho ? { '--ra-ancho': `${ancho}cqw` } : undefined} aria-hidden="true" data-aparece>
       <Recorte recorte={recorte} assets={assets} diferida sombra={sombra} />
     </span>
   )

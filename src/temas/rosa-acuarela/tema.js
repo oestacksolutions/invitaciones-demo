@@ -83,12 +83,12 @@ const eventoDemo = {
   titularAlias: 'Sofía Herrera',
   // Talles de Martina, para regalar ropa y calzado
   talles: { ropa: '12 meses', calzado: '20' },
-  // Itinerario (Premium y Pro): hora, título y descripción corta; de 4 a 6 ítems
+  // Itinerario (Premium y Pro): hora, título, descripción corta e icono (torta, vela, campana, regalito o cotillon; si falta, se deduce del título); de 4 a 6 ítems
   programa: [
-    { hora: '17:00', texto: 'Llegada de invitados', descripcion: 'Bienvenida y merienda' },
-    { hora: '18:00', texto: 'Torta', descripcion: '¡A cantar y soplar las velitas!' },
-    { hora: '18:30', texto: 'Juegos', descripcion: 'Diversión para todos' },
-    { hora: '19:30', texto: 'Sorpresitas', descripcion: 'Un recuerdo para cada invitado' },
+    { hora: '17:00', texto: 'Llegada de invitados', descripcion: 'Bienvenida y merienda', icono: 'campana' },
+    { hora: '18:00', texto: 'Torta', descripcion: '¡A cantar y soplar las velitas!', icono: 'torta' },
+    { hora: '18:30', texto: 'Juegos', descripcion: 'Diversión para todos', icono: 'cotillon' },
+    { hora: '19:30', texto: 'Sorpresitas', descripcion: 'Un recuerdo para cada invitado', icono: 'regalito' },
   ],
   // Galería de fotos (Premium y Pro): la clave es la imagen de assets/ (foto-3 -> foto3)
   fotosDeEjemplo: true,
@@ -212,6 +212,14 @@ const tema = {
     programa: 'Itinerario',
     historia: 'Galería de fotos',
     verGaleria: 'Ver galería',
+    cerrar: 'Cerrar',
+    anterior: 'Foto anterior',
+    siguiente: 'Foto siguiente',
+    playlist: 'Las canciones de {nombre}',
+    playlistTexto: 'Sumá los temas que no pueden faltar en la fiesta.',
+    sumarCancion: 'Sumar canciones',
+    musicaPausar: 'Pausar música',
+    musicaPlay: 'Reproducir música',
     agendar: 'Agregar al calendario',
     agendarCorto: 'Agendar',
     // Pro

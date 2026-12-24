@@ -6,7 +6,7 @@ import Seccion from './Seccion.jsx'
 // Tapa (el mismo encabezado de la portada: título, polaroids con washi, sello, ramo, textos, fecha y fila de datos) y, debajo,
 // "Una pequeña princesa": un recuadro con mancha de acuarela rosa de fondo, el título con una coronita dorada y el texto
 // (evento.princesa, editable; sin él, los de tema.textos).
-export default function Bienvenida({ evento, tema }) {
+export default function Bienvenida({ evento, tema, funciones }) {
   const { textos, assets } = tema
   const princesa = evento.princesa ?? {}
   return (
@@ -14,8 +14,8 @@ export default function Bienvenida({ evento, tema }) {
       <section className="ra-tapa" id="ra-inicio">
         <Encabezado evento={evento} tema={tema} />
       </section>
-      <Seccion clase="ra-bienvenida" id="ra-bienvenida">
-        <div className="ra-caja">
+      <Seccion funciones={funciones} clase="ra-bienvenida" id="ra-bienvenida">
+        <div className="ra-caja" data-aparece>
           {assets.manchaRosa && <span className="ra-caja__mancha" style={{ backgroundImage: `url(${assets.manchaRosa})` }} aria-hidden="true" />}
           <h2 className="ra-titulo ra-titulo--caja">
             <span className="ra-titulo__texto">{princesa.titulo ?? textos.princesa}</span>

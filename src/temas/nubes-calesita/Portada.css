@@ -162,3 +162,135 @@
 @keyframes nc-portada-fade {
   to { opacity: 0; }
 }
+
+/* ---- Portada simple de Estándar: "El cofre bordado" (todo quieto; capas de atrás hacia adelante) ---- */
+/* fondo: luz suave en el centro y viñeta apenas más rosada en los bordes, sobre el papel rosado */
+[data-tema="nubes-calesita"] .nc-portada--cofre {
+  container-type: size; /* la tarjeta también se mide con el alto de la portada (cqh) */
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% 42%, color-mix(in srgb, var(--t-crema) 70%, transparent), transparent 100%),
+    radial-gradient(ellipse 85% 75% at 50% 45%, transparent 55%, color-mix(in srgb, var(--t-rosa) 34%, transparent) 130%),
+    url("./assets/papel-rosado.webp");
+}
+[data-tema="nubes-calesita"] .nc-cf { position: absolute; inset: 0; display: block; overflow: hidden; }
+[data-tema="nubes-calesita"] .nc-cf__fondo { position: absolute; inset: 0; display: block; pointer-events: none; }
+[data-tema="nubes-calesita"] .nc-cf__nube-lejana { left: -10cqw; top: 6%; width: 120cqw; opacity: 0.4; }
+[data-tema="nubes-calesita"] .nc-cf__perla--lejos { filter: blur(1px); opacity: 0.85; }
+[data-tema="nubes-calesita"] .nc-cf__globo { left: 5cqw; top: 3%; width: 15cqw; opacity: 0.9; }
+[data-tema="nubes-calesita"] .nc-cf__estrella { right: 4cqw; top: 4%; width: 22cqw; }
+
+/* columna central: tarjeta y "Tocá para abrir" */
+[data-tema="nubes-calesita"] .nc-cf__columna {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10cqw;
+  padding: 6cqw 0 2cqw;
+}
+[data-tema="nubes-calesita"] .nc-cf__tarjeta {
+  position: relative;
+  flex: none;
+  width: min(76cqw, 330px, calc((100cqh - 250px) * 0.74));
+  aspect-ratio: 0.74;
+  container-type: inline-size;
+}
+/* papel crema con la sombra en dos capas (el bulto del bordado y su sombra sobre la tela) */
+[data-tema="nubes-calesita"] .nc-cf__papel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 6cqw;
+  background-color: var(--t-crema);
+  box-shadow:
+    0 1px 0 1px color-mix(in srgb, var(--t-dorado) 45%, transparent),
+    0 2px 3px color-mix(in srgb, var(--t-texto-rosa) 22%, transparent),
+    0 14px 22px -10px color-mix(in srgb, var(--t-texto-rosa) 45%, transparent);
+}
+/* dos filas de mostacillas: una rosa y una dorada (puntitos repetidos, recortados en un anillo con máscara) */
+[data-tema="nubes-calesita"] .nc-cf__papel::before,
+[data-tema="nubes-calesita"] .nc-cf__papel::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  border-radius: 4.6cqw;
+  mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0);
+  -webkit-mask: linear-gradient(black 0 0) content-box xor, linear-gradient(black 0 0);
+}
+[data-tema="nubes-calesita"] .nc-cf__papel::before {
+  inset: 3.4cqw;
+  padding: 3.4cqw;
+  background: radial-gradient(circle, color-mix(in srgb, var(--t-rosa) 85%, var(--t-texto-rosa)) 0 34%, transparent 38%) 0 0 / 3.4cqw 3.4cqw round;
+}
+[data-tema="nubes-calesita"] .nc-cf__papel::after {
+  inset: 8.2cqw;
+  padding: 3cqw;
+  background: radial-gradient(circle, var(--t-dorado) 0 34%, transparent 38%) 0 0 / 3cqw 3cqw round;
+}
+[data-tema="nubes-calesita"] .nc-cf__texto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12cqw 14cqw 8cqw;
+  text-align: center;
+  color: var(--t-texto-rosa);
+}
+[data-tema="nubes-calesita"] .nc-cf__texto > * { display: block; }
+[data-tema="nubes-calesita"] .nc-cf__invito {
+  max-width: 64cqw;
+  font-size: 6cqw;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+[data-tema="nubes-calesita"] .nc-cf__nombre { margin-top: 1cqw; font-family: var(--t-fuente-titulo); font-size: 22cqw; font-weight: 400; line-height: 1.05; }
+[data-tema="nubes-calesita"] .nc-cf__filete { width: 46cqw; margin-top: 0.5cqw; }
+[data-tema="nubes-calesita"] .nc-cf__cumplo { margin-top: 2.4cqw; font-size: 7.4cqw; font-weight: 500; font-variant: small-caps; letter-spacing: 0.16em; line-height: 1; }
+/* la edad "bordada": luz arriba y sombra abajo, como en relieve */
+[data-tema="nubes-calesita"] .nc-cf__edad {
+  margin-top: 1cqw;
+  font-size: 40cqw;
+  text-shadow: 0 -1px 0 color-mix(in srgb, white 85%, transparent), 0 2px 1px color-mix(in srgb, var(--t-texto-rosa) 38%, transparent), 0 3px 4px color-mix(in srgb, var(--t-texto-rosa) 18%, transparent);
+}
+[data-tema="nubes-calesita"] .nc-cf__fecha { margin-top: 2cqw; font-size: 6cqw; font-weight: 600; font-variant: small-caps; letter-spacing: 0.2em; padding-left: 0.2em; line-height: 1; }
+
+/* adornos que van adelante de la tarjeta (se miden en cqw de la tarjeta) */
+[data-tema="nubes-calesita"] .nc-cf__adornos { position: absolute; inset: 0; display: block; pointer-events: none; z-index: 3; }
+[data-tema="nubes-calesita"] .nc-cf__esquina { width: 9cqw; }
+[data-tema="nubes-calesita"] .nc-cf__esquina--a { left: -1.5cqw; top: -1.5cqw; }
+[data-tema="nubes-calesita"] .nc-cf__esquina--b { right: -1.5cqw; top: -1.5cqw; }
+[data-tema="nubes-calesita"] .nc-cf__esquina--c { left: -1.5cqw; bottom: -1.5cqw; }
+[data-tema="nubes-calesita"] .nc-cf__esquina--d { right: -1.5cqw; bottom: -1.5cqw; }
+[data-tema="nubes-calesita"] .nc-cf__corazon { left: 50%; top: -9cqw; width: 19cqw; transform: translateX(-50%); }
+[data-tema="nubes-calesita"] .nc-cf__nube-chica { right: -17cqw; top: -14cqw; width: 34cqw; }
+[data-tema="nubes-calesita"] .nc-cf__nube-rosa { left: -21cqw; bottom: -9cqw; width: 48cqw; }
+[data-tema="nubes-calesita"] .nc-cf__calesita { right: -23cqw; bottom: -10cqw; width: 46cqw; }
+
+[data-tema="nubes-calesita"] .nc-cf__tocar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: max(15px, 4.4cqw);
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.12em;
+  color: var(--t-texto-rosa);
+}
+[data-tema="nubes-calesita"] .nc-cf__perlita { position: relative; display: block; width: 9px; flex: none; }
+
+/* el fundido de 600 ms se mantiene también con prefers-reduced-motion (la regla global de la app anula las transiciones) */
+@media (prefers-reduced-motion: reduce) {
+  [data-tema="nubes-calesita"] .nc-portada--cofre.nc-portada--fundido { transition-duration: var(--nc-fundido, 600ms) !important; }
+}

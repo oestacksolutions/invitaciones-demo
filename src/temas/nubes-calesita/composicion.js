@@ -98,6 +98,18 @@ export const ORDEN = {
 //   Pro "Tu calesita": la calesita gira con el caballito y un cartelito colgado dice "Para {nombre}" ("Para vos" sin código);
 //     al tocar el cartelito cae y sigue la apertura de Premium.
 // Tiempos de las portadas, en milisegundos desde el toque (valores de partida)
+// Portada simple de Estándar "El cofre bordado": perlas desparramadas detrás de la tarjeta (x, y en % de la portada, ancho en cqw);
+// las que tienen "lejos" van con un desenfoque leve para dar profundidad.
+export const COFRE_PERLAS = [
+  { recorte: 'perla1', x: 8, y: 30, ancho: 7, lejos: false },
+  { recorte: 'perla2', x: 80, y: 28, ancho: 4.4, lejos: true },
+  { recorte: 'perla3', x: 18, y: 12, ancho: 3.4, lejos: true },
+  { recorte: 'perla4', x: 90, y: 50, ancho: 6, lejos: false },
+  { recorte: 'perla5', x: 6, y: 56, ancho: 4, lejos: true },
+  { recorte: 'perla6', x: 62, y: 7, ancho: 3, lejos: true },
+  { recorte: 'perla7', x: 44, y: 91, ancho: 5, lejos: false },
+  { recorte: 'perla8', x: 74, y: 88, ancho: 3.4, lejos: true },
+]
 export const APERTURA_SIMPLE = { fundido: 600 } // Estándar (y Premium/Pro con prefers-reduced-motion)
 export const APERTURA_PREMIUM = { total: 3200 } // "Llega el globo": el globo sale (0-1,3 s), el telón de nubes (0,2-2,2 s), las estrellas (0,4-1,7 s), pop de la edad y lluvia de perlas (1,4-2,8 s) y fundido a la tapa (2,6-3,2 s)
 export const APERTURA_PRO = { total: 4000, previa: 800 } // "Tu calesita": el cartelito cae (previa) y sigue la de Premium

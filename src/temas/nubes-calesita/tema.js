@@ -151,6 +151,7 @@ const tema = {
     // portada y tapa
     teInvito: '¡Te invito a mi cumple!',
     cumpleVerbo: 'cumple',
+    cumploVerbo: 'cumplo', // portada simple "El cofre bordado"
     // bienvenida
     bienvenida: '¡{nombre} cumple {edad}!',
     bienvenidaTexto: 'Estamos felices de festejar un año lleno de risas, mimos y primeras veces. ¡Nos encantaría que nos acompañes!',

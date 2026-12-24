@@ -58,6 +58,6 @@ cantidad de chicos y de adultos hasta el cupo, edades, alergias o restricciones,
 
 ## Portadas
 
-- **Estándar:** fundido (600 ms) sobre el collage de nubes, globo y calesita.
+- **Estándar:** portada propia "El cofre bordado" (`Portada.jsx` + `Portada.css`, clases `nc-cf*`): tarjeta bordada con doble borde de mostacillas sobre una escena en capas; fundido (600 ms) hacia la tapa, también con reduced-motion. Premium y Pro con reduced-motion siguen con la portada de antes (escena + cabecera).
 - **Premium "Llega el globo":** el globo baja con un balanceo suave, las nubes se acomodan y aparece la tapa.
 - **Pro "Tu calesita":** la calesita gira con el caballito y un cartelito dice "Para {nombre}"; al tocarlo cae y sigue la de Premium.

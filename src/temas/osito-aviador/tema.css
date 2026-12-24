@@ -1,0 +1,93 @@
+[data-tema="osito-aviador"] {
+  /* fondos */
+  --t-fondo-lavanda: #f1f2fb; /* fondo de la invitación (lavanda muy claro) */
+  --t-blanco: #ffffff; /* tarjetas y bloques claros */
+  /* texto: azul noche. 11,1:1 sobre el fondo, 12,4:1 sobre el blanco, 6,7:1 sobre el botón lavanda, 8,9:1 sobre el beige y 9,4:1 sobre el celeste */
+  --t-texto-noche: #2c3350;
+  --t-texto: var(--t-texto-noche);
+  /* texto secundario: azul noche más suave. 6,0:1 sobre el fondo, 6,7:1 sobre el blanco, 4,8:1 sobre el beige y 5,1:1 sobre el celeste */
+  --t-texto-suave: #555a7c;
+  /* botón: lavanda azulado con texto azul noche (6,7:1) */
+  --t-boton: #b4bde0;
+  --t-texto-boton: var(--t-texto-noche);
+  /* paleta suave: beige, celeste y dorado (el dorado, solo estrellas y adornos: nunca texto, 1,8:1) */
+  --t-beige: #e8d9c4;
+  --t-celeste: #cfe3f3;
+  --t-dorado: #d9b36a;
+  /* marco de las fotos: beige fino */
+  --t-marco-foto: 1.5px solid var(--t-beige);
+
+  /* sombras suaves: objetos (box-shadow) y recortes con alpha (drop-shadow) */
+  --t-sombra-suave: 0 1px 2px color-mix(in srgb, var(--t-texto-noche) 10%, transparent), 0 8px 18px -8px color-mix(in srgb, var(--t-texto-noche) 22%, transparent);
+  --t-sombra-recorte: drop-shadow(0 1px 1px color-mix(in srgb, var(--t-texto-noche) 12%, transparent)) drop-shadow(0 6px 8px color-mix(in srgb, var(--t-texto-noche) 14%, transparent));
+  --t-sombra-objeto: var(--t-sombra-suave);
+
+  /* radios */
+  --t-radio: 18px; /* tarjetas */
+  --t-radio-foto: 14px;
+  --t-radio-boton: 999px;
+
+  /* nombres que usan el contenedor y la capa de la portada */
+  --t-fondo: var(--t-fondo-lavanda);
+  --t-fondo-2: var(--t-blanco);
+
+  /* Caveat Brush: títulos y nombre. Cormorant Garamond (números lining): textos, fecha y cifras. Caveat: textos a mano (los logros). */
+  --t-fuente-titulo: "Caveat Brush", "Segoe Print", cursive;
+  --t-fuente-nombres: var(--t-fuente-titulo);
+  --t-fuente-texto: "Cormorant Garamond", Georgia, serif;
+  --t-fuente-numero: var(--t-fuente-texto);
+  --t-fuente-mano: "Caveat", "Segoe Script", cursive;
+
+  font-family: var(--t-fuente-texto);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  color: var(--t-texto-noche);
+}
+
+/* fondo lavanda (con papel repetible cuando exista assets/papel-lavanda.webp, ver assets/README.md) */
+[data-tema="osito-aviador"] .invitacion {
+  background-color: var(--t-fondo-lavanda);
+  background-image: url("./assets/papel-lavanda.webp");
+  background-repeat: repeat;
+  overflow-x: clip;
+}
+
+/* ---- Panel de los anfitriones (src/panel/README.md): fondo lavanda, encabezado blanco con el osito y botones lavanda azulado ---- */
+[data-tema="osito-aviador"] {
+  --panel-fondo: var(--t-fondo-lavanda);
+  --panel-fondo-imagen: url("./assets/papel-lavanda.webp");
+  --panel-fondo-tamano: auto;
+  --panel-superficie: var(--t-blanco);
+  --panel-borde: var(--t-beige);
+  --panel-borde-fuerte: var(--t-texto-noche);
+  --panel-texto: var(--t-texto-noche);
+  --panel-texto-suave: var(--t-texto-suave);
+  --panel-acento: var(--t-boton);
+  --panel-acento-texto: var(--t-texto-boton);
+  --panel-tabla-encabezado: color-mix(in srgb, var(--t-celeste) 55%, var(--t-blanco));
+  --panel-aviso-fondo: color-mix(in srgb, var(--t-beige) 60%, var(--t-blanco));
+  --panel-aviso-borde: var(--t-dorado);
+  --panel-aviso-texto: var(--t-texto-suave);
+  /* estados */
+  --panel-ok: #dfe8d3;
+  --panel-ok-texto: #34461f;
+  --panel-pendiente: #f3e5bd;
+  --panel-pendiente-texto: #5c4310;
+  --panel-no: #f4d6d6;
+  --panel-no-texto: #7a2430;
+  --panel-encabezado-fondo: var(--t-blanco);
+  --panel-encabezado-texto: var(--t-texto-noche);
+  --panel-encabezado-texto-suave: var(--t-texto-suave);
+  --panel-encabezado-relleno: 16px 20px;
+  --panel-fuente-titulo: var(--t-fuente-titulo);
+  --panel-fuente-texto: var(--t-fuente-texto);
+  --panel-radio: 16px;
+  --panel-radio-boton: 999px;
+  --panel-radio-campo: 10px;
+  --panel-sombra: var(--t-sombra-suave);
+}
+.panel[data-tema="osito-aviador"] h1 {
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.1;
+}

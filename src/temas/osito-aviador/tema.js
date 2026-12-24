@@ -144,6 +144,8 @@ const tema = {
   textos: {
     abrirEtiqueta: 'Abrir la invitación de {nombres}',
     tocar: 'Tocá para abrir',
+    teInvito: '¡Te invito a mi cumple!', // portada simple "La postal del cielo"
+    viaAerea: 'Vía aérea',
     tocarCartel: '¡Tocá para abrir!',
     // portada y tapa
     anito: 'añito',

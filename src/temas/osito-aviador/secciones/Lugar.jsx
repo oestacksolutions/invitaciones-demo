@@ -1,3 +1,4 @@
+import { linkCalendario } from '../../../logica/calendario.js'
 import { Sueltos } from './Adorno.jsx'
 import { horaCorta } from './hora.js'
 import Seccion from './Seccion.jsx'
@@ -11,6 +12,16 @@ export default function Lugar({ evento, tema, funciones }) {
   const { textos, assets } = tema
   const { recepcion } = evento
   const horario = evento.finFiesta ? textos.horario.replace('{desde}', horaCorta(recepcion.hora)).replace('{hasta}', horaCorta(evento.finFiesta)) : `${horaCorta(recepcion.hora)} h`
+  // Con funciones.calendario (Premium y Pro): botón "Agendar" junto a "Ver en el mapa"
+  const agenda = funciones?.calendario
+    ? linkCalendario({
+        titulo: `Cumple de ${evento.nombres[0]}`,
+        fecha: evento.fecha,
+        horaInicio: recepcion.hora,
+        horaFin: evento.finFiesta ?? recepcion.hora,
+        lugar: [recepcion.lugar, recepcion.direccion, recepcion.localidad].filter(Boolean).join(', '),
+      })
+    : null
   return (
     <Seccion funciones={funciones} clase="oa-lugar" id="oa-lugar">
       <span className="oa-cielo" aria-hidden="true" />
@@ -28,10 +39,15 @@ export default function Lugar({ evento, tema, funciones }) {
       </p>
       <p className="oa-dato-grande">{horario}</p>
       {evento.horaRetiro && <p className="oa-nota">{textos.retiro.replace('{hora}', horaCorta(evento.horaRetiro))}</p>}
-      <div className="oa-botones">
+      <div className="oa-botones oa-botones--fila">
         <a className="oa-boton" href={recepcion.mapsUrl} {...externo} aria-label={`${textos.verUbicacion}: ${recepcion.lugar} (se abre en una pestaña nueva)`}>
           {textos.verUbicacion}
         </a>
+        {agenda && (
+          <a className="oa-boton oa-boton--borde" href={agenda} {...externo} aria-label={`${textos.agendar} (se abre en una pestaña nueva)`}>
+            {textos.agendarCorto}
+          </a>
+        )}
       </div>
     </Seccion>
   )

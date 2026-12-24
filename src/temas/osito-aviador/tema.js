@@ -73,6 +73,8 @@ const eventoDemo = {
   talles: { ropa: '12 meses', calzado: '20' },
   // Lista de deseos (botón dentro de Regalos en Premium y Pro): url de ejemplo
   listaDeseos: 'https://www.ejemplo.com/lista-de-deseos/benja',
+  // Texto destacado de "Detalles de la fiesta" (Premium): editable
+  programaTexto: 'Habrá animación para los chicos, así los grandes también pueden disfrutar y relajarse',
   programa: [
     { hora: '16:00', texto: 'Recepción' },
     { hora: '16:30', texto: 'Animación y juegos' },
@@ -142,6 +144,7 @@ const tema = {
   textos: {
     abrirEtiqueta: 'Abrir la invitación de {nombres}',
     tocar: 'Tocá para abrir',
+    tocarCartel: '¡Tocá para abrir!',
     // portada y tapa
     anito: 'añito',
     anitos: 'añitos',
@@ -173,7 +176,7 @@ const tema = {
     tallesRopa: 'Ropa',
     tallesCalzado: 'Calzado',
     listaDeseos: 'Mi lista de deseos',
-    verListaDeseos: 'Ver lista de deseos',
+    verListaDeseos: 'Ver mi lista de deseos',
     // confirmación
     confirmacion: '¿Venís a jugar?',
     confirmaAntes: 'Confirmá antes del {fecha}',
@@ -182,10 +185,15 @@ const tema = {
     noPodemos: 'No podemos ir',
     pie: 'Invitación hecha por OESTACK',
     // Premium
-    cuentaFrase: 'Falta para la fiesta',
+    cuentaFrase: 'Para la fiesta faltan',
+    cuentaDias: 'Días',
+    cuentaHoras: 'Hs',
+    cuentaMinutos: 'Min',
+    cuentaSegundos: 'Seg',
     cuentaTitulo: 'para el cumple',
     cuentaLlego: '¡Llegó el día!',
-    programa: 'Así será la fiesta',
+    programa: 'Detalles de la fiesta',
+    programaTexto: 'Habrá animación para los chicos, así los grandes también pueden disfrutar y relajarse',
     historia: 'Mis logros del año',
     agendar: 'Agregar al calendario',
     agendarCorto: 'Agendar',

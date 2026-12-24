@@ -22,6 +22,13 @@ export default function Regalos({ evento, tema, funciones }) {
       <h2 className="oa-titulo">{textos.regalos}</h2>
       <p className="oa-destacado">{textos.regaloPresencia}</p>
       <p className="oa-texto">{evento.fraseRegalos}</p>
+      {funciones?.enlaces && evento.listaDeseos && (
+        <div className="oa-botones">
+          <a className="oa-boton" href={evento.listaDeseos} target="_blank" rel="noopener noreferrer" aria-label={`${textos.verListaDeseos} (se abre en una pestaña nueva)`}>
+            {textos.verListaDeseos}
+          </a>
+        </div>
+      )}
       {datos.map(([nombre, valor]) => (
         <div key={nombre} className="oa-dato-copiar">
           <p className="oa-etiqueta">{nombre}</p>

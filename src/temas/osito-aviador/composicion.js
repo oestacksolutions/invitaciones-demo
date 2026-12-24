@@ -29,6 +29,8 @@ export const TAPA = {
   nube1: { x: -7, y: 72, ancho: 40, z: 3 }, // grande, abajo a la izquierda
   ositoAvion: { x: 46, y: 75, ancho: 52, z: 4 }, // delante, abajo a la derecha, superpuesto al borde de la foto
 }
+// La tercera nube (nube-3) solo está en la portada animada: se corre hacia un costado al abrir (no está en la tapa).
+export const PORTADA_NUBE3 = { x: 30, y: 60, ancho: 38 }
 // Estrellas sueltas (x, y en % de la escena; ancho en % del ancho de la escena): se reparten alrededor de la foto sin taparla.
 // El nombre del recorte se arma como estrella<N>.
 export const SUELTOS = [
@@ -115,5 +117,5 @@ export const ORDEN = {
 //     al tocar el cartel se suelta y el globo sube, y sigue la apertura de Premium.
 // Tiempos en milisegundos desde el toque (valores de partida)
 export const APERTURA_SIMPLE = { fundido: 600 } // Estándar (y Premium/Pro con prefers-reduced-motion)
-export const APERTURA_PREMIUM = { total: 3600 } // "Despega el avión"
+export const APERTURA_PREMIUM = { total: 3400 } // "Despega el avión"
 export const APERTURA_PRO = { total: 4400, previa: 800 } // "Un globo con tu nombre": el cartel se suelta y el globo sube (previa) y sigue la de Premium

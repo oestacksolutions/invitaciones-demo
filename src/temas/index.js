@@ -10,6 +10,7 @@ import encajeBordo from './encaje-bordo/tema.js'
 import nubesCalesita from './nubes-calesita/tema.js'
 import salviaPolaroid from './salvia-polaroid/tema.js'
 import unicornioArcoiris from './unicornio-arcoiris/tema.js'
+import ositoAviador from './osito-aviador/tema.js'
 
 export const categorias = {
   casamiento: 'Casamiento',
@@ -31,6 +32,7 @@ export const temas = {
   'salvia-polaroid': salviaPolaroid,
   'nubes-calesita': nubesCalesita,
   'unicornio-arcoiris': unicornioArcoiris,
+  'osito-aviador': ositoAviador,
 }
 
 export const temasDeCategoria = (categoria) =>

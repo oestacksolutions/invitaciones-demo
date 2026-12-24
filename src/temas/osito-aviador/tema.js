@@ -54,7 +54,7 @@ const eventoDemo = {
   anfitriones: ['Lucía y Mateo'], // los papás
   dressCode: {
     texto: 'Vení cómodo para jugar',
-    descripcion: '¡Vení cómodo para jugar! Si querés, sumate con algo celeste, beige o crema.',
+    descripcion: '¡Vení cómodo para jugar! Si querés, sumate a la paleta de la fiesta.',
     nota: '',
     vestimenta: [
       { nombre: 'Ellas', detalle: 'ropa cómoda', icono: 'vestido' },
@@ -63,7 +63,7 @@ const eventoDemo = {
     colores: [
       { variable: '--t-celeste', nombre: 'Celeste' },
       { variable: '--t-beige', nombre: 'Beige' },
-      { variable: '--t-blanco', nombre: 'Crema' },
+      { variable: '--t-crema', nombre: 'Crema' },
     ],
   },
   fraseRegalos: 'Tu presencia es mi mejor regalo. Si querés tener un detalle conmigo, podés colaborar con el alias, mirar mis talles o mi lista de deseos.',
@@ -117,17 +117,17 @@ const tema = {
   // Panel de los anfitriones (src/panel/README.md): adorno chico en el encabezado
   panel: { adorno: buscar('osito-globo'), adornoPos: 'encabezado' },
   secciones: {
-    bienvenida: lazy(() => import('./secciones/Pendiente.jsx')),
-    lugar: lazy(() => import('./secciones/Pendiente.jsx')),
-    dresscode: lazy(() => import('./secciones/Pendiente.jsx')),
-    regalos: lazy(() => import('./secciones/Pendiente.jsx')),
-    confirmacion: lazy(() => import('./secciones/Pendiente.jsx')),
-    cuentaRegresiva: lazy(() => import('./secciones/Pendiente.jsx')),
-    programa: lazy(() => import('./secciones/Pendiente.jsx')),
-    historia: lazy(() => import('./secciones/Pendiente.jsx')),
-    hospedaje: lazy(() => import('./secciones/Pendiente.jsx')),
-    mesa: lazy(() => import('./secciones/Pendiente.jsx')),
-    album: lazy(() => import('./secciones/Pendiente.jsx')),
+    bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
+    lugar: lazy(() => import('./secciones/Lugar.jsx')),
+    dresscode: lazy(() => import('./secciones/Dresscode.jsx')),
+    regalos: lazy(() => import('./secciones/Regalos.jsx')),
+    confirmacion: lazy(() => import('./secciones/Confirmacion.jsx')),
+    cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),
+    programa: lazy(() => import('./secciones/Programa.jsx')),
+    historia: lazy(() => import('./secciones/Historia.jsx')),
+    hospedaje: lazy(() => import('./secciones/Hospedaje.jsx')),
+    mesa: lazy(() => import('./secciones/Mesa.jsx')),
+    album: lazy(() => import('./secciones/Album.jsx')),
   },
   assets: {
     ...Object.fromEntries(IMAGENES.map((n) => [n, buscar(ARCHIVO(n))])),
@@ -137,7 +137,7 @@ const tema = {
   paletaDressCode: [
     { variable: '--t-celeste', nombre: 'Celeste' },
     { variable: '--t-beige', nombre: 'Beige' },
-    { variable: '--t-blanco', nombre: 'Crema' },
+    { variable: '--t-crema', nombre: 'Crema' },
   ],
   textos: {
     abrirEtiqueta: 'Abrir la invitación de {nombres}',
@@ -146,13 +146,16 @@ const tema = {
     anito: 'añito',
     anitos: 'añitos',
     cumple: 'cumple',
+    nosVemos: '¡Nos vemos!',
     inicioFiesta: 'Inicio de la fiesta',
     // bienvenida
+    queridos: '¡Queridos amigos!',
+    aLas: 'a las {hora} h',
     bienvenida: '¡{nombre} cumple {edad}!',
     bienvenidaTexto: 'Hace un año llegué para llenar de alegría a mi familia. ¡Quiero festejar mi cumple con vos!',
     deParteDe: 'Con mucho cariño, {anfitriones}',
     // lugar
-    lugar: 'El festejo',
+    lugar: '¿Dónde es la fiesta?',
     horario: 'de {desde} a {hasta} h',
     retiro: 'Hora de retiro: {hora} h',
     verUbicacion: 'Ver en el mapa',
@@ -160,9 +163,10 @@ const tema = {
     // dress code
     vestimenta: '¿Cómo venir?',
     paleta: 'Paleta de la fiesta',
-    dressCodeTexto: '¡Vení cómodo para jugar! Si querés, sumate con algo celeste, beige o crema.',
+    dressCodeTexto: '¡Vení cómodo para jugar! Si querés, sumate a la paleta de la fiesta.',
     // regalos
-    regalos: 'Deseos por regalos',
+    regalos: 'Si querés hacerme un regalo',
+    regaloPresencia: '¡El mejor regalo es tu presencia!',
     copiar: 'Copiar',
     copiado: '¡Copiado!',
     talles: 'Mis talles',
@@ -171,7 +175,7 @@ const tema = {
     listaDeseos: 'Mi lista de deseos',
     verListaDeseos: 'Ver lista de deseos',
     // confirmación
-    confirmacion: 'Confirmá tu asistencia',
+    confirmacion: '¿Venís a jugar?',
     confirmaAntes: 'Confirmá antes del {fecha}',
     antesDel: 'antes del {fecha}',
     confirmar: '¡Voy!',

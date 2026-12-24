@@ -13,6 +13,7 @@
   /* paleta suave: beige, celeste y dorado (el dorado, solo estrellas y adornos: nunca texto, 1,8:1) */
   --t-beige: #e8d9c4;
   --t-celeste: #cfe3f3;
+  --t-crema: #f8efdc; /* crema: solo en la paleta de la fiesta */
   --t-dorado: #d9b36a;
   /* marco de las fotos: beige fino */
   --t-marco-foto: 1.5px solid var(--t-beige);

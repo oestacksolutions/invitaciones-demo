@@ -13,8 +13,8 @@
 //   - Colores solo con variables de tema.css. Los pasteles y el dorado nunca para texto (el texto es --t-texto-noche).
 //   - En eventos de una persona, evento.nombres tiene un solo elemento y no lleva "&".
 
-// Cuántas estrellas sueltas hay en assets/ (estrella-1 a estrella-12, de la más grande a la más chica) y cuántas nubes (nube-1 a nube-3).
-export const CANTIDAD = { estrella: 12, nube: 3 }
+// Cuántas estrellas sueltas hay en assets/ (estrella-1 a estrella-10) y cuántas nubes (nube-1 grande, nube-2 chica y nube-3 alargada).
+export const CANTIDAD = { estrella: 10, nube: 3 }
 
 // ---- TAPA / PORTADA ----
 // La escena es la misma en la portada y en la tapa. Es una caja de ancho completo y proporción ALTO_ESCENA (alto = 108 % del ancho).
@@ -22,55 +22,49 @@ export const CANTIDAD = { estrella: 12, nube: 3 }
 // izquierda; z = capa, de atrás hacia adelante). El alto de cada pieza sale de DIMENSIONES. La foto (foto-1, con su marco beige fino)
 // no es un recorte: su "ancho" es el de la foto y su alto sale de FOTO_PROPORCION.
 export const ALTO_ESCENA = 108
-export const FOTO_PROPORCION = 1.25 // alto / ancho de la foto (retrato 4:5)
+export const FOTO_PROPORCION = 1.25 // alto / ancho de la foto (retrato 4:5; foto-1 mide 800 × 1001)
 export const TAPA = {
-  foto: { x: 14, y: 4, ancho: 66, z: 1 }, // la foto con marco, en el centro-izquierda de la escena
-  nube1: { x: -3, y: 0, ancho: 24, z: 3 }, // arriba a la izquierda, solapando la foto
-  nube2: { x: -2, y: 80, ancho: 28, z: 3 }, // abajo a la izquierda, bajo la foto
-  nube3: { x: 78, y: 54, ancho: 22, z: 3 }, // a la derecha, a media altura
-  ositoAvion: { x: 44, y: 70, ancho: 58, z: 4 }, // delante, abajo a la derecha, asomando sobre el borde de la foto
+  foto: { x: 14, y: 5, ancho: 72, z: 1 }, // la foto con marco, centrada (no es un recorte: su alto sale de FOTO_PROPORCION)
+  nube2: { x: -5, y: -1, ancho: 26, z: 3 }, // chica, asomando arriba a la izquierda de la foto
+  nube1: { x: -7, y: 72, ancho: 40, z: 3 }, // grande, abajo a la izquierda
+  ositoAvion: { x: 46, y: 75, ancho: 52, z: 4 }, // delante, abajo a la derecha, superpuesto al borde de la foto
 }
 // Estrellas sueltas (x, y en % de la escena; ancho en % del ancho de la escena): se reparten alrededor de la foto sin taparla.
-// El nombre del recorte se arma como estrella<N> (las más grandes, las de número bajo, van más cerca del centro).
+// El nombre del recorte se arma como estrella<N>.
 export const SUELTOS = [
-  { tipo: 'estrella', n: 1, x: 6, y: 20, ancho: 6.0 },
-  { tipo: 'estrella', n: 2, x: 86, y: 12, ancho: 5.6 },
-  { tipo: 'estrella', n: 3, x: 90, y: 38, ancho: 5.2 },
-  { tipo: 'estrella', n: 4, x: 4, y: 46, ancho: 4.8 },
-  { tipo: 'estrella', n: 5, x: 30, y: 2, ancho: 4.6 },
-  { tipo: 'estrella', n: 6, x: 84, y: 76, ancho: 4.4 },
-  { tipo: 'estrella', n: 7, x: 8, y: 66, ancho: 4.0 },
-  { tipo: 'estrella', n: 8, x: 62, y: 1, ancho: 3.8 },
-  { tipo: 'estrella', n: 9, x: 92, y: 60, ancho: 3.6 },
-  { tipo: 'estrella', n: 10, x: 20, y: 90, ancho: 3.4 },
-  { tipo: 'estrella', n: 11, x: 50, y: 96, ancho: 3.2 },
-  { tipo: 'estrella', n: 12, x: 70, y: 90, ancho: 3.0 },
+  { tipo: 'estrella', n: 1, x: 3, y: 22, ancho: 6.0 },
+  { tipo: 'estrella', n: 2, x: 88, y: 12, ancho: 5.6 },
+  { tipo: 'estrella', n: 3, x: 91, y: 40, ancho: 4.6 },
+  { tipo: 'estrella', n: 4, x: 5, y: 48, ancho: 4.0 },
+  { tipo: 'estrella', n: 5, x: 40, y: 0, ancho: 3.8 },
+  { tipo: 'estrella', n: 6, x: 90, y: 66, ancho: 3.6 },
+  { tipo: 'estrella', n: 7, x: 8, y: 66, ancho: 3.2 },
+  { tipo: 'estrella', n: 8, x: 66, y: 1, ancho: 3.2 },
+  { tipo: 'estrella', n: 9, x: 24, y: 98, ancho: 3.0 },
+  { tipo: 'estrella', n: 10, x: 82, y: 92, ancho: 2.6 },
 ]
 
-// Tamaño real en px de cada recorte (ancho, alto), medido de los archivos de assets/ (valores de partida hasta pegar las imágenes:
-// completarlos con los reales). Cada "-sombra.webp" mide el recorte más MARGEN_SOMBRA px por lado.
+// Tamaño real en px de cada recorte (ancho, alto), medido de los archivos de assets/. Cada "-sombra.webp" mide el recorte más MARGEN_SOMBRA px por lado.
 export const DIMENSIONES = {
-  ositoAvion: [760, 560],
-  ositoGlobo: [520, 760],
-  ositoArcoiris: [520, 520],
-  nube1: [480, 300],
-  nube2: [420, 260],
-  nube3: [380, 240],
-  regalo: [520, 561],
-  torta: [560, 731],
-  alcancia: [520, 498],
-  estrella1: [110, 110],
-  estrella2: [104, 104],
-  estrella3: [98, 98],
-  estrella4: [92, 92],
-  estrella5: [86, 86],
-  estrella6: [82, 82],
-  estrella7: [78, 78],
-  estrella8: [74, 74],
-  estrella9: [70, 70],
-  estrella10: [66, 66],
-  estrella11: [62, 62],
-  estrella12: [58, 58],
+  ositoAvion: [640, 414],
+  ositoGlobo: [460, 713],
+  ositoArcoiris: [460, 479],
+  nube1: [560, 378],
+  nube2: [420, 284],
+  nube3: [600, 226],
+  regalo: [460, 439],
+  torta: [460, 610],
+  alcancia: [460, 513],
+  estrella1: [110, 115],
+  estrella2: [119, 133],
+  estrella3: [84, 87],
+  estrella4: [79, 79],
+  estrella5: [76, 86],
+  estrella6: [75, 86],
+  estrella7: [65, 74],
+  estrella8: [72, 83],
+  estrella9: [56, 58],
+  estrella10: [45, 62],
 }
 export const MARGEN_SOMBRA = { default: 40 }
 

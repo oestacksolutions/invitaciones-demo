@@ -1,0 +1,13 @@
+/* Portada de "Rosa acuarela": pendiente. Por ahora, un botón de pantalla completa sobre el fondo crema rosado. */
+[data-tema="rosa-acuarela"] .ra-portada {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--t-fondo-crema);
+  color: var(--t-texto-marron);
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}

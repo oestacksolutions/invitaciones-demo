@@ -1,13 +1,1 @@
-/* Portada de "Osito aviador": pendiente. Por ahora, un botón de pantalla completa sobre el fondo lavanda. */
-[data-tema="osito-aviador"] .oa-portada {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: var(--t-fondo-lavanda);
-  color: var(--t-texto-noche);
-  font: inherit;
-  font-size: 22px;
-  cursor: pointer;
-}
+/* La portada simple de "Osito aviador" se estila en secciones/base.css (.oa-portada, escena, cabecera). */

@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
-import { APERTURA_PREMIUM, APERTURA_PRO, APERTURA_SIMPLE } from './composicion.js'
+import { APERTURA_PREMIUM, APERTURA_PRO, APERTURA_SIMPLE, COFRE_PERLAS } from './composicion.js'
 import Cabecera from './secciones/Cabecera.jsx'
+import { Recorte } from './secciones/Adorno.jsx'
 import Escena from './secciones/Escena.jsx'
+import Filete from './secciones/Filete.jsx'
 import './Portada.css'
 
 // Portada.
-// - Estándar: papel rosado con la escena de bordados (nubes, globo, calesita con su caballito, estrellas fugaces y perlas),
-//   "¡Te invito a mi cumple!", el nombre, "cumple" y la edad enorme, y "Tocá para abrir". Se funde (600 ms) al tocar, con Enter,
-//   Espacio o deslizando.
+// - Estándar (portadaAnimada false) "El cofre bordado": escena en capas sobre el papel rosado (nube lejana, perlas, globo y estrella
+//   fugaz), una tarjeta bordada hecha con CSS (doble borde de mostacillas, perlas en las esquinas, corazón arriba) con la invitación,
+//   el nombre, "cumplo", la edad y la fecha corta, y adelante la calesita, una nube rosa y una chica que tapan sus esquinas. Sin
+//   animación: se funde (600 ms) al tocar, con Enter, Espacio o deslizando. Estilos en Portada.css (.nc-cf*).
+// - Premium/Pro con prefers-reduced-motion muestran la portada de antes (Escena + Cabecera, la misma de la tapa).
 // - Premium y Pro (funciones.portadaAnimada) "Llega el globo": la misma portada, pero el globo baja despacio y flota, las nubes se
 //   mecen, las perlas titilan y "Tocá para abrir" respira. Al tocar, Enter, Espacio o deslizar hacia arriba (~3,2 s): el globo sale
 //   por arriba, las nubes se abren como un telón y vuelven, las estrellas fugaces cruzan la pantalla, la edad hace "pop" con una
@@ -60,7 +64,8 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto, i
     } else if (Math.hypot(dx, dy) > SALTO_DESLIZAR) abrir()
   }
 
-  const clases = ['nc-portada', pro && 'nc-portada--pro', conMovimiento && 'nc-portada--animada', abriendo && (conMovimiento ? 'nc-portada--abriendo' : 'nc-portada--fundido')].filter(Boolean).join(' ')
+  const cofre = !animada // Estándar: portada propia, distinta de la tapa
+  const clases = ['nc-portada', cofre && 'nc-portada--cofre', pro && 'nc-portada--pro', conMovimiento && 'nc-portada--animada', abriendo && (conMovimiento ? 'nc-portada--abriendo' : 'nc-portada--fundido')].filter(Boolean).join(' ')
 
   return (
     <button
@@ -72,7 +77,7 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto, i
       onTouchStart={alEmpezarToque}
       onTouchEnd={alTerminarToque}
     >
-      <Escena assets={assets} />
+      {cofre ? <Cofre evento={evento} textos={textos} assets={assets} /> : <Escena assets={assets} />}
       {conMovimiento && abriendo && (
         <span className="nc-lluvia" aria-hidden="true">
           {PERLAS_LLUVIA.map((n, i) =>
@@ -81,9 +86,11 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto, i
         </span>
       )}
       {pro && <Cartel textos={textos} invitado={invitado} />}
-      <Cabecera evento={evento} tema={tema}>
-        <span className="nc-portada__tocar">{textos.tocar}</span>
-      </Cabecera>
+      {!cofre && (
+        <Cabecera evento={evento} tema={tema}>
+          <span className="nc-portada__tocar">{textos.tocar}</span>
+        </Cabecera>
+      )}
     </button>
   )
 }
@@ -103,6 +110,75 @@ function Cartel({ textos, invitado }) {
         {nombre && <span className="nc-cartel__para">{textos.para}</span>}
         <span className="nc-cartel__nombre" style={{ '--nc-largo': texto.length }}>
           <span className="nc-cartel__tinta">{texto}</span>
+        </span>
+      </span>
+    </span>
+  )
+}
+
+const fechaCorta = (fecha) => {
+  const [a, m, d] = fecha.split('-')
+  return `${d}.${m}.${a.slice(-2)}`
+}
+
+// "El cofre bordado". Capas, de atrás hacia adelante: fondo (nube lejana y perlas), medio (globo y estrella fugaz), la tarjeta con su
+// texto y, adelante, la calesita, la nube rosa y la nube chica, que van pegadas a la tarjeta y le tapan un poco las esquinas.
+function Cofre({ evento, textos, assets }) {
+  const nombre = evento.nombres[0]
+  const objeto = (recorte, clase) => (
+    <span className={`nc-obj nc-cf__${clase}`}>
+      <Recorte recorte={recorte} assets={assets} />
+    </span>
+  )
+  return (
+    <span className="nc-cf">
+      <span className="nc-cf__fondo" aria-hidden="true">
+        {objeto('nubeCrema', 'nube-lejana')}
+        {COFRE_PERLAS.map(({ recorte, x, y, ancho, lejos }) => (
+          <span key={recorte} className={`nc-obj nc-cf__perla${lejos ? ' nc-cf__perla--lejos' : ''}`} style={{ left: `${x}%`, top: `${y}%`, width: `${ancho}cqw` }}>
+            <Recorte recorte={recorte} assets={assets} />
+          </span>
+        ))}
+        {objeto('globo', 'globo')}
+        {objeto('estrellaFugaz', 'estrella')}
+      </span>
+      <span className="nc-cf__columna">
+        <span className="nc-cf__tarjeta">
+          <span className="nc-cf__papel">
+            <span className="nc-cf__texto">
+              <span className="nc-cf__invito">{textos.teInvito}</span>
+              <span className="nc-cf__nombre">{nombre}</span>
+              <Filete clase="nc-cf__filete" />
+              <span className="nc-cf__cumplo">{textos.cumploVerbo}</span>
+              <span className="nc-edad nc-cf__edad">{evento.edad}</span>
+              <span className="nc-cf__fecha">{fechaCorta(evento.fecha)}</span>
+            </span>
+          </span>
+          <span className="nc-cf__adornos" aria-hidden="true">
+            {['a', 'b', 'c', 'd'].map((l) => (
+              <span key={l} className={`nc-obj nc-cf__esquina nc-cf__esquina--${l}`}>
+                <Recorte recorte="perla1" assets={assets} />
+              </span>
+            ))}
+            {objeto('corazon', 'corazon')}
+            {objeto('nubeChica', 'nube-chica')}
+            <span className="nc-obj nc-cf__calesita">
+              <Recorte recorte="calesita" assets={assets} />
+              <span className="nc-obj nc-obj--caballito">
+                <Recorte recorte="caballito" assets={assets} />
+              </span>
+            </span>
+            {objeto('nubeRosa', 'nube-rosa')}
+          </span>
+        </span>
+        <span className="nc-cf__tocar">
+          <span className="nc-cf__perlita">
+            <Recorte recorte="perla2" assets={assets} />
+          </span>
+          {textos.tocar}
+          <span className="nc-cf__perlita">
+            <Recorte recorte="perla3" assets={assets} />
+          </span>
         </span>
       </span>
     </span>

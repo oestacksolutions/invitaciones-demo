@@ -7,15 +7,17 @@ acuarela, recuadros con manchas de acuarela, un itinerario con círculos de rosa
 navegación fija abajo. Títulos a mano en Allura, el nombre en mayúsculas ("MARTINA CUMPLE UNO") y las cifras en Cormorant Garamond,
 los textos y botones en Montserrat en mayúsculas espaciadas.
 
-**Estado:** solo la base. El tema **no está registrado** en `src/temas/index.js` y no tiene portadas ni secciones: `Portada.jsx` es un botón
-simple y todas las claves de `secciones` apuntan a `secciones/Pendiente.jsx`. Se construyen en las tareas siguientes (plano en `composicion.js`).
+**Estado:** plan **Estándar** hecho y registrado en `src/temas/index.js` (cuarta tarjeta de «Cumpleaños infantiles», miniatura `foto-2`):
+portada simple (fundido de 600 ms), encabezado/tapa, Bienvenida, Lugar, Dress code, Regalos, Confirmación, pie y barra de navegación fija.
+`cuentaRegresiva`, `programa`, `historia`, `hospedaje`, `mesa` y `album` son por ahora placeholders con solo el título (`secciones/Esqueleto.jsx`);
+las portadas de Premium y Pro y la música se hacen en las tareas siguientes (plano en `composicion.js`).
 
 ## Estructura
 
 - `tema.js`: contrato del tema (id, fuentes, portada, secciones, assets, paleta de dress code, textos), `eventoDemo` y `formulario.campos`.
 - `tema.css`: variables `--t-*` y `--panel-*` bajo `[data-tema="rosa-acuarela"]`. Es el único lugar con colores en hexadecimal.
 - `edad.js`: `edadEnPalabras(edad)` ("1" → "UNO", hasta "DIEZ") y `textoSello(edad, textos, propio)` ("Mi primer añito" / "¡Cumplo {n}!").
-- `secciones/base.css` (y `premium.css`, `pro.css`): estilos de las secciones (por ahora vacíos).
+- `secciones/base.css` (y `premium.css`, `pro.css`): estilos del Estándar: portada, encabezado, secciones, botones y barra de navegación (todo con variables de `tema.css`).
 - `composicion.js`: encabezado (polaroids, sello, ramo, sueltos), fila de datos, barra de navegación fija, estructura por plan y tiempos de las portadas.
 - `assets/`: recortes, polaroid, fotos y fondos (ver `assets/README.md`).
 

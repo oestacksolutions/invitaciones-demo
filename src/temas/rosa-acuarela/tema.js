@@ -100,6 +100,8 @@ const eventoDemo = {
     { src: 'foto2', alt: 'Martina en brazos de mamá', texto: '' },
   ],
   fechaLimiteConfirmacion: '2027-06-10',
+  // Redes del pie (editables): enlace de ejemplo de Instagram; el de WhatsApp sale de VITE_WHATSAPP
+  instagram: 'https://www.instagram.com/',
   // "Para los papás" (Hospedaje en Pro)
   hospedaje: [
     { nombre: 'Estacionamiento', detalle: 'Cochera en el salón', distancia: 'En el lugar', texto: 'Cochera gratuita para invitados, a metros de la entrada.', mapsUrl: LUGAR.mapsUrl },
@@ -132,23 +134,23 @@ const tema = {
   Extras,
   // Panel de los anfitriones (src/panel/README.md): adorno chico en el encabezado
   panel: { adorno: buscar('ramito'), adornoPos: 'encabezado' },
-  // Todas las secciones apuntan a Pendiente.jsx hasta que se construyan (cada una tendrá su propio archivo)
+  // Estándar: construidas. Premium y Pro (cuentaRegresiva, programa, historia, hospedaje, mesa, album): solo el título por ahora.
   secciones: {
-    bienvenida: lazy(() => import('./secciones/Pendiente.jsx')),
-    lugar: lazy(() => import('./secciones/Pendiente.jsx')),
-    dresscode: lazy(() => import('./secciones/Pendiente.jsx')),
-    regalos: lazy(() => import('./secciones/Pendiente.jsx')),
-    confirmacion: lazy(() => import('./secciones/Pendiente.jsx')),
-    cuentaRegresiva: lazy(() => import('./secciones/Pendiente.jsx')),
-    programa: lazy(() => import('./secciones/Pendiente.jsx')),
-    historia: lazy(() => import('./secciones/Pendiente.jsx')),
-    hospedaje: lazy(() => import('./secciones/Pendiente.jsx')),
-    mesa: lazy(() => import('./secciones/Pendiente.jsx')),
-    album: lazy(() => import('./secciones/Pendiente.jsx')),
+    bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
+    lugar: lazy(() => import('./secciones/Lugar.jsx')),
+    dresscode: lazy(() => import('./secciones/Dresscode.jsx')),
+    regalos: lazy(() => import('./secciones/Regalos.jsx')),
+    confirmacion: lazy(() => import('./secciones/Confirmacion.jsx')),
+    cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),
+    programa: lazy(() => import('./secciones/Programa.jsx')),
+    historia: lazy(() => import('./secciones/Historia.jsx')),
+    hospedaje: lazy(() => import('./secciones/Hospedaje.jsx')),
+    mesa: lazy(() => import('./secciones/Mesa.jsx')),
+    album: lazy(() => import('./secciones/Album.jsx')),
   },
   assets: {
     ...Object.fromEntries(IMAGENES.map((n) => [n, buscar(ARCHIVO(n))])),
-    miniatura: buscar('foto-1'),
+    miniatura: buscar('foto-2'),
     musica,
   },
   paletaDressCode: [
@@ -162,10 +164,10 @@ const tema = {
     tocar: 'Tocá para abrir',
     // encabezado y tapa
     cumple: 'cumple', // "MARTINA CUMPLE UNO": el nombre, esta palabra y la edad en palabras (edad.js)
-    uneteA: 'Celebremos', // arriba del nombre; debajo de las polaroids va "Te invitamos a celebrar" (invitamos)
-    invitamos: 'Te invitamos a celebrar',
-    primerCumple: 'El primer cumple de {nombre}', // con otra edad: cumpleEdad
-    cumpleEdad: 'El cumple de {nombre}',
+    festejemos: '¡Festejemos!', // arriba del nombre
+    esperamos: 'Te esperamos para festejar', // debajo de las polaroids
+    primerCumple: 'el primer cumple de {nombre}', // con otra edad: cumpleEdad (edad.js, textoCumple)
+    cumpleEdad: 'el cumple N° {n} de {nombre}',
     selloPrimero: 'Mi primer añito',
     selloEdad: '¡Cumplo {n}!',
     inicioFiesta: 'Inicio de la fiesta',
@@ -174,19 +176,20 @@ const tema = {
     princesaTexto: 'Un año lleno de risas, amor y felicidad. Nuestros corazones están llenos mientras festejamos el gran día de nuestra estrellita.',
     deParteDe: 'Con mucho cariño, {anfitriones}',
     // lugar
-    lugar: '¿Dónde es la fiesta?',
+    lugar: '¿Dónde es?',
     horario: 'de {desde} a {hasta} h',
     retiro: 'Hora de retiro: {hora} h',
-    verUbicacion: 'Ver en el mapa',
+    verUbicacion: 'Ver ubicación',
     comoLlegar: 'Cómo llegar ›',
     // dress code
     vestimenta: 'Dress code',
     dressCodeTexto: 'Vení con tu color favorito',
     // regalos
-    regalos: 'Si querés hacerle un regalo',
+    regalos: 'Si querés hacerme un regalo',
     copiar: 'Copiar',
     copiado: '¡Copiado!',
-    talles: 'Sus talles',
+    talles: 'Mis talles',
+    paleta: 'Paleta de colores',
     tallesRopa: 'Ropa',
     tallesCalzado: 'Calzado',
     // confirmación
@@ -194,8 +197,10 @@ const tema = {
     notaTexto: 'Tu presencia va a hacer este día todavía más especial. ¡No vemos la hora de festejar con vos!',
     confirmacion: 'Confirmá tu asistencia',
     confirmaAntes: 'Confirmá antes del {fecha}',
-    confirmar: 'Confirmar presencia',
+    antesDel: 'antes del {fecha}',
+    confirmar: '¡Voy!',
     noPodemos: 'No podemos ir',
+    seguinos: 'Seguinos para novedades',
     pie: 'Invitación hecha por OESTACK',
     // Premium
     cuentaTitulo: 'Cuenta regresiva',

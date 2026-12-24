@@ -1,4 +1,4 @@
-/* Panel de los novios. Cada tema puede vestirlo definiendo variables --panel-* en su tema.css (ver README.md);
+/* Panel de los anfitriones. Cada tema puede vestirlo definiendo variables --panel-* en su tema.css (ver README.md);
    sin ellas se ve con estos valores por defecto (el diseño neutro de siempre). Las reglas usan las variables internas --p-*. */
 .panel {
   --p-fondo: var(--panel-fondo, #f4f2ee);

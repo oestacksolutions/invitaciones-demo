@@ -11,7 +11,7 @@
 //   formulario        formulario de confirmación en lugar de los botones de WhatsApp
 //   regaloDinero      regalo en dinero (simulado en la demo)
 //   album             álbum compartido con código QR
-//   panel             panel de los novios
+//   panel             panel de los anfitriones (novios, quinceañera, papás…)
 const SIN_EXTRAS = {
   portadaAnimada: false,
   calendario: false,

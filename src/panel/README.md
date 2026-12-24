@@ -29,7 +29,7 @@ de la invitación: solo cambian estas variables.
 | `--panel-aviso-fondo`, `--panel-aviso-borde`, `--panel-aviso-texto` | Cartel amarillo de "demo" |
 | `--panel-tabla-encabezado` (`#faf9f6`) | Fila de títulos de la tabla |
 | `--panel-encabezado-fondo` (`transparent`), `--panel-encabezado-texto`, `--panel-encabezado-texto-suave`, `--panel-encabezado-relleno` (`0`) | Bloque del nombre y los botones principales (si le das fondo, dale también relleno, p. ej. `16px`) |
-| `--panel-fuente-titulo` (`"Cormorant Garamond", Georgia, serif`) | Nombre de los novios |
+| `--panel-fuente-titulo` (`"Cormorant Garamond", Georgia, serif`) | Nombre de los anfitriones (los novios, la quinceañera, los papás…) |
 | `--panel-fuente-texto` (`system-ui, Arial, sans-serif`) | Resto del panel |
 | `--panel-radio` (`12px`), `--panel-radio-boton` (`10px`), `--panel-radio-campo` (`8px`) | Esquinas de tarjetas / botones / campos |
 | `--panel-sombra` (`none`) | Sombra de tarjetas, tabla y listas |

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { eventoParaTema } from '../eventos/index.js'
+import { textosDeCategoria } from '../eventos/textosCategoria.js'
 import { agregarInvitado, cambiarMesa, reiniciarDemo, useAlmacenDemo } from '../logica/almacenDemo.js'
 import { copiarTexto } from '../logica/copiar.js'
 import { fechaLarga } from '../logica/fechas.js'
@@ -20,12 +21,13 @@ const ESTADOS = {
 }
 const PESTANAS = ['Invitados', 'Mensajes y canciones', 'Regalos', 'Álbum']
 
-// Panel de los novios (demo): la misma estructura para todos los temas; cada uno puede vestirlo con variables --panel-* (ver README.md). Los datos viven en el navegador (almacenDemo.js).
+// Panel de los anfitriones (demo; los textos que dependen de la categoría están en eventos/textosCategoria.js): la misma estructura para todos los temas; cada uno puede vestirlo con variables --panel-* (ver README.md). Los datos viven en el navegador (almacenDemo.js).
 export default function Panel() {
   const { plan: idPlan, categoria, tema: idTema } = useParams()
   const tema = Object.hasOwn(temas, idTema) ? temas[idTema] : undefined
   const plan = Object.hasOwn(planes, idPlan) ? planes[idPlan] : undefined
   const evento = eventoParaTema(categoria, tema)
+  const textosPanel = textosDeCategoria(categoria).panel
   const datos = useAlmacenDemo(evento)
   const [pestana, setPestana] = useState(0)
   const [agregando, setAgregando] = useState(false)
@@ -81,7 +83,7 @@ export default function Panel() {
     }
   }
   const linkWa = (inv) =>
-    linkWhatsapp(`¡Hola ${inv.nombre}! Los esperamos en nuestra boda. Acá está su invitación: ${linkInvitacion(inv.codigo)}`, '')
+    linkWhatsapp(textosPanel.invitacionWa.replace('{nombre}', inv.nombre).replace('{link}', linkInvitacion(inv.codigo)), '')
 
   const agregar = (e) => {
     e.preventDefault()
@@ -109,7 +111,7 @@ export default function Panel() {
 
   return (
     <div className="panel" data-tema={idTema}>
-      <div className="panel__ancho">
+      <div className="panel__ancho" role="region" aria-label={textosPanel.titulo}>
         {adorno && posAdorno !== 'encabezado' && (
           <div className={`panel__adorno-fila panel__adorno-fila--${posAdorno}`} aria-hidden="true">
             <img className="panel__adorno" src={adorno} alt="" />

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { textosDeCategoria } from '../eventos/textosCategoria.js'
 import './BarraDemo.css'
 
 // Alto de la barra fija de la demo; la portada y la invitación se corren este tanto hacia abajo
@@ -11,7 +12,7 @@ export default function BarraDemo({ plan, idPlan, categoria, idTema }) {
       <span>Plan {plan.nombre}</span>
       {plan.funciones?.panel && (
         <Link className="demo-barra__panel" to={`/${idPlan}/${categoria}/${idTema}/panel`}>
-          Ver panel de los novios
+          {textosDeCategoria(categoria).panel.botonDemo}
         </Link>
       )}
     </header>

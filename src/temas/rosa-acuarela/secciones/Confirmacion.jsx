@@ -1,6 +1,7 @@
 import { fechaDiaMes, fechaLarga } from '../../../logica/fechas.js'
 import { linkWhatsapp } from '../../../logica/whatsapp.js'
 import Adorno from './Adorno.jsx'
+import FormularioRsvp from './FormularioRsvp.jsx'
 import { IconoInstagram, IconoWhatsapp } from './Iconos.jsx'
 import Seccion from './Seccion.jsx'
 import Titulo from './Titulo.jsx'
@@ -24,15 +25,24 @@ export default function Confirmacion({ evento, tema, funciones }) {
         <Titulo assets={assets} lado="ninguno">
           {textos.confirmacion}
         </Titulo>
-        <p className="ra-texto">{textos.antesDel.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>
-        <div className="ra-botones">
-          <a className="ra-boton" href={confirmar} {...externo}>
-            {textos.confirmar}
-          </a>
-          <a className="ra-boton ra-boton--borde" href={rechazar} {...externo}>
-            {textos.noPodemos}
-          </a>
-        </div>
+        {funciones?.formulario ? (
+          <>
+            <FormularioRsvp evento={evento} tema={tema} />
+            <p className="ra-facil">{textos.teLoHicimosFacil}</p>
+          </>
+        ) : (
+          <>
+            <p className="ra-texto">{textos.antesDel.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>
+            <div className="ra-botones">
+              <a className="ra-boton" href={confirmar} {...externo}>
+                {textos.confirmar}
+              </a>
+              <a className="ra-boton ra-boton--borde" href={rechazar} {...externo}>
+                {textos.noPodemos}
+              </a>
+            </div>
+          </>
+        )}
       </Seccion>
       <Seccion como="footer" funciones={funciones} clase="ra-pie" id="ra-contacto">
         <p className="ra-pie__seguinos">{textos.seguinos}</p>

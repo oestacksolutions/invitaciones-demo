@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import { useInvitado } from '../../../logica/useInvitado.js'
 import Encabezado from './Encabezado.jsx'
 import { Corazon, Corona } from './Iconos.jsx'
 import Seccion from './Seccion.jsx'
@@ -9,10 +10,13 @@ import Seccion from './Seccion.jsx'
 export default function Bienvenida({ evento, tema, funciones }) {
   const { textos, assets } = tema
   const princesa = evento.princesa ?? {}
+  const invitado = useInvitado(evento)
+  const personal = Boolean(funciones?.invitadoPersonal)
+  const cupo = invitado?.lugares ?? textos.pasesPorDefecto
   return (
     <Fragment>
       <section className="ra-tapa" id="ra-inicio">
-        <Encabezado evento={evento} tema={tema} />
+        <Encabezado evento={evento} tema={tema} saludo={personal && invitado ? textos.hola.replace('{nombre}', invitado.nombre) : undefined} />
       </section>
       <Seccion funciones={funciones} clase="ra-bienvenida" id="ra-bienvenida">
         <div className="ra-caja" data-aparece>
@@ -24,6 +28,13 @@ export default function Bienvenida({ evento, tema, funciones }) {
           <p className="ra-texto">{princesa.texto ?? evento.fraseBienvenida ?? textos.princesaTexto}</p>
           <Corazon className="ra-caja__corazon" />
         </div>
+        {personal && (
+          <div className="ra-pases" data-aparece>
+            <span className="ra-solo-lector">{textos.pasesReservados}</span>
+            <b className="ra-sello-redondo__num">{cupo}</b>
+            <span className="ra-pases__etiqueta">{cupo === 1 ? textos.pasesLugar : textos.pasesLugares}</span>
+          </div>
+        )}
       </Seccion>
     </Fragment>
   )

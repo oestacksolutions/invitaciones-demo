@@ -7,12 +7,12 @@ acuarela, recuadros con manchas de acuarela, un itinerario con círculos de rosa
 navegación fija abajo. Títulos a mano en Allura, el nombre en mayúsculas ("MARTINA CUMPLE UNO") y las cifras en Cormorant Garamond,
 los textos y botones en Montserrat en mayúsculas espaciadas.
 
-**Estado:** planes **Estándar** y **Premium** hechos, registrados en `src/temas/index.js` (cuarta tarjeta de «Cumpleaños infantiles», miniatura `foto-2`).
+**Estado:** los tres planes (**Estándar**, **Premium** y **Pro**) están hechos y registrados en `src/temas/index.js` (cuarta tarjeta de «Cumpleaños infantiles», miniatura `foto-2`).
 - Estándar: portada simple (fundido de 600 ms), encabezado/tapa, Bienvenida, Lugar, Dress code, Regalos, Confirmación, pie y barra de navegación fija.
 - Premium: portada «Se pegan las fotos» (`Portada.jsx` + `secciones/premium.css`; Pro la hereda hasta tener la suya), cuenta regresiva, itinerario, galería con visor
   (`Visor.jsx`), «Agendar» en Lugar, íconos del dress code, playlist en Regalos, «Fotos» en la barra, música (`Musica.jsx`, solo si existe `assets/musica.*`) y
   animaciones de entrada (`Seccion.jsx` + `useAparecer`; los bloques llevan `data-aparece`).
-- Pro: `hospedaje`, `mesa` y `album` siguen como placeholders con solo el título (`secciones/Esqueleto.jsx`); falta su portada del sobre, el formulario, el regalo en dinero y los íconos animados.
+- Pro: portada «Un sobre con tu nombre» (`Portada.jsx`, componente `Sobre`, estilos en `secciones/pro.css`; sin código, «Para vos»), «¡Hola, {nombre}!» en el encabezado y «Pases» en la Bienvenida, confirmación con formulario (`FormularioRsvp.jsx`, campos de `formulario.campos`), «Mi alcancía» dentro de Regalos (`RegaloDinero.jsx`), «Para los papás» (`Hospedaje.jsx`), «Tu mesa», álbum compartido con QR en una polaroid (`Album.jsx`) e íconos finos que se dibujan y laten (`IconoAnimado.jsx`). Las ventanas de la demo (`Dialogo.jsx`) y el visor se montan en la raíz del tema.
 
 ## Estructura
 

@@ -1,5 +1,6 @@
 import { useCopiar } from '../../../comun/useCopiar.js'
 import Adorno from './Adorno.jsx'
+import RegaloDinero from './RegaloDinero.jsx'
 import { Corazon, IconoNotas } from './Iconos.jsx'
 import Seccion from './Seccion.jsx'
 
@@ -67,6 +68,7 @@ export default function Regalos({ evento, tema, funciones }) {
           </dl>
         </div>
       )}
+      {funciones?.regaloDinero && <RegaloDinero evento={evento} tema={tema} funciones={funciones} />}
     </Seccion>
   )
 }

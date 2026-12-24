@@ -167,3 +167,56 @@ export const IconoCotillon = (p) => (
     <T d="M3.6 9L5.2 10M20.4 9L18.8 10M12 1.6V2.2" />
   </Icono>
 )
+
+// ---- Íconos de Pro (línea fina; se dibujan al entrar con stroke-dashoffset, ver pro.css) ----
+const R = (props) => <rect pathLength="1" className="ra-traza" {...props} />
+const C = (props) => <circle pathLength="1" className="ra-traza" {...props} />
+export const IconoAlcancia = (p) => (
+  <Icono {...p}>
+    <T d="M5.5 11.5C5.5 8.4 8.4 6.4 12 6.4C15.6 6.4 18.5 8.4 18.5 11.5C18.5 13.2 17.7 14.6 16.4 15.6V18.4H13.6V17.2H10.4V18.4H7.6V15.6C6.3 14.6 5.5 13.2 5.5 11.5Z" />
+    <T d="M18.5 10.4L20.6 9.6V13.2L18.2 12.6" />
+    <T d="M10.2 4.2H13.8" />
+    <T d="M5.4 10C4.2 9.8 3.6 8.8 4 7.8" />
+    <C cx="15.4" cy="10.6" r="0.4" />
+  </Icono>
+)
+export const IconoAuto = (p) => (
+  <Icono {...p}>
+    <T d="M4 16.5V12.8L6.2 8.2C6.5 7.6 7 7.2 7.7 7.2H16.3C17 7.2 17.5 7.6 17.8 8.2L20 12.8V16.5Z" />
+    <T d="M4 12.8H20" />
+    <C cx="7.6" cy="16.5" r="1.9" />
+    <C cx="16.4" cy="16.5" r="1.9" />
+    <T d="M7 12.8H7.1M17 12.8H17.1" />
+  </Icono>
+)
+export const IconoCambiador = (p) => (
+  <Icono {...p}>
+    <T d="M5 10.5H19V13.5H5Z" />
+    <T d="M7 13.5V19M17 13.5V19" />
+    <T d="M5 10.5V8M19 10.5V8" />
+    <T d="M5 8C7 6.8 9 6.8 10.5 8M13.5 8C15 6.8 17 6.8 19 8" />
+    <T d="M9 16.5H15" />
+  </Icono>
+)
+export const IconoSillon = (p) => (
+  <Icono {...p}>
+    <T d="M6 11V9C6 7.6 7 6.6 8.4 6.6H15.6C17 6.6 18 7.6 18 9V11" />
+    <T d="M4 12.4C4 11.6 4.6 11 5.4 11C6.2 11 6.8 11.6 6.8 12.4V13.8H17.2V12.4C17.2 11.6 17.8 11 18.6 11C19.4 11 20 11.6 20 12.4V16.6H4Z" />
+    <T d="M6 16.6V18.6M18 16.6V18.6" />
+  </Icono>
+)
+export const IconoMesa = (p) => (
+  <Icono {...p}>
+    <R x="4" y="9" width="16" height="2.4" rx="1" />
+    <T d="M6.4 11.4V19M17.6 11.4V19" />
+    <T d="M8 9V6.4H16V9" />
+    <T d="M10.6 6.4V5H13.4V6.4" />
+  </Icono>
+)
+export const IconoCamaraDibujada = (p) => (
+  <Icono {...p}>
+    <R x="3" y="7" width="18" height="12.5" rx="2.4" />
+    <T d="M8.2 7L9.6 4.6H14.4L15.8 7" />
+    <C cx="12" cy="13.2" r="3.6" />
+  </Icono>
+)

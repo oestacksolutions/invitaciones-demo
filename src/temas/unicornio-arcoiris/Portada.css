@@ -1,2 +1,106 @@
-/* La portada de "Unicornio y arcoíris" (marco, cabecera, escena, "Tocá para abrir" y el fundido) se estila en secciones/base.css,
-   junto con la tapa, que comparte su composición. Pendiente: las animaciones de Premium ("Se arma el arcoíris") y Pro ("Un globo para vos"). */
+/* La portada simple de Estándar, "El teatrito de papel" (.ua-tt*). El resto de la portada (.ua-portada, el marco y el fundido) se
+   estila en secciones/base.css. Capas, de atrás hacia adelante: fondo (arcoíris y globos), cortinas, piso (nubes, unicornio, flores,
+   estrellas y corazones), pila central (cartel, edad y "Tocá para abrir") y banderines. Todo quieto. */
+[data-tema="unicornio-arcoiris"] .ua-portada--teatrito { container-type: size; } /* también se mide con el alto (cqh) */
+[data-tema="unicornio-arcoiris"] .ua-tt { position: absolute; inset: 0; display: block; overflow: hidden; }
+[data-tema="unicornio-arcoiris"] .ua-tt__fondo,
+[data-tema="unicornio-arcoiris"] .ua-tt__piso { position: absolute; inset: 0; display: block; pointer-events: none; }
+[data-tema="unicornio-arcoiris"] .ua-tt__fondo { z-index: 1; }
+[data-tema="unicornio-arcoiris"] .ua-tt__piso { z-index: 4; }
+
+[data-tema="unicornio-arcoiris"] .ua-tt__arcoiris { left: 0; top: 8%; width: 100cqw; }
+[data-tema="unicornio-arcoiris"] .ua-tt__globos { left: 70cqw; top: 9%; width: 22cqw; }
+[data-tema="unicornio-arcoiris"] .ua-tt__nube-fondo { left: 30cqw; bottom: 3cqw; width: 42cqw; }
+[data-tema="unicornio-arcoiris"] .ua-tt__nube-izq { left: -14cqw; bottom: -9cqw; width: 58cqw; }
+[data-tema="unicornio-arcoiris"] .ua-tt__nube-der { right: -12cqw; bottom: -8cqw; width: 50cqw; }
+[data-tema="unicornio-arcoiris"] .ua-tt__unicornio { left: 1cqw; bottom: 14cqw; width: 27cqw; }
+[data-tema="unicornio-arcoiris"] .ua-tt__flores-izq { left: -3cqw; bottom: -2cqw; width: 22cqw; z-index: 2; }
+[data-tema="unicornio-arcoiris"] .ua-tt__flores-der { right: -3cqw; bottom: -2cqw; width: 21cqw; z-index: 2; }
+[data-tema="unicornio-arcoiris"] .ua-tt__suelto { z-index: 1; }
+
+/* cortinas de papel: tres capas con la sombra de una sobre la otra (el filtro va afuera y el recorte ondulado, adentro) */
+[data-tema="unicornio-arcoiris"] .ua-tt__cortina { position: absolute; top: 0; bottom: 12cqw; z-index: 3; width: 17cqw; display: block; pointer-events: none; }
+[data-tema="unicornio-arcoiris"] .ua-tt__cortina--i { left: 0; }
+[data-tema="unicornio-arcoiris"] .ua-tt__cortina--d { right: 0; }
+[data-tema="unicornio-arcoiris"] .ua-tt__capa { position: absolute; top: 0; bottom: 0; display: block; }
+[data-tema="unicornio-arcoiris"] .ua-tt__cortina--i .ua-tt__capa { left: 0; filter: drop-shadow(2.5px 0 3px color-mix(in srgb, var(--t-texto-frambuesa) 38%, transparent)); }
+[data-tema="unicornio-arcoiris"] .ua-tt__cortina--d .ua-tt__capa { right: 0; filter: drop-shadow(-2.5px 0 3px color-mix(in srgb, var(--t-texto-frambuesa) 38%, transparent)); }
+/* pliegues: franjas verticales apenas más oscuras sobre el color de la capa */
+[data-tema="unicornio-arcoiris"] .ua-tt__tela {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 3.2cqw, color-mix(in srgb, var(--t-texto-frambuesa) 9%, transparent) 3.2cqw 3.9cqw, transparent 3.9cqw 4.4cqw),
+    var(--ua-tela);
+}
+/* cinta chica que recoge cada cortina a media altura */
+[data-tema="unicornio-arcoiris"] .ua-tt__lazo { position: absolute; top: 52%; z-index: 4; width: 12cqw; height: auto; filter: var(--t-sombra-recorte); }
+[data-tema="unicornio-arcoiris"] .ua-tt__cortina--i .ua-tt__lazo { left: 0.5cqw; rotate: -8deg; }
+[data-tema="unicornio-arcoiris"] .ua-tt__cortina--d .ua-tt__lazo { right: 0.5cqw; rotate: 8deg; }
+
+/* guarda de banderines: hilo dorado fino y triángulos de papel en los 5 pasteles */
+[data-tema="unicornio-arcoiris"] .ua-tt__banderines { position: absolute; left: 0; right: 0; top: 2.6cqw; z-index: 6; height: 10cqw; display: block; pointer-events: none; }
+[data-tema="unicornio-arcoiris"] .ua-tt__hilo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--t-dorado); stroke-width: 1; }
+[data-tema="unicornio-arcoiris"] .ua-tt__banderin {
+  position: absolute;
+  display: block;
+  width: 7.4cqw;
+  height: 8.4cqw;
+  margin-left: -3.7cqw;
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 1.5px 1.5px color-mix(in srgb, var(--t-texto-frambuesa) 35%, transparent));
+}
+[data-tema="unicornio-arcoiris"] .ua-tt__banderin > span { display: block; width: 100%; height: 100%; background: var(--ua-papel); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+/* pila central: el cartel colgado, la edad apoyada debajo y "Tocá para abrir" arriba de las nubes */
+[data-tema="unicornio-arcoiris"] .ua-tt__pila {
+  position: absolute;
+  top: 22cqh;
+  bottom: calc(31cqw + 4px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+[data-tema="unicornio-arcoiris"] .ua-tt__cartel {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 66cqw;
+  max-width: 300px;
+  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--t-texto-frambuesa) 30%, transparent)) drop-shadow(0 7px 8px color-mix(in srgb, var(--t-texto-frambuesa) 26%, transparent));
+}
+[data-tema="unicornio-arcoiris"] .ua-tt__cartel-atras,
+[data-tema="unicornio-arcoiris"] .ua-tt__cartel-borde,
+[data-tema="unicornio-arcoiris"] .ua-tt__cartel-papel { --corte: 5cqw; clip-path: polygon(var(--corte) 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% calc(100% - var(--corte)), calc(100% - var(--corte)) 100%, var(--corte) 100%, 0 calc(100% - var(--corte)), 0 var(--corte)); }
+[data-tema="unicornio-arcoiris"] .ua-tt__cartel-atras { position: absolute; inset: 0; display: block; translate: 1.6cqw 2.2cqw; rotate: 2.4deg; background: var(--t-rosa); }
+[data-tema="unicornio-arcoiris"] .ua-tt__cartel-borde { position: relative; display: block; padding: 2px; background: var(--t-dorado); }
+[data-tema="unicornio-arcoiris"] .ua-tt__cartel-papel {
+  --corte: calc(5cqw - 1.4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5.4cqw 6cqw 4.6cqw;
+  text-align: center;
+  background-color: var(--t-crema);
+  background-image: url("./assets/papel-crema.webp");
+  color: var(--t-texto-frambuesa);
+}
+/* los dos hilos dorados que lo cuelgan de los banderines (llegan hasta el hilo de arriba) */
+[data-tema="unicornio-arcoiris"] .ua-tt__colgante { position: absolute; bottom: 100%; width: 0; height: calc(22cqh - 5.6cqw); border-left: 1px solid var(--t-dorado); }
+[data-tema="unicornio-arcoiris"] .ua-tt__colgante--i { left: 19.7%; }
+[data-tema="unicornio-arcoiris"] .ua-tt__colgante--d { left: 80.3%; }
+[data-tema="unicornio-arcoiris"] .ua-tt__invito { display: block; max-width: 100%; font-family: var(--t-fuente-titulo); font-size: max(12px, 3.9cqw); letter-spacing: 0.1em; line-height: 1.4; text-transform: uppercase; text-wrap: balance; }
+[data-tema="unicornio-arcoiris"] .ua-tt__nombre { display: block; margin-top: 0.8cqw; font-family: var(--t-fuente-frase); font-size: 15.5cqw; font-weight: 700; line-height: 1.05; }
+[data-tema="unicornio-arcoiris"] .ua-tt__edad { position: relative; display: block; flex: none; margin-top: -3cqw; }
+[data-tema="unicornio-arcoiris"] .ua-tt__tocar { display: flex; flex: none; align-items: center; gap: 2.4cqw; font-family: var(--t-fuente-titulo); font-size: max(12px, 3.5cqw); letter-spacing: 0.12em; translate: 4cqw 0; text-transform: uppercase; color: var(--t-texto-frambuesa); }
+[data-tema="unicornio-arcoiris"] .ua-tt__estrellita { width: 11px; height: 11px; flex: none; fill: var(--t-dorado); }
+
+/* el fundido de 600 ms se mantiene también con prefers-reduced-motion (la regla global de la app anula las transiciones) */
+@media (prefers-reduced-motion: reduce) {
+  [data-tema="unicornio-arcoiris"] .ua-portada--teatrito.ua-portada--fundido { transition-duration: var(--ua-fundido, 600ms) !important; }
+}

@@ -60,6 +60,6 @@ Las mismas claves y el mismo contenido por plan que Nubes y calesita (tabla en s
 
 ## Portadas
 
-- **Estándar:** fundido (600 ms) sobre la escena de papel recortado.
+- **Estándar:** portada propia "El teatrito de papel" (`Portada.jsx` + `Portada.css`, clases `ua-tt*`): cortinas de papel, banderines, cartel colgado, edad y escena en capas; fundido (600 ms) hacia la tapa, también con reduced-motion. Premium y Pro con reduced-motion siguen con la portada de antes (cabecera + escena).
 - **Premium "Se arma el arcoíris":** las piezas entran una a una (el arcoíris se arma por franjas, las nubes y las flores asoman, llega el unicornio y la edad hace pop) y se funde en la tapa.
 - **Pro "Un globo para vos":** un globo baja con una etiqueta "Para {nombre}" ("Para vos" sin código); al tocar, la etiqueta se suelta, el globo sube y sigue la de Premium.

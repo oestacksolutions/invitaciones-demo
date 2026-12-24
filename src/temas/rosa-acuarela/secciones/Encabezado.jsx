@@ -74,7 +74,7 @@ export default function Encabezado({ evento, tema }) {
         <Polaroid datos={polaroidA} assets={assets} cinta={cintaA} lado="a" />
         <Polaroid datos={polaroidB} assets={assets} cinta={cintaB} lado="b" />
         {assets.ramoEsquina2 && (
-          <span className="ra-obj" style={{ left: `${ramoEsquina2.x}%`, top: `${(ramoEsquina2.y / ALTO_ENCABEZADO) * 100}%`, width: `${ramoEsquina2.ancho}%`, zIndex: ramoEsquina2.z }}>
+          <span className="ra-obj ra-obj--ramo" style={{ left: `${ramoEsquina2.x}%`, top: `${(ramoEsquina2.y / ALTO_ENCABEZADO) * 100}%`, width: `${ramoEsquina2.ancho}%`, zIndex: ramoEsquina2.z }}>
             <Recorte recorte="ramoEsquina2" assets={assets} />
           </span>
         )}
@@ -82,7 +82,7 @@ export default function Encabezado({ evento, tema }) {
           <span className="ra-sello__texto">{textoSello(evento.edad, textos, evento.sello)}</span>
         </span>
         {assets.mono && (
-          <span className="ra-obj" style={{ left: `${mono.x}%`, top: `${(mono.y / ALTO_ENCABEZADO) * 100}%`, width: `${mono.ancho}%`, zIndex: mono.z }}>
+          <span className="ra-obj ra-obj--mono" style={{ left: `${mono.x}%`, top: `${(mono.y / ALTO_ENCABEZADO) * 100}%`, width: `${mono.ancho}%`, zIndex: mono.z }}>
             <Recorte recorte="mono" assets={assets} />
           </span>
         )}

@@ -1,11 +1,11 @@
 import { useCopiar } from '../../../comun/useCopiar.js'
 import Adorno from './Adorno.jsx'
-import { Corazon } from './Iconos.jsx'
+import { Corazon, IconoNotas } from './Iconos.jsx'
 import Seccion from './Seccion.jsx'
 
 // "Una nota" (con un corazoncito, el texto de evento.nota y el ramito debajo) y, después, "Si querés hacerme un regalo": alias y CBU
 // con "COPIAR" (píldora con borde rosa viejo) y el recuadro "Mis talles" (evento.talles: ropa y calzado).
-export default function Regalos({ evento, tema }) {
+export default function Regalos({ evento, tema, funciones }) {
   const { aviso, copiar } = useCopiar()
   const { textos, assets } = tema
   const nota = evento.nota ?? {}
@@ -19,13 +19,23 @@ export default function Regalos({ evento, tema }) {
   ].filter(([, valor]) => valor)
 
   return (
-    <Seccion clase="ra-regalos" id="ra-regalos">
+    <Seccion funciones={funciones} clase="ra-regalos" id="ra-regalos">
       <h2 className="ra-titulo ra-titulo--nota">
         <Corazon className="ra-titulo__corazon" />
         <span className="ra-titulo__texto">{nota.titulo ?? textos.nota}</span>
       </h2>
       <p className="ra-texto">{nota.texto ?? textos.notaTexto}</p>
       <Adorno recorte="ramito" assets={assets} clase="ra-adorno--centro" ancho={52} />
+      {funciones?.enlaces && evento.playlist && (
+        <div className="ra-playlist">
+          <IconoNotas className="ra-playlist__icono" />
+          <h3 className="ra-titulo ra-titulo--chico">{textos.playlist.replace('{nombre}', evento.nombres[0])}</h3>
+          <p className="ra-texto">{textos.playlistTexto}</p>
+          <a className="ra-boton ra-boton--borde" href={evento.playlist} target="_blank" rel="noopener noreferrer" aria-label={`${textos.sumarCancion} a la playlist (se abre en una pestaña nueva)`}>
+            {textos.sumarCancion}
+          </a>
+        </div>
+      )}
       <h2 className="ra-titulo ra-titulo--chico ra-regalos__titulo">
         <span className="ra-titulo__texto">{textos.regalos}</span>
       </h2>

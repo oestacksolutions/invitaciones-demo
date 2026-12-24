@@ -1,1 +1,231 @@
-/* Plan Premium de "Rosa acuarela": portada "Se pegan las fotos", cuenta regresiva, itinerario, galería y animaciones (pendiente). */
+/* Plan Premium de "Rosa acuarela" (Pro lo hereda): portada "Se pegan las fotos", cuenta regresiva, itinerario, galería con visor, botón de
+   música y animaciones de las secciones. Todo bajo [data-tema="rosa-acuarela"] y con variables de tema.css. Las animaciones usan solo
+   transform (y scale/rotate/translate), opacity, filter, clip-path y stroke-dashoffset. Las de las secciones solo con .ra-anima
+   (funciones.animaciones, que se apaga con prefers-reduced-motion en useAparecer) y las de la portada solo con .ra-portada--animada
+   (que Portada.jsx no pone si hay prefers-reduced-motion). */
+
+/* ================= Portada "Se pegan las fotos" ================= */
+[data-tema="rosa-acuarela"] .ra-portada--animada .ra-portada__contenido { position: relative; z-index: 1; }
+[data-tema="rosa-acuarela"] .ra-portada__extra { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+[data-tema="rosa-acuarela"] .ra-pramo { position: absolute; display: block; }
+[data-tema="rosa-acuarela"] .ra-pramo--a { top: -2%; left: -3%; }
+[data-tema="rosa-acuarela"] .ra-pramo--b { right: -3%; bottom: -2%; }
+[data-tema="rosa-acuarela"] .ra-pramo__giro { position: relative; display: block; }
+[data-tema="rosa-acuarela"] .ra-pramo--a .ra-pramo__giro { transform: scaleY(-1); }
+[data-tema="rosa-acuarela"] .ra-pramo--b .ra-pramo__giro { transform: rotate(180deg); }
+[data-tema="rosa-acuarela"] .ra-brillo { position: absolute; aspect-ratio: 1; animation: ra-titila 2.6s ease-in-out var(--ra-retraso, 0ms) infinite alternate; }
+[data-tema="rosa-acuarela"] .ra-brillo svg { display: block; width: 100%; height: 100%; }
+[data-tema="rosa-acuarela"] .ra-brillo--corazon { color: var(--t-rosa-viejo); }
+
+/* estado inicial: papel con los ramos, "¡Festejemos!" escrito en el medio y "Tocá para abrir"; todo lo demás espera */
+[data-tema="rosa-acuarela"] .ra-portada--animada :is(.ra-polaroid, .ra-cinta, .ra-sello, .ra-obj, .ra-suelto, .ra-enc__nombre, .ra-enc__esperamos, .ra-enc__cumple, .ra-linea, .ra-fecha, .ra-datos) { opacity: 0; }
+[data-tema="rosa-acuarela"] .ra-portada--animada .ra-enc__festejemos {
+  transform: translateY(var(--ra-subida, 0px)) scale(1.28);
+  clip-path: inset(-25% -4% -25% -4%);
+}
+[data-tema="rosa-acuarela"] .ra-portada--animada:not(.ra-portada--abriendo) .ra-enc__festejemos { animation: ra-escribe 1500ms ease-out 250ms backwards; }
+[data-tema="rosa-acuarela"] .ra-portada--animada:not(.ra-portada--abriendo) .ra-portada__tocar { animation: ra-respira 2.8s ease-in-out infinite; }
+
+/* apertura (~3,6 s, sincronizada con APERTURA_PREMIUM en composicion.js) */
+[data-tema="rosa-acuarela"] .ra-portada--abriendo { animation: ra-sale var(--ra-salida, 300ms) ease-in calc(var(--ra-total, 3600ms) - var(--ra-salida, 300ms)) both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-pramo--a { animation: ra-ramo-a 1100ms ease-in both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-pramo--b { animation: ra-ramo-b 1100ms ease-in both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-brillo { animation: ra-brillo-sale 500ms ease-in both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-portada__tocar { animation: ra-desvanece 400ms ease-in both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-enc__festejemos { animation: ra-sube 800ms cubic-bezier(0.5, 0, 0.2, 1) both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-polaroid--a { animation: ra-cae 850ms ease-in 250ms both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-polaroid--b { animation: ra-cae 850ms ease-in 750ms both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-polaroid--a .ra-cinta { transform-origin: 0 50%; animation: ra-pega 350ms ease-out 1150ms both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-polaroid--b .ra-cinta { transform-origin: 100% 50%; animation: ra-pega 350ms ease-out 1550ms both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-sello { animation: ra-sello-cae 800ms ease-in 1500ms both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-obj--mono { transform-origin: 50% 0; animation: ra-mece 1000ms ease-in-out 1800ms both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-obj--ramo { animation: ra-aparece 500ms ease-out 1700ms both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-suelto { animation: ra-pop 500ms ease-out 2000ms both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-enc__nombre { animation: ra-sube-fundido 600ms ease-out 1700ms both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-enc__esperamos { animation: ra-sube-fundido 500ms ease-out 2100ms both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-enc__cumple { animation: ra-escribe-cumple 800ms ease-out 2200ms both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-linea { animation: ra-linea 450ms ease-out 2700ms both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-fecha { animation: ra-sube-fundido 450ms ease-out 2800ms both; }
+[data-tema="rosa-acuarela"] .ra-portada--abriendo .ra-datos { animation: ra-sube-fundido 450ms ease-out 2900ms both; }
+
+@keyframes ra-titila { from { opacity: 0.25; transform: scale(0.7); } to { opacity: 1; transform: scale(1.15); } }
+@keyframes ra-respira { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes ra-escribe { from { clip-path: inset(-25% 100% -25% 0); } to { clip-path: inset(-25% -4% -25% -4%); } }
+@keyframes ra-ramo-a { to { transform: translate(-40%, -40%); opacity: 0; } }
+@keyframes ra-ramo-b { to { transform: translate(40%, 40%); opacity: 0; } }
+@keyframes ra-brillo-sale { to { opacity: 0; } }
+@keyframes ra-desvanece { to { opacity: 0; } }
+@keyframes ra-sale { to { opacity: 0; } }
+@keyframes ra-sube {
+  from { transform: translateY(var(--ra-subida, 0px)) scale(1.28); }
+  to { transform: none; }
+}
+/* la polaroid cae desde arriba girando, se apoya y rebota */
+@keyframes ra-cae {
+  0% { opacity: 0; transform: translateY(-130%) rotate(-24deg); animation-timing-function: ease-in; }
+  45% { opacity: 1; }
+  62% { opacity: 1; transform: translateY(0) rotate(0deg); animation-timing-function: ease-out; }
+  78% { transform: translateY(-5%) rotate(1.5deg); animation-timing-function: ease-in; }
+  90% { transform: translateY(0) rotate(0deg); animation-timing-function: ease-out; }
+  96% { transform: translateY(-1.2%); }
+  100% { opacity: 1; transform: none; }
+}
+/* la cinta se estira como si la pegaran */
+@keyframes ra-pega { from { opacity: 1; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+@keyframes ra-sello-cae {
+  0% { opacity: 0; transform: translateY(-260%); animation-timing-function: ease-in; }
+  8% { opacity: 1; }
+  55% { transform: translateY(0); animation-timing-function: ease-out; }
+  72% { transform: translateY(-14%); animation-timing-function: ease-in; }
+  86% { transform: translateY(0); animation-timing-function: ease-out; }
+  93% { transform: translateY(-3%); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes ra-mece {
+  0% { opacity: 0; transform: rotate(0deg); }
+  15% { opacity: 1; transform: rotate(-9deg); }
+  45% { transform: rotate(7deg); }
+  75% { transform: rotate(-3deg); }
+  100% { opacity: 1; transform: rotate(0deg); }
+}
+@keyframes ra-aparece { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ra-pop { 0% { opacity: 0; transform: scale(0); } 70% { opacity: 1; transform: scale(1.3); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes ra-sube-fundido { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes ra-escribe-cumple { from { opacity: 1; clip-path: inset(-12% 100% -12% 0); } to { opacity: 1; clip-path: inset(-12% -4% -12% -4%); } }
+@keyframes ra-linea { from { opacity: 1; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+
+/* ================= Botón de música (solo si existe assets/musica.*) ================= */
+[data-tema="rosa-acuarela"] .ra-musica {
+  position: fixed;
+  right: max(14px, calc(50vw - 216px));
+  bottom: calc(var(--ra-nav-alto) + 12px + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--t-rosa-viejo);
+  border-radius: 50%;
+  background: var(--t-rosa-viejo);
+  color: var(--t-blanco);
+  box-shadow: var(--t-sombra-suave);
+  cursor: pointer;
+}
+[data-tema="rosa-acuarela"] .ra-musica .ra-icono { width: 22px; height: 22px; }
+[data-tema="rosa-acuarela"] .ra-musica--pausada { background: var(--t-papel); color: var(--t-rosa-texto); }
+[data-tema="rosa-acuarela"] .ra-musica:focus-visible { outline: 3px solid var(--t-texto-marron); outline-offset: 3px; }
+
+/* ================= Funciones de Premium en las secciones de Estándar ================= */
+[data-tema="rosa-acuarela"] .ra-lugar .ra-botones { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+[data-tema="rosa-acuarela"] .ra-vestir { display: flex; align-items: center; justify-content: center; gap: 12px; }
+[data-tema="rosa-acuarela"] .ra-vestir .ra-texto { margin: 0; max-width: 18ch; }
+[data-tema="rosa-acuarela"] .ra-icono--grande { width: 38px; height: 38px; flex: none; color: var(--t-rosa-viejo); }
+[data-tema="rosa-acuarela"] .ra-playlist { max-width: 340px; margin: 26px auto 0; }
+[data-tema="rosa-acuarela"] .ra-playlist__icono { width: 26px; height: 26px; color: var(--t-rosa-viejo); }
+[data-tema="rosa-acuarela"] .ra-playlist .ra-texto { margin-bottom: 12px; }
+[data-tema="rosa-acuarela"] .ra-boton__corazon { width: 13px; margin-left: 8px; color: inherit; fill: currentColor; }
+
+/* ================= Títulos de Premium ================= */
+[data-tema="rosa-acuarela"] .ra-titulo__rama--par { height: 28px; }
+[data-tema="rosa-acuarela"] .ra-cuenta .ra-titulo { gap: 6px; font-size: clamp(30px, 9.4cqw, 42px); white-space: nowrap; }
+[data-tema="rosa-acuarela"] .ra-titulo__corazon--izq { width: 16px; color: var(--t-rosa-viejo); opacity: 0.85; }
+[data-tema="rosa-acuarela"] .ra-titulo__camara { width: 32px; height: 32px; flex: none; color: var(--t-rosa-viejo); }
+
+/* ================= Cuenta regresiva ================= */
+[data-tema="rosa-acuarela"] .ra-cuenta__caja { box-sizing: border-box; max-width: 340px; margin: 8px auto 0; padding: 20px 8px 14px; border: 1px solid var(--t-borde-rosa); border-radius: 22px; background: var(--t-rosa-pastel); box-shadow: var(--t-sombra-suave); }
+[data-tema="rosa-acuarela"] .ra-cuenta__fila { display: flex; justify-content: center; gap: 26px; }
+[data-tema="rosa-acuarela"] .ra-cuenta__unidad { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 44px; }
+[data-tema="rosa-acuarela"] .ra-cuenta__dos { position: absolute; top: -3px; left: -17px; font-family: var(--t-fuente-serif); font-size: 36px; font-weight: 600; line-height: 1.1; color: var(--t-texto-marron); }
+[data-tema="rosa-acuarela"] .ra-cuenta__numero { font-family: var(--t-fuente-numero); font-size: clamp(30px, 9.4cqw, 38px); font-weight: 600; font-variant-numeric: lining-nums tabular-nums; line-height: 1.1; color: var(--t-texto-marron); }
+[data-tema="rosa-acuarela"] .ra-cuenta__numero b { display: block; font-weight: inherit; }
+[data-tema="rosa-acuarela"] .ra-cuenta__etiqueta { margin-top: 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; line-height: 1.2; text-transform: uppercase; color: var(--t-texto-marron); }
+[data-tema="rosa-acuarela"] .ra-cuenta__llego { margin: 0; padding: 12px 0; font-family: var(--t-fuente-titulo); font-size: 40px; line-height: 1.1; color: var(--t-texto-marron); }
+[data-tema="rosa-acuarela"] .ra-cuenta__corazon { display: block; width: 14px; margin: 14px auto 0; opacity: 0.85; }
+
+/* ================= Itinerario ================= */
+[data-tema="rosa-acuarela"] .ra-prog { position: relative; max-width: 340px; margin: 18px auto 0; }
+[data-tema="rosa-acuarela"] .ra-prog__lista { position: relative; z-index: 1; display: grid; grid-auto-rows: 1fr; margin: 0; padding: 0; list-style: none; }
+[data-tema="rosa-acuarela"] .ra-prog__item { display: grid; grid-template-columns: 28% 1fr; align-items: center; min-height: 118px; text-align: left; }
+[data-tema="rosa-acuarela"] .ra-prog__item--der { grid-template-columns: 1fr 28%; text-align: right; }
+[data-tema="rosa-acuarela"] .ra-prog__item--der .ra-prog__circulo { order: 2; }
+[data-tema="rosa-acuarela"] .ra-prog__circulo { display: grid; place-items: center; justify-self: center; width: 66px; height: 66px; border-radius: 50%; background: var(--t-rosa-viejo); color: var(--t-blanco); box-shadow: var(--t-sombra-suave); }
+[data-tema="rosa-acuarela"] .ra-prog__circulo .ra-icono { width: 32px; height: 32px; }
+[data-tema="rosa-acuarela"] .ra-prog__texto { padding: 0 6px; }
+[data-tema="rosa-acuarela"] .ra-prog__hora { margin: 0; font-family: var(--t-fuente-numero); font-size: 26px; font-weight: 600; font-variant-numeric: lining-nums; line-height: 1.1; }
+[data-tema="rosa-acuarela"] .ra-prog__titulo { margin: 2px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; line-height: 1.3; text-transform: uppercase; }
+[data-tema="rosa-acuarela"] .ra-prog__desc { margin: 2px 0 0; font-size: 13px; line-height: 1.45; color: var(--t-texto-suave); }
+[data-tema="rosa-acuarela"] .ra-camino { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; }
+[data-tema="rosa-acuarela"] .ra-camino__linea { fill: none; stroke: var(--t-rosa-viejo); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1 7; vector-effect: non-scaling-stroke; opacity: 0.75; }
+[data-tema="rosa-acuarela"] .ra-prog__flecha { position: absolute; left: 50%; z-index: 1; width: 22px; height: 22px; margin: -11px 0 0 -11px; fill: none; stroke: var(--t-rosa-viejo); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+[data-tema="rosa-acuarela"] .ra-prog__flecha--izq { rotate: -50deg; }
+[data-tema="rosa-acuarela"] .ra-prog__flecha--der { rotate: 50deg; }
+
+/* ================= Galería de fotos ================= */
+[data-tema="rosa-acuarela"] .ra-galeria__escena { position: relative; width: min(100%, 290px); margin: 50px auto 14px; }
+[data-tema="rosa-acuarela"] .ra-polaroid--g { --ra-rot: -2.5deg; position: relative; display: block; width: 100%; }
+[data-tema="rosa-acuarela"] .ra-cinta--g { top: -2%; left: -7%; width: 33%; --ra-rot: -36deg; transform-origin: 0 50%; }
+[data-tema="rosa-acuarela"] .ra-adorno--esquina { position: absolute; right: -11cqw; bottom: 2%; z-index: 3; width: var(--ra-ancho, 40cqw); rotate: -14deg; }
+[data-tema="rosa-acuarela"] .ra-galeria .ra-nota { margin-top: 0; }
+[data-tema="rosa-acuarela"] .ra-galeria .ra-botones { margin-top: 12px; }
+
+[data-tema="rosa-acuarela"] .ra-visor { box-sizing: border-box; width: min(100vw, 460px); max-width: 100vw; max-height: 100dvh; margin: auto; padding: 0; overflow: hidden; border: 0; background: var(--t-papel); color: var(--t-texto-marron); font-family: var(--t-fuente-texto); }
+[data-tema="rosa-acuarela"] .ra-visor::backdrop { background: color-mix(in srgb, var(--t-texto-marron) 72%, transparent); }
+[data-tema="rosa-acuarela"] .ra-visor__caja { position: relative; padding: 64px 12px 14px; }
+[data-tema="rosa-acuarela"] .ra-visor__cerrar { position: absolute; top: 10px; right: 10px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--t-rosa-viejo); color: var(--t-blanco); cursor: pointer; }
+[data-tema="rosa-acuarela"] .ra-visor__cerrar .ra-icono { width: 22px; height: 22px; }
+[data-tema="rosa-acuarela"] .ra-visor__carril { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 10px; }
+[data-tema="rosa-acuarela"] .ra-visor__carril::-webkit-scrollbar { display: none; }
+[data-tema="rosa-acuarela"] .ra-visor__carril:focus-visible { outline: 3px solid var(--t-rosa-viejo); outline-offset: 2px; }
+[data-tema="rosa-acuarela"] .ra-visor__foto { display: grid; place-items: center; flex: 0 0 100%; margin: 0; scroll-snap-align: center; }
+[data-tema="rosa-acuarela"] .ra-visor__foto img { display: block; width: 100%; max-height: calc(100dvh - 190px); object-fit: contain; }
+[data-tema="rosa-acuarela"] .ra-visor__foto figcaption { padding: 8px 4px 0; font-size: 13px; text-align: center; color: var(--t-texto-suave); }
+[data-tema="rosa-acuarela"] .ra-visor__pie { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+[data-tema="rosa-acuarela"] .ra-visor__flecha { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1.5px solid var(--t-rosa-viejo); border-radius: 50%; background: transparent; color: var(--t-rosa-texto); cursor: pointer; }
+[data-tema="rosa-acuarela"] .ra-visor__flecha:disabled { opacity: 0.4; cursor: default; }
+[data-tema="rosa-acuarela"] .ra-visor__flecha .ra-icono { width: 22px; height: 22px; }
+[data-tema="rosa-acuarela"] .ra-visor__contador { margin: 0; font-family: var(--t-fuente-numero); font-size: 24px; font-weight: 600; font-variant-numeric: lining-nums; }
+[data-tema="rosa-acuarela"] .ra-visor button:focus-visible { outline: 3px solid var(--t-texto-marron); outline-offset: 3px; }
+
+/* ================= Animaciones al entrar en pantalla (logica/useAparecer.js): solo con .ra-anima ================= */
+/* ramitas y ramos crecen desde su punto de apoyo */
+[data-tema="rosa-acuarela"] .ra-anima .ra-adorno[data-aparece="oculto"] { opacity: 0; transform: scale(0.45); transform-origin: 15% 100%; }
+[data-tema="rosa-acuarela"] .ra-anima .ra-titulo__rama[data-aparece="oculto"] { opacity: 0; transform: scale(0.4); transform-origin: 50% 100%; }
+[data-tema="rosa-acuarela"] .ra-anima :is(.ra-adorno, .ra-titulo__rama)[data-aparece="visto"] {
+  transform-origin: 15% 100%;
+  transition: opacity 500ms ease var(--aparece-retraso, 0ms), transform 1000ms cubic-bezier(0.2, 0.9, 0.3, 1.15) var(--aparece-retraso, 0ms);
+}
+[data-tema="rosa-acuarela"] .ra-anima .ra-titulo__rama[data-aparece="visto"] { transform-origin: 50% 100%; }
+/* recuadros con mancha de acuarela: fundido que se expande */
+[data-tema="rosa-acuarela"] .ra-anima :is(.ra-caja, .ra-franja, .ra-cuenta__caja)[data-aparece="oculto"] { opacity: 0; transform: scale(0.96); }
+[data-tema="rosa-acuarela"] .ra-anima :is(.ra-caja, .ra-franja, .ra-cuenta__caja)[data-aparece="visto"] { transition: opacity 800ms ease var(--aparece-retraso, 0ms), transform 900ms ease-out var(--aparece-retraso, 0ms); }
+/* círculos del dress code: pop uno por uno */
+[data-tema="rosa-acuarela"] .ra-anima .ra-paleta li[data-aparece="oculto"] { opacity: 0; scale: 0.3; }
+[data-tema="rosa-acuarela"] .ra-anima .ra-paleta li[data-aparece="visto"] { transition: opacity 300ms ease calc(var(--aparece-retraso, 0ms) * 1.5), scale 600ms cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--aparece-retraso, 0ms) * 1.5); }
+/* itinerario: la línea punteada se dibuja y cada círculo aparece en orden, con su ícono dibujándose */
+[data-tema="rosa-acuarela"] .ra-anima .ra-camino[data-aparece="oculto"] { clip-path: inset(0 -6% 100% -6%); }
+[data-tema="rosa-acuarela"] .ra-anima .ra-camino[data-aparece="visto"] { clip-path: inset(0 -6% -6% -6%); transition: clip-path 2400ms ease-in-out 200ms; }
+[data-tema="rosa-acuarela"] .ra-anima .ra-prog__flecha[data-aparece="oculto"] { opacity: 0; }
+[data-tema="rosa-acuarela"] .ra-anima .ra-prog__flecha[data-aparece="visto"] { transition: opacity 400ms ease 1100ms; }
+[data-tema="rosa-acuarela"] .ra-anima .ra-prog__item[data-aparece="oculto"] .ra-prog__circulo { opacity: 0; scale: 0.3; }
+[data-tema="rosa-acuarela"] .ra-anima .ra-prog__item[data-aparece="oculto"] .ra-prog__texto { opacity: 0; translate: 0 10px; }
+[data-tema="rosa-acuarela"] .ra-anima .ra-prog__item[data-aparece="visto"] .ra-prog__circulo { transition: opacity 300ms ease calc(var(--aparece-retraso, 0ms) * 3), scale 600ms cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--aparece-retraso, 0ms) * 3); }
+[data-tema="rosa-acuarela"] .ra-anima .ra-prog__item[data-aparece="visto"] .ra-prog__texto { transition: opacity 500ms ease calc(var(--aparece-retraso, 0ms) * 3 + 250ms), translate 500ms ease-out calc(var(--aparece-retraso, 0ms) * 3 + 250ms); }
+[data-tema="rosa-acuarela"] .ra-anima .ra-prog__item[data-aparece="oculto"] .ra-traza { stroke-dasharray: 1; stroke-dashoffset: 1; }
+[data-tema="rosa-acuarela"] .ra-anima .ra-prog__item[data-aparece="visto"] .ra-traza { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1000ms ease-in-out calc(var(--aparece-retraso, 0ms) * 3 + 350ms); }
+/* galería: la polaroid cae y la cinta se estira, como en la portada */
+[data-tema="rosa-acuarela"] .ra-anima .ra-polaroid--g[data-aparece="oculto"] { opacity: 0; transform: translateY(-60%) rotate(-14deg); }
+[data-tema="rosa-acuarela"] .ra-anima .ra-polaroid--g[data-aparece="oculto"] .ra-cinta { opacity: 0; transform: scaleX(0); }
+[data-tema="rosa-acuarela"] .ra-anima .ra-polaroid--g[data-aparece="visto"] { animation: ra-cae 850ms ease-in var(--aparece-retraso, 0ms) both; }
+[data-tema="rosa-acuarela"] .ra-anima .ra-polaroid--g[data-aparece="visto"] .ra-cinta { animation: ra-pega 350ms ease-out calc(var(--aparece-retraso, 0ms) + 850ms) both; }
+/* los segundos se desvanecen al cambiar */
+@media (prefers-reduced-motion: no-preference) {
+  [data-tema="rosa-acuarela"] .ra-anima .ra-cuenta__segundos { animation: ra-seg 450ms ease-out; }
+}
+@keyframes ra-seg { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Con cinco ítems (Premium y Pro, con "Fotos") las etiquetas se ajustan para que quepan en 360 px */
+[data-tema="rosa-acuarela"] .ra-nav:has(.ra-nav__item:nth-child(5)) .ra-nav__item { padding-right: 0; padding-left: 0; font-size: 12px; letter-spacing: -0.02em; }
+@media (max-width: 380px) {
+  [data-tema="rosa-acuarela"] .ra-nav:has(.ra-nav__item:nth-child(5)) .ra-nav__item { font-size: 11px; }
+}

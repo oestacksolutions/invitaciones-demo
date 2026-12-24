@@ -1,15 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { itemsBarra } from './composicion.js'
+import Musica from './Musica.jsx'
 import { IconoCalendario, IconoCasa, IconoFoto, IconoSobre, IconoTelefono } from './secciones/Iconos.jsx'
 
 // Elementos fijos del tema fuera de las secciones: la barra de navegación de abajo (cinco ítems con ícono; los que no existen en el plan
-// se ocultan, por ejemplo "Fotos" en Estándar) y, pendiente, la música de fondo (Premium y Pro, solo con assets/musica.*).
+// se ocultan, por ejemplo "Fotos" en Estándar) y la música de fondo (Premium y Pro, solo con assets/musica.*).
 // La barra aparece recién cuando se abre la portada. Scroll suave a cada sección (instantáneo con prefers-reduced-motion) y el ítem
 // activo resaltado en rosa viejo. Estilos en secciones/base.css.
 const ICONOS = { casa: IconoCasa, calendario: IconoCalendario, foto: IconoFoto, sobre: IconoSobre, telefono: IconoTelefono }
 const planDe = (funciones) => (funciones?.album ? 'pro' : funciones?.animaciones ? 'premium' : 'estandar')
 
-export default function Extras({ tema, funciones, abierta }) {
+function Barra({ tema, funciones, abierta }) {
   const plan = planDe(funciones)
   const items = useMemo(() => itemsBarra(plan), [plan])
   const [activo, setActivo] = useState(items[0]?.id)
@@ -67,5 +68,15 @@ export default function Extras({ tema, funciones, abierta }) {
         )
       })}
     </nav>
+  )
+}
+
+export default function Extras({ tema, funciones, abierta, musica }) {
+  const conMusica = Boolean(funciones?.musica && tema.assets.musica)
+  return (
+    <>
+      <Barra tema={tema} funciones={funciones} abierta={abierta} />
+      {conMusica && <Musica src={tema.assets.musica} textos={tema.textos} abierta={abierta} control={musica} />}
+    </>
   )
 }

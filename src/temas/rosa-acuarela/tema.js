@@ -162,6 +162,9 @@ const tema = {
   textos: {
     abrirEtiqueta: 'Abrir la invitación de {nombres}',
     tocar: 'Tocá para abrir',
+    teInvito: 'Te invito a mi cumple', // portada simple "La tarjetita"
+    anito: 'añito',
+    anitos: 'añitos',
     // encabezado y tapa
     cumple: 'cumple', // "MARTINA CUMPLE UNO": el nombre, esta palabra y la edad en palabras (edad.js)
     festejemos: '¡Festejemos!', // arriba del nombre

@@ -137,4 +137,4 @@ export const PORTADA_BRILLOS = [
 // Tiempos en milisegundos desde el toque (valores de partida)
 export const APERTURA_SIMPLE = { fundido: 600 } // Estándar (y Premium/Pro con prefers-reduced-motion)
 export const APERTURA_PREMIUM = { total: 3600, salida: 300 } // salida: el fundido final hacia la tapa, dentro del total // "Se pegan las fotos"
-export const APERTURA_PRO = { total: 4600, previa: 1000 } // "Un sobre con tu nombre": la solapa se abre y salen las fotos (previa) y sigue la de Premium
+export const APERTURA_PRO = { total: 4200, previa: 600, salida: 300 } // "Un sobre con tu nombre": se abre la solapa y sale la polaroid (previa, ~0,6 s) y sigue la de Premium corrida esa previa

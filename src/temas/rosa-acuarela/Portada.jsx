@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { APERTURA_PREMIUM, APERTURA_SIMPLE, PORTADA_BRILLOS, PORTADA_RAMOS } from './composicion.js'
+import { APERTURA_PREMIUM, APERTURA_PRO, APERTURA_SIMPLE, PORTADA_BRILLOS, PORTADA_RAMOS } from './composicion.js'
 import { Recorte } from './secciones/Adorno.jsx'
 import Encabezado from './secciones/Encabezado.jsx'
 import { Corazon, Estrellita } from './secciones/Iconos.jsx'
@@ -18,7 +18,7 @@ import './Portada.css'
 // - Pro hereda la de Premium hasta que se haga la propia ("Un sobre con tu nombre").
 const SALTO_DESLIZAR = 40 // px para contar como deslizamiento
 
-export default function Portada({ evento, tema, funciones, onAbierta, onGesto }) {
+export default function Portada({ evento, tema, funciones, onAbierta, onGesto, invitado }) {
   const [abriendo, setAbriendo] = useState(false)
   const [subida, setSubida] = useState(0) // px que sube "¡Festejemos!" desde el medio de la portada hasta su lugar
   const yaTocada = useRef(false) // bloquea dobles toques aunque todavía no se haya redibujado
@@ -27,6 +27,10 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
   const raiz = useRef(null)
   const { textos, assets } = tema
   const animada = Boolean(funciones?.portadaAnimada)
+  const pro = animada && Boolean(funciones?.invitadoPersonal)
+  const apertura = pro ? APERTURA_PRO : APERTURA_PREMIUM
+  const nombreInvitado = invitado?.nombre ?? textos.paraVos // sin código o con un código que no existe: "Para vos"
+  const saludo = pro && invitado ? textos.hola.replace('{nombre}', invitado.nombre) : undefined
   // con movimiento reducido la portada animada se comporta como la simple
   const [conMovimiento] = useState(() => animada && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
 
@@ -45,7 +49,7 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
     yaTocada.current = true
     onGesto?.() // dentro del gesto: acá arranca la música
     setAbriendo(true)
-    timer.current = setTimeout(onAbierta, conMovimiento ? APERTURA_PREMIUM.total : APERTURA_SIMPLE.fundido)
+    timer.current = setTimeout(onAbierta, conMovimiento ? apertura.total : APERTURA_SIMPLE.fundido)
   }
 
   const alEmpezarToque = (e) => {
@@ -64,22 +68,23 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
     } else if (Math.hypot(dx, dy) > SALTO_DESLIZAR) abrir()
   }
 
-  const clases = ['ra-portada', conMovimiento && 'ra-portada--animada', abriendo && (conMovimiento ? 'ra-portada--abriendo' : 'ra-portada--fundido')]
+  const clases = ['ra-portada', pro && 'ra-portada--pro', conMovimiento && 'ra-portada--animada', abriendo && (conMovimiento ? 'ra-portada--abriendo' : 'ra-portada--fundido')]
   return (
     <button
       ref={raiz}
       type="button"
       className={clases.filter(Boolean).join(' ')}
-      style={{ '--ra-fundido': `${APERTURA_SIMPLE.fundido}ms`, '--ra-total': `${APERTURA_PREMIUM.total}ms`, '--ra-salida': `${APERTURA_PREMIUM.salida}ms`, '--ra-subida': `${subida}px` }}
-      aria-label={textos.abrirEtiqueta.replace('{nombres}', evento.nombres[0])}
+      style={{ '--ra-fundido': `${APERTURA_SIMPLE.fundido}ms`, '--ra-total': `${apertura.total}ms`, '--ra-salida': `${apertura.salida}ms`, '--ra-previa': `${pro ? APERTURA_PRO.previa : 0}ms`, '--ra-hola-extra': saludo && saludo.length > 14 ? '48px' : '0px', '--ra-subida': `${subida}px` }}
+      aria-label={textos.abrirEtiqueta.replace('{nombres}', evento.nombres[0]) + (pro ? `. ${textos.para} ${nombreInvitado}` : '')}
       onClick={abrir}
       onTouchStart={alEmpezarToque}
       onTouchEnd={alTerminarToque}
     >
       <span className="ra-portada__contenido">
-        <Encabezado evento={evento} tema={tema} />
+        <Encabezado evento={evento} tema={tema} saludo={saludo} />
         <span className="ra-portada__tocar">{textos.tocar}</span>
       </span>
+      {pro && <Sobre textos={textos} assets={assets} nombre={nombreInvitado} />}
       {conMovimiento && (
         <span className="ra-portada__extra" aria-hidden="true">
           {PORTADA_RAMOS.map(({ recorte, lado, ancho }) => (
@@ -100,5 +105,45 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
         </span>
       )}
     </button>
+  )
+}
+
+// El sobre de la portada Pro, hecho con CSS y SVG: el cuerpo con borde fino rosa y sombra suave, la solapa triangular (dos copias: la cerrada,
+// que se levanta, y la abierta, que queda detrás de la polaroid), el ramito apoyado sobre la solapa, el moño debajo y la dirección escrita
+// a mano en el frente ("Para" y el nombre en Allura, que se escribe de izquierda a derecha al cargar). La polaroid con foto-1 asoma por arriba al abrir.
+function Sobre({ textos, assets, nombre }) {
+  const solapa = (
+    <svg className="ra-sobre__solapa-dibujo" viewBox="0 0 100 52" preserveAspectRatio="none" focusable="false">
+      <path d="M0.6 0.6H99.4L50 51.4Z" />
+    </svg>
+  )
+  return (
+    <span className="ra-sobre" aria-hidden="true">
+      <span className="ra-sobre__fondo" />
+      <span className="ra-sobre__solapa ra-sobre__solapa--abierta">{solapa}</span>
+      <span className="ra-sobre__polaroid">
+        {assets.polaroidMarco && <img className="ra-sobre__marco" src={assets.polaroidMarco} alt="" width="600" height="720" />}
+        {assets.foto1 && <img className="ra-sobre__foto" src={assets.foto1} alt="" />}
+      </span>
+      <span className="ra-sobre__frente">
+        <span className="ra-sobre__direccion">
+          <span className="ra-sobre__para">{textos.para}</span>
+          <span className="ra-sobre__nombre" style={{ '--ra-largo': Math.max(nombre.length, 6) }}>
+            <span className="ra-sobre__tinta">{nombre}</span>
+          </span>
+        </span>
+      </span>
+      <span className="ra-sobre__solapa ra-sobre__solapa--cerrada">{solapa}</span>
+      {assets.ramito && (
+        <span className="ra-sobre__ramito">
+          <Recorte recorte="ramito" assets={assets} />
+        </span>
+      )}
+      {assets.mono && (
+        <span className="ra-sobre__mono">
+          <Recorte recorte="mono" assets={assets} />
+        </span>
+      )}
+    </span>
   )
 }

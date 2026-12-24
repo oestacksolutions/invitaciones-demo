@@ -225,7 +225,7 @@ const tema = {
     // Pro
     para: 'Para',
     paraVos: 'vos',
-    paraVosCompleto: '¡Para vos!',
+    paraVosCompleto: 'Para vos',
     hola: '¡Hola, {nombre}!',
     pasesReservados: 'Tenemos reservados',
     pasesLugar: 'lugar para vos',
@@ -239,12 +239,13 @@ const tema = {
     rsvpGracias: '¡Gracias! Tu respuesta les llegó a los papás de Martina.',
     rsvpLegend: 'Tu respuesta',
     nombreInvitado: 'Invitado o familia',
-    confirmarEnviar: 'Confirmar presencia',
+    confirmarEnviar: 'Confirmar mi asistencia',
+    teLoHicimosFacil: '¡Te lo hicimos fácil! Confirmá desde acá.',
     cambiarRespuesta: 'Cambiar mi respuesta',
     teEsperamos: '¡Te esperamos!',
     rsvpNoGracias: 'Lamentamos que no puedan venir. ¡Gracias por avisar!',
     // regalo en dinero como alcancía
-    alcancia: 'Su alcancía',
+    alcancia: 'Mi alcancía',
     regaloDinero: 'Si querés colaborar con la alcancía de Martina, elegí un monto o escribí el tuyo.',
     // "Para los papás" (hospedaje)
     hospedaje: 'Para los papás',

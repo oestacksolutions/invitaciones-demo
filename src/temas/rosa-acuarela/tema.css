@@ -19,6 +19,10 @@
   --t-dorado: #c9a45c;
   /* borde rosa suave: líneas finas de los recuadros, divisores y línea punteada del itinerario (decorativo, nunca texto) */
   --t-borde-rosa: #ebcfd2;
+  /* QR, campos del formulario (Pro) */
+  --t-qr-fondo: var(--t-blanco); /* QR del álbum: fondo y tinta con contraste alto para que se lea */
+  --t-qr-tinta: var(--t-texto-marron);
+  --t-borde-campo: var(--t-rosa-viejo); /* borde de los campos del formulario (≥3:1 sobre blanco) */
   /* paleta de dress code */
   --t-rosa: var(--t-rosa-pastel);
   --t-durazno: #ecc9ad;

@@ -49,7 +49,7 @@ const mesDe = (fecha) => {
   return new Intl.DateTimeFormat('es-AR', { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(a, m - 1, d)))
 }
 
-export default function Encabezado({ evento, tema }) {
+export default function Encabezado({ evento, tema, saludo }) {
   const { textos, assets } = tema
   const nombre = evento.nombres[0]
   const { recepcion } = evento
@@ -62,7 +62,7 @@ export default function Encabezado({ evento, tema }) {
       <header className="ra-enc__titulo">
         <Estrellita className="ra-enc__estrellita" />
         <h1 className="ra-enc__h1">
-          <span className="ra-enc__festejemos">{textos.festejemos}</span>
+          <span className={`ra-enc__festejemos${saludo ? ' ra-enc__festejemos--hola' : ''}`}>{saludo ?? textos.festejemos}</span>
           <span className="ra-enc__nombre">
             {nombre} {textos.cumple} {edadEnPalabras(evento.edad)}
           </span>

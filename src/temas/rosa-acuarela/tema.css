@@ -1,0 +1,100 @@
+[data-tema="rosa-acuarela"] {
+  /* fondos */
+  --t-fondo-crema: #f8efe9; /* fondo de la invitación (crema rosado) */
+  --t-papel: #fbf6f2; /* papel: tarjetas, recuadros y polaroids */
+  --t-blanco: #ffffff;
+  /* texto: marrón rosado. 7,3:1 sobre el fondo, 7,7:1 sobre el papel, 4,7:1 sobre el rosa pastel y 6,7:1 sobre el recuadro rosado claro */
+  --t-texto-marron: #5b4a4f;
+  --t-texto: var(--t-texto-marron);
+  /* texto secundario: 5,5:1 sobre el fondo, 5,8:1 sobre el papel y 4,8:1 sobre el recuadro rosado */
+  --t-texto-suave: #6f5c62;
+  /* rosa viejo: botones, círculos del itinerario y barra de navegación, con texto o ícono blanco (5,0:1). Como relleno, nunca como texto chico. */
+  --t-rosa-viejo: #a9566a;
+  --t-texto-boton: var(--t-blanco);
+  /* rosa viejo más oscuro: para texto chico o líneas finas de ese color (4,8:1 sobre el fondo y 5,1:1 sobre el papel) */
+  --t-rosa-texto: #a05064;
+  /* rosa pastel: recuadros, manchas y la paleta de la fiesta (el texto marrón sobre él da 4,7:1) */
+  --t-rosa-pastel: #e8b7bd;
+  /* borde rosa suave: líneas finas de los recuadros, divisores y línea punteada del itinerario (decorativo, nunca texto) */
+  --t-borde-rosa: #ebcfd2;
+  /* paleta de dress code */
+  --t-rosa: var(--t-rosa-pastel);
+  --t-durazno: #ecc9ad;
+  --t-salvia: #c7d3bd;
+  --t-lila: #d6c6e3;
+
+  /* sombra de la polaroid: papel apoyado, suave y apenas inclinada hacia abajo */
+  --t-sombra-polaroid: 0 1px 2px color-mix(in srgb, var(--t-texto-marron) 14%, transparent), 0 8px 16px -6px color-mix(in srgb, var(--t-texto-marron) 28%, transparent);
+  --t-sombra-suave: 0 1px 2px color-mix(in srgb, var(--t-texto-marron) 8%, transparent), 0 6px 14px -8px color-mix(in srgb, var(--t-texto-marron) 20%, transparent);
+  --t-sombra-recorte: drop-shadow(0 1px 1px color-mix(in srgb, var(--t-texto-marron) 10%, transparent)) drop-shadow(0 5px 7px color-mix(in srgb, var(--t-texto-marron) 12%, transparent));
+  --t-sombra-objeto: var(--t-sombra-suave);
+
+  /* radios */
+  --t-radio: 18px; /* recuadros */
+  --t-radio-boton: 999px;
+
+  /* nombres que usan el contenedor y la capa de la portada */
+  --t-fondo: var(--t-fondo-crema);
+  --t-fondo-2: var(--t-papel);
+
+  /* Allura: títulos a mano. Cormorant Garamond 500/600 (números lining): nombre en mayúsculas, fecha y cifras.
+     Montserrat 400/500/600: textos y botones (mayúsculas espaciadas). */
+  --t-fuente-titulo: "Allura", "Segoe Script", cursive;
+  --t-fuente-nombres: var(--t-fuente-titulo);
+  --t-fuente-serif: "Cormorant Garamond", Georgia, serif;
+  --t-fuente-numero: var(--t-fuente-serif);
+  --t-fuente-texto: "Montserrat", "Segoe UI", system-ui, sans-serif;
+
+  font-family: var(--t-fuente-texto);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  color: var(--t-texto-marron);
+}
+
+/* fondo crema rosado (con papel repetible cuando exista assets/papel-crema.webp, ver assets/README.md) */
+[data-tema="rosa-acuarela"] .invitacion {
+  background-color: var(--t-fondo-crema);
+  background-image: url("./assets/papel-crema.webp");
+  background-repeat: repeat;
+  overflow-x: clip;
+}
+
+/* ---- Panel de los anfitriones (src/panel/README.md): fondo crema, encabezado de papel con el ramito y botones rosa viejo ---- */
+[data-tema="rosa-acuarela"] {
+  --panel-fondo: var(--t-fondo-crema);
+  --panel-fondo-imagen: url("./assets/papel-crema.webp");
+  --panel-fondo-tamano: auto;
+  --panel-superficie: var(--t-papel);
+  --panel-borde: var(--t-borde-rosa);
+  --panel-borde-fuerte: var(--t-rosa-viejo);
+  --panel-texto: var(--t-texto-marron);
+  --panel-texto-suave: var(--t-texto-suave);
+  --panel-acento: var(--t-rosa-viejo);
+  --panel-acento-texto: var(--t-blanco);
+  --panel-tabla-encabezado: color-mix(in srgb, var(--t-rosa-pastel) 45%, var(--t-papel));
+  --panel-aviso-fondo: color-mix(in srgb, var(--t-rosa-pastel) 30%, var(--t-papel));
+  --panel-aviso-borde: var(--t-rosa-pastel);
+  --panel-aviso-texto: var(--t-texto-suave);
+  /* estados */
+  --panel-ok: #dfe8d3;
+  --panel-ok-texto: #34461f;
+  --panel-pendiente: #f3e5bd;
+  --panel-pendiente-texto: #5c4310;
+  --panel-no: #f4d6d6;
+  --panel-no-texto: #7a2430;
+  --panel-encabezado-fondo: var(--t-papel);
+  --panel-encabezado-texto: var(--t-texto-marron);
+  --panel-encabezado-texto-suave: var(--t-texto-suave);
+  --panel-encabezado-relleno: 16px 20px;
+  --panel-fuente-titulo: var(--t-fuente-titulo);
+  --panel-fuente-texto: var(--t-fuente-texto);
+  --panel-radio: 16px;
+  --panel-radio-boton: 999px;
+  --panel-radio-campo: 10px;
+  --panel-sombra: var(--t-sombra-suave);
+}
+.panel[data-tema="rosa-acuarela"] h1 {
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1.1;
+}

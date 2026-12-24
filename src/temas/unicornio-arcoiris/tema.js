@@ -158,6 +158,7 @@ const tema = {
   textos: {
     abrirEtiqueta: 'Abrir la invitación de {nombres}',
     tocar: 'Tocá para abrir',
+    teInvito: '¡Te invito a mi cumple!', // portada simple "El teatrito de papel"
     // portada y tapa
     fraseTapa: '¡Te invitamos al cumple de nuestra {apodo}!',
     apodoPorDefecto: 'princesa',

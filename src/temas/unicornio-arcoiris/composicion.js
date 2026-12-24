@@ -156,6 +156,19 @@ export const ORDEN = {
 //   Pro "Un globo para vos": un globo baja desde arriba con una etiqueta "Para {nombre}" ("Para vos" sin código); al tocar
 //     la etiqueta se suelta, el globo sube y sigue la apertura de Premium.
 // Tiempos en milisegundos desde el toque (valores de partida)
+// Portada simple de Estándar "El teatrito de papel" (x, y en % de la portada; ancho en cqw; giro en grados; z = capa)
+// Estrellas y corazones pegados, repartidos en los huecos entre el cartel, las cortinas y las nubes.
+export const TEATRITO_SUELTOS = [
+  { tipo: 'estrella', n: 1, x: 24, y: 13, ancho: 7.4, giro: -10 },
+  { tipo: 'corazon', n: 2, x: 66, y: 11, ancho: 5.6, giro: 8 },
+  { tipo: 'estrella', n: 4, x: 49, y: 8.5, ancho: 5, giro: 14 },
+  { tipo: 'estrella', n: 3, x: 20, y: 58, ancho: 6.2, giro: 12 },
+  { tipo: 'corazon', n: 1, x: 75, y: 54, ancho: 5.8, giro: -8 },
+  { tipo: 'estrella', n: 6, x: 79, y: 64, ancho: 4.6, giro: 0 },
+  { tipo: 'corazon', n: 4, x: 63, y: 85, ancho: 4.6, giro: 10 },
+  { tipo: 'estrella', n: 5, x: 38, y: 87, ancho: 4.8, giro: -14 },
+]
+export const TEATRITO_BANDERINES = ['--t-rosa', '--t-celeste', '--t-lila', '--t-amarillo', '--t-menta'] // los 5 pasteles, en orden
 export const APERTURA_SIMPLE = { fundido: 600 } // Estándar (y Premium/Pro con prefers-reduced-motion)
 export const APERTURA_PREMIUM = { total: 3400 } // "Se arma el arcoíris"
 export const APERTURA_PRO = { total: 4200, previa: 800 } // "Un globo para vos": la etiqueta se suelta y el globo sube (previa) y sigue la de Premium

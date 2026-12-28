@@ -80,3 +80,10 @@ fotos" (historia). La barra fija de abajo (Inicio, Fiesta, Fotos, Confirmar, Con
 - Secciones: bienvenida, lugar, dresscode, regalos, confirmación + pie. Las demás (`Marcadores.jsx`) solo tienen título.
 - Voz en primera persona (bienvenida y regalos). "Ver ubicación" y los botones rellenos usan `--t-rosa-texto` (rosa viejo con blanco da 4,39:1).
 - La barra de navegación (`BARRA_NAV`) todavía no se construyó.
+
+## Premium (hecho)
+- Portada "Sale del sobre" (`Portada.jsx` + `Portada.css`, medidas en `composicion.js`: `SOBRE_PREMIUM`, `APERTURA_PREMIUM`): el sobre son dos capas de `sobre.webp` (fondo y frente recortado con `clip-path`) y la tarjeta va en el medio. Todo CSS (transform, opacity, clip-path); con `prefers-reduced-motion` se ve la portada simple de Estándar. Pro la hereda.
+- Secciones: `CuentaRegresiva.jsx`, `Programa.jsx`, `Historia.jsx` (+ `Visor.jsx`, `<dialog>` montado en la raíz del tema). Íconos en `secciones/Iconos.jsx`; estilos en `secciones/premium.css`.
+- En las existentes: "Agendar" (Lugar), íconos en ¿Cómo venir?, playlist (Regalos), y animaciones con `useAparecer` (`secciones/Seccion.jsx`).
+- Música: `Musica.jsx` y `Extras.jsx`, solo si existe `assets/musica.*` (hoy no hay).
+- `--t-sombra-letra`: sombra gris muy difusa (como la referencia). Las letras sobre las fotos son decorativas (aria-hidden): la edad está escrita en "CUMPLE ...".

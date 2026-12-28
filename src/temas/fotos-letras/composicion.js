@@ -56,11 +56,16 @@ export const ESCENA = {
   flor: { x: -8, y: 11, ancho: 20, rotar: 0, z: 3 }, // asoma del borde izquierdo
   cinta: { x: 40, y: 99, ancho: 70, rotar: -8, z: 3 }, // abajo a la derecha, cruzando el sobre
 }
-// Premium y Pro: el sobre cerrado (assets/sobre-cerrado.webp) en el centro, con la flor y la cinta, antes de abrirlo
-export const ESCENA_CERRADA = {
-  sobreCerrado: { x: 6, y: 38, ancho: 88, rotar: 0, z: 2 },
-  flor: { x: -7, y: 26, ancho: 20, rotar: 0, z: 3 },
-  cinta: { x: 44, y: 78, ancho: 66, rotar: -8, z: 3 },
+// Premium y Pro, "Sale del sobre": el sobre abierto (assets/sobre.webp) en el centro, con la tarjeta ADENTRO (solo asoma su borde de
+// arriba por la boca del sobre), la flor arriba a la izquierda y la cinta cruzando el sobre por delante. El sobre son dos capas de la misma
+// imagen: el fondo (entero, con su sombra) y el frente, recortado con clip-path (`boca`: la silueta del bolsillo, en % del sobre), que
+// tapa la parte de abajo de la tarjeta. Medidas relativas al ancho de la tarjeta de la tapa (Portada.css, --fl-ancho-tarjeta).
+export const SOBRE_PREMIUM = {
+  ancho: 0.917, // ancho del sobre / ancho de la tarjeta final
+  proporcion: 1.25, // alto del sobre / su ancho (560 × 700)
+  centroY: 47, // % del alto de la portada donde queda el centro del sobre
+  tarjeta: { escala: 0.58, rotar: -4, nido: 0.26 }, // dentro del sobre: tamaño, giro y dónde asoma su borde de arriba (fracción del alto del sobre)
+  boca: '0 42.5%, 33.5% 68.8%, 66.5% 68.8%, 100% 42.5%, 100% 100%, 0 100%',
 }
 
 // Tamaño real en px de cada recorte (ancho, alto), medido de los archivos de assets/.
@@ -125,5 +130,5 @@ export const ORDEN = {
 //     "Para vos" sin código); al tocar, el sobre se abre, la tarjeta sale y sigue la secuencia de Premium.
 // Tiempos en milisegundos desde el toque (valores de partida)
 export const APERTURA_SIMPLE = { fundido: 600 } // Estándar (y Premium/Pro con prefers-reduced-motion)
-export const APERTURA_PREMIUM = { total: 3800 } // "Sale del sobre"
+export const APERTURA_PREMIUM = { total: 3600 } // "Sale del sobre": el último movimiento termina a los ~3300 ms (ver Portada.css)
 export const APERTURA_PRO = { total: 4600, previa: 800 } // "Tu nombre en el sobre": la solapa se abre y sale la tarjeta (previa) y sigue la de Premium

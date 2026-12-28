@@ -21,6 +21,7 @@
 }
 [data-tema="fotos-letras"] .fl-fotos { position: absolute; left: 4.5%; top: 0; width: 46%; height: 100%; display: block; }
 [data-tema="fotos-letras"] .fl-franja { position: absolute; left: 0; width: 100%; display: block; }
+[data-tema="fotos-letras"] .fl-franja__marco { position: absolute; inset: 0; display: block; overflow: hidden; } /* recorta el zoom de la portada animada; la letra queda afuera y puede sobresalir */
 [data-tema="fotos-letras"] .fl-franja__foto { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* la letra blanca: abajo a la derecha, sobresale un poco de la foto hacia el blanco; sombra muy suave para leerse sobre la foto */
 [data-tema="fotos-letras"] .fl-franja__letra,
@@ -68,8 +69,9 @@
 /* bloques "dato | detalle" separados por una línea vertical fina */
 [data-tema="fotos-letras"] .fl-filas { width: 100%; max-width: 420px; margin: 6px 0 22px; }
 [data-tema="fotos-letras"] .fl-fila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; padding: 12px 0; }
-[data-tema="fotos-letras"] .fl-fila__dato { box-sizing: border-box; padding-right: 16px; text-align: right; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t-rosa-texto); }
-[data-tema="fotos-letras"] .fl-fila__detalle { margin: 0; box-sizing: border-box; padding: 2px 0 2px 16px; border-left: 1px solid var(--t-rosa-viejo); text-align: left; font-size: 17px; line-height: 1.5; color: var(--t-texto-marron); }
+[data-tema="fotos-letras"] .fl-fila__dato { margin: 0; box-sizing: border-box; padding-right: 16px; text-align: right; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t-rosa-texto); }
+[data-tema="fotos-letras"] .fl-fila__detalle { position: relative; margin: 0; box-sizing: border-box; padding: 2px 0 2px 16px; text-align: left; font-size: 17px; line-height: 1.5; color: var(--t-texto-marron); }
+[data-tema="fotos-letras"] .fl-fila__detalle::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--t-rosa-viejo); transform-origin: 50% 0; } /* la línea fina: con animaciones se dibuja (scaleY) */
 [data-tema="fotos-letras"] .fl-fila__detalle > span { display: block; }
 [data-tema="fotos-letras"] .fl-valor { display: block; margin-bottom: 8px; word-break: break-all; }
 

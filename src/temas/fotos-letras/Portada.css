@@ -59,3 +59,88 @@
   background: color-mix(in srgb, var(--t-blanco) 80%, transparent);
   border-radius: 999px;
 }
+
+/* ================= Premium y Pro: "Sale del sobre" (solo con .fl-portada--animada; Portada.jsx) =================
+   Solo transform, opacity, filter y clip-path. Tiempos en ms desde el toque (la portada se quita a los 3600):
+     0-700 la cinta se va · 250-1650 la tarjeta sale, se endereza y crece · 500-1600 el sobre baja y se desvanece · 0-1400 la flor sale
+     800-1800 el lino se funde a blanco · 1250+ las fotos (de a una, cada 220) · 1550+ las letras (sellos) · 1500-3300 la columna derecha */
+[data-tema="fotos-letras"] .fl-portada--animada {
+  --fl-ancho-tarjeta: min(92cqw, 460px); /* el ancho de la tarjeta de la tapa (4 % de margen a cada lado) */
+  --fl-sobre-ancho: calc(var(--fl-ancho-tarjeta) * var(--fl-k-sobre));
+  --fl-sobre-alto: calc(var(--fl-ancho-tarjeta) * var(--fl-k-alto));
+  --fl-sobre-top: calc(var(--fl-centro-y) - var(--fl-sobre-alto) / 2);
+  /* cuánto hay que bajar la tarjeta (ya en su lugar de tapa: arriba 4cqw) para que asome por la boca del sobre */
+  --fl-y0: calc(var(--fl-sobre-top) + var(--fl-sobre-alto) * var(--fl-nido) - 4cqw);
+  background-color: var(--t-blanco);
+  background-image: none;
+}
+/* el lino va aparte para poder fundirlo a blanco */
+[data-tema="fotos-letras"] .fl-portada--animada::before { content: ""; position: absolute; inset: 0; background: var(--t-fondo-pagina) url("./assets/fondo-lino.webp") repeat; }
+
+[data-tema="fotos-letras"] .fl-escena--sale > * { position: absolute; display: block; }
+[data-tema="fotos-letras"] .fl-p-sobre { left: 50%; top: var(--fl-sobre-top); width: var(--fl-sobre-ancho); margin-left: calc(var(--fl-sobre-ancho) / -2); }
+[data-tema="fotos-letras"] .fl-p-sobre--fondo { z-index: 1; }
+[data-tema="fotos-letras"] .fl-p-sobre--frente { z-index: 3; clip-path: var(--fl-boca); }
+/* la tarjeta ya está en el lugar de la tapa; su estado inicial la baja, la achica y la gira para que quede dentro del sobre */
+[data-tema="fotos-letras"] .fl-p-tarjeta { z-index: 2; left: 50%; top: 4cqw; width: var(--fl-ancho-tarjeta); margin-left: calc(var(--fl-ancho-tarjeta) / -2); transform-origin: 50% 0; transform: translateY(var(--fl-y0)) scale(var(--fl-escala0)) rotate(var(--fl-giro0)); }
+[data-tema="fotos-letras"] .fl-p-cinta { z-index: 4; left: 50%; top: calc(var(--fl-sobre-top) + var(--fl-sobre-alto) * 0.54); width: calc(var(--fl-sobre-ancho) * 1.05); margin-left: calc(var(--fl-sobre-ancho) * -0.5); rotate: -14deg; }
+[data-tema="fotos-letras"] .fl-p-flor { z-index: 5; left: calc(50% - var(--fl-ancho-tarjeta) / 2 - var(--fl-ancho-tarjeta) * 0.2); top: calc(var(--fl-sobre-top) - var(--fl-ancho-tarjeta) * 0.12); width: calc(var(--fl-ancho-tarjeta) * 0.3); }
+
+/* estado inicial de lo que se va a ir mostrando dentro de la tarjeta */
+[data-tema="fotos-letras"] .fl-portada--animada .fl-franja__foto { opacity: 0; }
+[data-tema="fotos-letras"] .fl-portada--animada .fl-franja__letra { opacity: 0; }
+[data-tema="fotos-letras"] .fl-portada--animada .fl-der > :not(.fl-fecha) { opacity: 0; }
+[data-tema="fotos-letras"] .fl-portada--animada .fl-fecha__dia,
+[data-tema="fotos-letras"] .fl-portada--animada .fl-fecha__texto { opacity: 0; }
+[data-tema="fotos-letras"] .fl-portada--animada .fl-fecha__linea { transform: scaleY(0); transform-origin: 50% 0; }
+[data-tema="fotos-letras"] .fl-portada--animada .fl-nombre { clip-path: inset(-12% 100% -12% -6%); }
+
+/* "Tocá para abrir" respira */
+[data-tema="fotos-letras"] .fl-portada--animada .fl-portada__tocar { animation: fl-respira 2.6s ease-in-out infinite; }
+@keyframes fl-respira { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.72; transform: scale(0.96); } }
+
+/* ---- al abrir ---- */
+[data-tema="fotos-letras"] .fl-portada--abriendo { cursor: default; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-portada__tocar { animation: fl-se-va 250ms ease forwards; }
+@keyframes fl-se-va { to { opacity: 0; } }
+[data-tema="fotos-letras"] .fl-portada--abriendo::before { animation: fl-lino-fuera 1000ms ease-in-out 800ms forwards; }
+@keyframes fl-lino-fuera { to { opacity: 0; } }
+
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-p-cinta { animation: fl-cinta-fuera 700ms ease-in forwards; }
+@keyframes fl-cinta-fuera { to { transform: translate(70cqw, 12cqh) rotate(14deg); opacity: 0; } }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-p-flor { animation: fl-flor-fuera 1400ms ease-in-out forwards; }
+@keyframes fl-flor-fuera { to { transform: translate(-40cqw, -14cqh) rotate(-12deg); opacity: 0; } }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-p-sobre { animation: fl-sobre-baja 1100ms ease-in 500ms forwards; }
+@keyframes fl-sobre-baja { to { transform: translateY(42cqh); opacity: 0; } }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-p-tarjeta { animation: fl-sale 1400ms cubic-bezier(0.3, 0.7, 0.2, 1) 250ms forwards; }
+@keyframes fl-sale {
+  45% { transform: translateY(calc(var(--fl-y0) * 0.35)) scale(0.8) rotate(-2deg); }
+  to { transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+/* las fotos, de arriba abajo: fundido y zoom hacia atrás */
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-franja__foto { animation: fl-foto 500ms ease-out calc(1250ms + var(--i) * 220ms) forwards; }
+@keyframes fl-foto { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: scale(1); } }
+/* cada letra cae como un sello sobre su foto */
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-franja__letra { animation: fl-sello 520ms ease-out calc(1550ms + var(--i) * 220ms) forwards; }
+@keyframes fl-sello {
+  0% { opacity: 0; transform: scale(1.6); }
+  55% { opacity: 1; transform: scale(0.93); }
+  80% { transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* la columna derecha, en orden */
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-torta { animation: fl-sube 500ms ease-out 1500ms forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-nombre { animation: fl-escribe 650ms ease-in-out 1800ms forwards, fl-aparece 100ms linear 1800ms forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-cumple { animation: fl-sube 350ms ease-out 2250ms forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-frase { animation: fl-sube 350ms ease-out 2400ms forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-fecha__linea { animation: fl-linea 350ms ease-out 2500ms forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-fecha__dia { animation: fl-aparece 350ms ease-out 2600ms forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-fecha__texto { animation: fl-aparece 350ms ease-out 2700ms forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-direccion { animation: fl-sube 350ms ease-out 2850ms forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-confirma { animation: fl-sube 350ms ease-out 2950ms forwards; }
+@keyframes fl-sube { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fl-aparece { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fl-escribe { from { clip-path: inset(-12% 100% -12% -6%); } to { clip-path: inset(-12% -6% -12% -6%); } }
+@keyframes fl-linea { from { transform: scaleY(0); } to { transform: scaleY(1); } }

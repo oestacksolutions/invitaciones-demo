@@ -126,17 +126,18 @@ const tema = {
   Extras,
   // Panel de los anfitriones (src/panel/README.md): la flor de papel, chica, en el encabezado
   panel: { adorno: buscar('flor'), adornoPos: 'encabezado' },
-  // Estándar: sus cinco secciones. Las de Premium y Pro son marcadores con el título hasta que se construyan.
+  // Estándar: sus cinco secciones; Premium suma cuenta regresiva, programa e historia. Las de Pro son marcadores con el título.
   secciones: {
     bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
     lugar: lazy(() => import('./secciones/Lugar.jsx')),
     dresscode: lazy(() => import('./secciones/Dresscode.jsx')),
     regalos: lazy(() => import('./secciones/Regalos.jsx')),
     confirmacion: lazy(() => import('./secciones/Confirmacion.jsx')),
-    // Premium y Pro: por ahora solo el título (Estándar no las usa)
-    cuentaRegresiva: lazy(() => import('./secciones/Marcadores.jsx').then((m) => ({ default: m.CuentaRegresiva }))),
-    programa: lazy(() => import('./secciones/Marcadores.jsx').then((m) => ({ default: m.Programa }))),
-    historia: lazy(() => import('./secciones/Marcadores.jsx').then((m) => ({ default: m.Historia }))),
+    // Premium (y Pro, que las hereda)
+    cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),
+    programa: lazy(() => import('./secciones/Programa.jsx')),
+    historia: lazy(() => import('./secciones/Historia.jsx')),
+    // Pro: por ahora solo el título
     hospedaje: lazy(() => import('./secciones/Marcadores.jsx').then((m) => ({ default: m.Hospedaje }))),
     mesa: lazy(() => import('./secciones/Marcadores.jsx').then((m) => ({ default: m.Mesa }))),
     album: lazy(() => import('./secciones/Marcadores.jsx').then((m) => ({ default: m.Album }))),
@@ -197,15 +198,16 @@ const tema = {
     seguinos: 'Seguinos para novedades',
     pie: 'Invitación hecha por OESTACK',
     // Premium
-    cuentaTitulo: 'Cuenta regresiva',
+    cuentaTitulo: '¡Falta poquito!',
     cuentaDias: 'Días',
-    cuentaHoras: 'Hs',
+    cuentaHoras: 'Horas',
     cuentaMinutos: 'Min',
     cuentaSegundos: 'Seg',
     cuentaLlego: '¡Llegó el día!',
-    programa: 'Itinerario',
+    programa: 'Así va a ser la fiesta',
     historia: 'Mi año en fotos',
-    verGaleria: 'Ver galería',
+    historiaPalabras: ['mi', '{n}°', 'año'], // en Yellowtail blanca sobre las fotos de la grilla ("{n}" es la edad)
+    verGaleria: 'Ver todas las fotos',
     cerrar: 'Cerrar',
     anterior: 'Foto anterior',
     siguiente: 'Foto siguiente',

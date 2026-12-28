@@ -1,10 +1,11 @@
 import { useCopiar } from '../../../comun/useCopiar.js'
 import { FranjaChica } from '../Tarjeta.jsx'
+import { IconoNotas } from './Iconos.jsx'
 import Seccion from './Seccion.jsx'
 
 // "Si querés hacerme un regalo": alias y CBU en bloques "dato | detalle" con "COPIAR" (píldora con borde rosa viejo) y "Mis talles"
-// (evento.talles: ropa y calzado).
-export default function Regalos({ evento, tema }) {
+// (evento.talles: ropa y calzado). Con funciones.enlaces (Premium y Pro) y evento.playlist, "Las canciones de Isabella" con el botón para sumar canciones.
+export default function Regalos({ evento, tema, funciones }) {
   const { aviso, copiar } = useCopiar()
   const { textos } = tema
   const datos = [
@@ -17,13 +18,13 @@ export default function Regalos({ evento, tema }) {
   ].filter(([, valor]) => valor)
 
   return (
-    <Seccion clase="fl-regalos" id="fl-regalos">
+    <Seccion funciones={funciones} clase="fl-regalos" id="fl-regalos">
       <FranjaChica evento={evento} tema={tema} i={2} />
       <h2 className="fl-titulo">{textos.regalos}</h2>
       {evento.fraseRegalos && <p className="fl-texto">{evento.fraseRegalos}</p>}
       <dl className="fl-filas">
         {datos.map(([nombre, valor]) => (
-          <div key={nombre} className="fl-fila">
+          <div key={nombre} className="fl-fila" data-aparece>
             <dt className="fl-fila__dato">{nombre}</dt>
             <dd className="fl-fila__detalle">
               <span className="fl-valor">{valor}</span>
@@ -44,13 +45,23 @@ export default function Regalos({ evento, tema }) {
           <h3 className="fl-subtitulo">{textos.talles}</h3>
           <dl className="fl-filas">
             {talles.map(([nombre, valor]) => (
-              <div key={nombre} className="fl-fila">
+              <div key={nombre} className="fl-fila" data-aparece>
                 <dt className="fl-fila__dato">{nombre}</dt>
                 <dd className="fl-fila__detalle">{valor}</dd>
               </div>
             ))}
           </dl>
         </>
+      )}
+      {funciones?.enlaces && evento.playlist && (
+        <div className="fl-playlist">
+          <IconoNotas className="fl-playlist__icono" />
+          <h3 className="fl-subtitulo">{textos.playlist.replace('{nombre}', evento.nombres[0])}</h3>
+          <p className="fl-texto">{textos.playlistTexto}</p>
+          <a className="fl-boton fl-boton--borde" href={evento.playlist} target="_blank" rel="noopener noreferrer" aria-label={`${textos.sumarCancion} a la playlist (se abre en una pestaña nueva)`}>
+            {textos.sumarCancion}
+          </a>
+        </div>
       )}
     </Seccion>
   )

@@ -41,9 +41,9 @@ export default function Tarjeta({ evento, tema, como: Nombre = 'span', clase = '
     <span className={`fl-tarjeta ${clase}`} style={{ aspectRatio: `1 / ${TARJETA.proporcion}` }}>
       <span className="fl-fotos" aria-hidden="true">
         {fotos.map(({ letra, foto }, i) => (
-          <span key={i} className="fl-franja" style={{ top: `${franjas[i].y}%`, height: `${franjas[i].alto}%` }}>
-            {assets[foto] && <img className="fl-franja__foto" src={assets[foto]} alt="" width="900" height="675" decoding="async" />}
-            <span className="fl-franja__letra" style={{ fontSize: `${(franjas[i].alto * TARJETA.proporcion * LETRA.tam).toFixed(2)}cqw`, right: `${LETRA.derecha}%`, bottom: `${LETRA.abajo}%` }}>
+          <span key={i} className="fl-franja" style={{ top: `${franjas[i].y}%`, height: `${franjas[i].alto}%`, '--i': i }}>
+            <span className="fl-franja__marco">{assets[foto] && <img className="fl-franja__foto" src={assets[foto]} alt="" width="900" height="675" decoding="async" />}</span>
+            <span className="fl-franja__letra" aria-hidden="true" style={{ fontSize: `${(franjas[i].alto * TARJETA.proporcion * LETRA.tam).toFixed(2)}cqw`, right: `${LETRA.derecha}%`, bottom: `${LETRA.abajo}%` }}>
               {letra}
             </span>
           </span>
@@ -92,9 +92,9 @@ export function FranjaChica({ evento, tema, i = 0 }) {
   const src = tema.assets[foto]
   if (!src) return null
   return (
-    <span className="fl-mini" aria-hidden="true">
+    <span className="fl-mini" aria-hidden="true" data-aparece>
       <img className="fl-mini__foto" src={src} alt="" width="900" height="675" loading="lazy" decoding="async" />
-      <span className="fl-mini__letra">{letra}</span>
+      <span className="fl-mini__letra" aria-hidden="true">{letra}</span>
     </span>
   )
 }

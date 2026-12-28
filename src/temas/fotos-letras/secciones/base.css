@@ -1,1 +1,108 @@
-/* Estilos base de "Fotos y letras": se llenan al construir las secciones (plano en composicion.js). */
+/* Base de "Fotos y letras": todo scoped en [data-tema="fotos-letras"] y con variables de tema.css.
+   Orden: utilidades y recortes, la tarjeta, tapa y secciones de Estándar, botones y pie. */
+
+[data-tema="fotos-letras"] .fl-solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- Recortes (con su sombra aparte) ---- */
+[data-tema="fotos-letras"] .fl-obj__img { position: relative; display: block; width: 100%; height: auto; }
+[data-tema="fotos-letras"] .fl-obj__img--sola { filter: var(--t-sombra-recorte); }
+[data-tema="fotos-letras"] .fl-obj__sombra { position: absolute; max-width: none; height: auto; pointer-events: none; }
+
+/* ---- La tarjeta (Tarjeta.jsx): blanca, con margen blanco, ~5:7, dos columnas. Todo en cqw de la propia tarjeta ---- */
+[data-tema="fotos-letras"] .fl-tarjeta {
+  position: relative;
+  container-type: inline-size;
+  display: block;
+  width: 100%;
+  background: var(--t-blanco);
+  color: var(--t-texto-marron);
+  box-shadow: var(--t-sombra-tarjeta);
+  text-align: center;
+}
+[data-tema="fotos-letras"] .fl-fotos { position: absolute; left: 4.5%; top: 0; width: 46%; height: 100%; display: block; }
+[data-tema="fotos-letras"] .fl-franja { position: absolute; left: 0; width: 100%; display: block; }
+[data-tema="fotos-letras"] .fl-franja__foto { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* la letra blanca: abajo a la derecha, sobresale un poco de la foto hacia el blanco; sombra muy suave para leerse sobre la foto */
+[data-tema="fotos-letras"] .fl-franja__letra,
+[data-tema="fotos-letras"] .fl-mini__letra {
+  position: absolute;
+  display: block;
+  font-family: var(--t-fuente-letras);
+  font-weight: 400;
+  line-height: 0.8;
+  color: var(--t-blanco);
+  text-shadow: var(--t-sombra-letra);
+}
+/* columna derecha: cada bloque se coloca por su borde superior (composicion.js) y se centra en el 75 % del ancho */
+[data-tema="fotos-letras"] .fl-der { position: absolute; inset: 0; display: block; }
+[data-tema="fotos-letras"] .fl-der > * { position: absolute; left: var(--fl-centro); translate: -50% 0; display: block; width: max-content; max-width: var(--fl-ancho); }
+[data-tema="fotos-letras"] .fl-torta { height: auto; mix-blend-mode: multiply; } /* la torta va sobre blanco: se funde con la tarjeta */
+[data-tema="fotos-letras"] .fl-nombre { margin: 0; font-family: var(--t-fuente-nombres); font-size: 11.5cqw; font-weight: 400; line-height: 1.1; white-space: nowrap; color: var(--t-rosa-viejo); }
+[data-tema="fotos-letras"] .fl-cumple { font-size: max(11px, var(--tam)); font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; color: var(--t-rosa-texto); }
+[data-tema="fotos-letras"] .fl-frase { font-family: var(--t-fuente-frase); font-weight: 600; line-height: 1.1; white-space: nowrap; color: var(--t-rosa-texto); }
+[data-tema="fotos-letras"] .fl-fecha { display: flex; align-items: center; gap: 2.6cqw; font-size: max(11px, var(--tam)); line-height: 1.5; text-align: left; }
+[data-tema="fotos-letras"] .fl-fecha__dia { font-family: var(--t-fuente-numero); font-size: var(--dia); font-weight: 500; line-height: 1; color: var(--t-rosa-viejo); }
+[data-tema="fotos-letras"] .fl-fecha__linea { width: 1px; height: var(--linea); background: var(--t-rosa-viejo); }
+[data-tema="fotos-letras"] .fl-fecha__texto { display: flex; flex-direction: column; white-space: nowrap; }
+[data-tema="fotos-letras"] .fl-fecha__semana { font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--t-rosa-texto); }
+[data-tema="fotos-letras"] .fl-direccion,
+[data-tema="fotos-letras"] .fl-confirma { display: flex; flex-direction: column; font-size: max(11px, var(--tam)); line-height: 1.5; white-space: nowrap; }
+
+/* ---- Tapa: la tarjeta derecha sobre fondo blanco, con el mismo margen ---- */
+[data-tema="fotos-letras"] .fl-tapa { display: block; box-sizing: border-box; padding: 4cqw 4cqw 2cqw; background: var(--t-blanco); }
+[data-tema="fotos-letras"] .fl-tarjeta--tapa { width: min(100%, 460px); margin: 0 auto; }
+
+/* ---- Secciones: fondo blanco, mucho aire, títulos en Dancing Script rosa viejo, textos en Lora marrón rosado ---- */
+[data-tema="fotos-letras"] .fl-s { container-type: inline-size; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; padding: 36px 28px 40px; background: var(--t-blanco); text-align: center; }
+[data-tema="fotos-letras"] .fl-titulo { margin: 0 0 14px; font-family: var(--t-fuente-frase); font-size: clamp(34px, 10cqw, 44px); font-weight: 600; line-height: 1.1; color: var(--t-rosa-viejo); }
+[data-tema="fotos-letras"] .fl-subtitulo { margin: 26px 0 8px; font-family: var(--t-fuente-frase); font-size: 30px; font-weight: 600; line-height: 1.1; color: var(--t-rosa-viejo); }
+[data-tema="fotos-letras"] .fl-texto { max-width: 30em; margin: 0 0 14px; font-size: 17px; line-height: 1.6; color: var(--t-texto-marron); }
+[data-tema="fotos-letras"] .fl-firma { margin: 4px 0 0; font-family: var(--t-fuente-frase); font-size: 24px; font-weight: 600; color: var(--t-rosa-texto); }
+[data-tema="fotos-letras"] .fl-nota { margin: 8px 0 0; font-size: 14px; color: var(--t-texto-marron); }
+
+/* mini franja de foto con su letra (el adorno de la sección; reutiliza el estilo de las franjas de la tarjeta) */
+[data-tema="fotos-letras"] .fl-mini { position: relative; display: block; width: 138px; margin: 0 0 22px; container-type: inline-size; aspect-ratio: 1.08; box-shadow: var(--t-sombra-suave); }
+[data-tema="fotos-letras"] .fl-mini__foto { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-tema="fotos-letras"] .fl-mini__letra { right: -3%; bottom: -4%; font-size: 82cqw; }
+
+/* bloques "dato | detalle" separados por una línea vertical fina */
+[data-tema="fotos-letras"] .fl-filas { width: 100%; max-width: 420px; margin: 6px 0 22px; }
+[data-tema="fotos-letras"] .fl-fila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; padding: 12px 0; }
+[data-tema="fotos-letras"] .fl-fila__dato { box-sizing: border-box; padding-right: 16px; text-align: right; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t-rosa-texto); }
+[data-tema="fotos-letras"] .fl-fila__detalle { margin: 0; box-sizing: border-box; padding: 2px 0 2px 16px; border-left: 1px solid var(--t-rosa-viejo); text-align: left; font-size: 17px; line-height: 1.5; color: var(--t-texto-marron); }
+[data-tema="fotos-letras"] .fl-fila__detalle > span { display: block; }
+[data-tema="fotos-letras"] .fl-valor { display: block; margin-bottom: 8px; word-break: break-all; }
+
+/* círculos de la paleta */
+[data-tema="fotos-letras"] .fl-paleta { display: flex; justify-content: center; gap: 28px; margin: 10px 0 0; padding: 0; list-style: none; }
+[data-tema="fotos-letras"] .fl-paleta li { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+[data-tema="fotos-letras"] .fl-circulo { display: block; width: 64px; height: 64px; border-radius: 50%; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t-texto-marron) 22%, transparent); }
+[data-tema="fotos-letras"] .fl-paleta__nombre { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t-texto-marron); }
+
+/* ---- Botones píldora ---- */
+[data-tema="fotos-letras"] .fl-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
+[data-tema="fotos-letras"] .fl-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 0 28px;
+  border: 1.5px solid var(--t-rosa-texto);
+  border-radius: var(--t-radio-boton);
+  background: var(--t-rosa-texto);
+  color: var(--t-texto-boton);
+  font: 600 14px/1 var(--t-fuente-texto);
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+[data-tema="fotos-letras"] .fl-boton--borde { border-color: var(--t-rosa-viejo); background: transparent; color: var(--t-rosa-texto); }
+[data-tema="fotos-letras"] .fl-boton--chico { min-height: 36px; padding: 0 18px; font-size: 12px; }
+[data-tema="fotos-letras"] .fl-boton:focus-visible { outline: 2px solid var(--t-bordo); outline-offset: 3px; }
+
+/* ---- Pie: la torta chica y la marca ---- */
+[data-tema="fotos-letras"] .fl-pie { padding-top: 24px; padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+[data-tema="fotos-letras"] .fl-pie__torta { display: block; width: 78px; height: auto; margin-bottom: 14px; mix-blend-mode: multiply; }
+[data-tema="fotos-letras"] .fl-pie__marca { margin: 0; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--t-texto-marron); }

@@ -27,7 +27,7 @@
   --t-sombra-tarjeta: 0 1px 2px color-mix(in srgb, var(--t-texto-marron) 14%, transparent), 0 10px 22px -10px color-mix(in srgb, var(--t-texto-marron) 38%, transparent);
   --t-sombra-suave: 0 1px 2px color-mix(in srgb, var(--t-texto-marron) 10%, transparent), 0 6px 14px -8px color-mix(in srgb, var(--t-texto-marron) 26%, transparent);
   --t-sombra-recorte: drop-shadow(0 1px 1px color-mix(in srgb, var(--t-texto-marron) 12%, transparent)) drop-shadow(0 5px 7px color-mix(in srgb, var(--t-texto-marron) 16%, transparent));
-  --t-sombra-letra: 0 1px 3px color-mix(in srgb, var(--t-texto-marron) 35%, transparent); /* la letra blanca sobre la foto: apenas, para que se lea */
+  --t-sombra-letra: 0 0 2px color-mix(in srgb, var(--t-texto-marron) 70%, transparent), 0 1px 4px color-mix(in srgb, var(--t-texto-marron) 55%, transparent); /* la letra blanca sobre la foto: apenas, para que se lea */
   --t-sombra-objeto: var(--t-sombra-suave);
 
   /* radios: la tarjeta y las fotos son rectas (la tarjeta, con una esquina apenas redondeada) */

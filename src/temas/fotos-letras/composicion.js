@@ -29,7 +29,7 @@ export const franjasDeFotos = (n) => {
 }
 // La letra blanca de cada foto: abajo a la derecha, sobresaliendo un poco del borde derecho de la foto hacia el blanco, con una sombra
 // muy leve (--t-sombra-letra) para que se lea sobre la foto. tam = font-size como fracción del alto de la franja (en px de la tarjeta).
-export const LETRA = { tam: 0.82, derecha: -3, abajo: -4, sombra: '--t-sombra-letra' } // derecha y abajo en % del ancho/alto de la foto (negativo = sobresale)
+export const LETRA = { tam: 0.9, derecha: -3, abajo: -4, sombra: '--t-sombra-letra' } // derecha y abajo en % del ancho/alto de la foto (negativo = sobresale)
 
 // Columna derecha: x centrada en ~75 % del ancho. y en % del alto de la tarjeta (borde superior de cada bloque); tam = font-size en % del ancho.
 export const COLUMNA_DERECHA = {
@@ -37,11 +37,11 @@ export const COLUMNA_DERECHA = {
   ancho: 42,
   torta: { y: 9.5, ancho: 27 }, // ilustración plana (assets/torta.webp, sobre blanco: se mezcla con multiply), ancho en % del ancho de la tarjeta
   nombre: { y: 49, tam: 11.5 }, // Yellowtail, rosa viejo
-  cumple: { y: 58.6, tam: 2.8 }, // "CUMPLE UNO": Lora 500 en mayúsculas espaciadas, marrón rosado
-  frase: { y: 64.2, tam: 3.4 }, // "Te esperamos para festejar": Dancing Script 600, rosa de texto
-  fecha: { y: 68, dia: 7.2, linea: 11, texto: 2.8 }, // el día grande (Lora 500, rosa viejo), la línea vertical fina y "SÁBADO / 15 de mayo / a las 15 h"
-  direccion: { y: 83, tam: 2.6 }, // dos líneas: la dirección y la localidad
-  confirmacion: { y: 91.8, tam: 2.6 }, // "Confirmale a Caro"
+  cumple: { y: 58.6, tam: 3.2 }, // "CUMPLE UNO": Lora 500 en mayúsculas espaciadas, marrón rosado
+  frase: { y: 64, tam: 3.8 }, // "Te esperamos para festejar": Dancing Script 600, rosa de texto
+  fecha: { y: 68, dia: 7.2, linea: 11, texto: 3.4 }, // el día grande (Lora 500, rosa viejo), la línea vertical fina y "SÁBADO / 15 de mayo / a las 15 h"
+  direccion: { y: 82.6, tam: 3.4 }, // dos líneas: la dirección y la localidad
+  confirmacion: { y: 90.6, tam: 3.4 }, // "Confirmale a Caro"
 }
 
 // ---- ESCENA DE LA PORTADA (la referencia fotografiada) ----
@@ -63,13 +63,14 @@ export const ESCENA_CERRADA = {
   cinta: { x: 44, y: 78, ancho: 66, rotar: -8, z: 3 },
 }
 
-// Tamaño real en px de cada recorte (ancho, alto), medido de los archivos de assets/ cuando se peguen (valores de partida).
+// Tamaño real en px de cada recorte (ancho, alto), medido de los archivos de assets/.
 // Cada "-sombra.webp" mide el recorte más MARGEN_SOMBRA px por lado.
 export const DIMENSIONES = {
-  sobre: [900, 800],
-  sobreCerrado: [900, 620],
-  cinta: [800, 420],
-  flor: [420, 520],
+  sobre: [560, 700],
+  sobreCerrado: [720, 543],
+  cinta: [760, 537],
+  flor: [520, 497],
+  torta: [480, 621], // sin alpha: la ilustración sobre blanco
 }
 export const MARGEN_SOMBRA = { default: 40 }
 

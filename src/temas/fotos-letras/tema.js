@@ -45,7 +45,11 @@ const eventoDemo = {
   // Un solo lugar: la ceremonia repite a la recepción
   ceremonia: { ...LUGAR },
   recepcion: { ...LUGAR },
-  // Textos editables de la invitación
+  // Textos editables de la invitación. bienvenida: título y texto (sin ellos, los de tema.textos); la firma sale de evento.anfitriones
+  bienvenida: {
+    titulo: '¡Mi primer añito!',
+    texto: 'Queremos festejarlo con las personas que más queremos.',
+  },
   nota: {
     titulo: 'Una nota',
     texto: 'Tu presencia va a hacer este día todavía más especial. ¡No vemos la hora de festejar con vos!',
@@ -67,7 +71,7 @@ const eventoDemo = {
       { variable: '--t-bordo', nombre: 'Bordó' },
     ],
   },
-  fraseRegalos: 'Tu presencia es nuestro mejor regalo. Si querés tener un detalle con Isabella, podés colaborar con el alias o mirar sus talles.',
+  fraseRegalos: 'Tu presencia es mi mejor regalo. Si querés tener un detalle conmigo, podés colaborar con el alias o mirar mis talles.',
   alias: 'isabella.cumple1',
   titularAlias: 'Carolina Méndez',
   // Talles de Isabella, para regalar ropa y calzado
@@ -122,19 +126,20 @@ const tema = {
   Extras,
   // Panel de los anfitriones (src/panel/README.md): la flor de papel, chica, en el encabezado
   panel: { adorno: buscar('flor'), adornoPos: 'encabezado' },
-  // Todas las secciones apuntan a Pendiente.jsx hasta que se construyan (cada una tendrá su propio archivo)
+  // Estándar: sus cinco secciones. Las de Premium y Pro son marcadores con el título hasta que se construyan.
   secciones: {
-    bienvenida: lazy(() => import('./secciones/Pendiente.jsx')),
-    lugar: lazy(() => import('./secciones/Pendiente.jsx')),
-    dresscode: lazy(() => import('./secciones/Pendiente.jsx')),
-    regalos: lazy(() => import('./secciones/Pendiente.jsx')),
-    confirmacion: lazy(() => import('./secciones/Pendiente.jsx')),
-    cuentaRegresiva: lazy(() => import('./secciones/Pendiente.jsx')),
-    programa: lazy(() => import('./secciones/Pendiente.jsx')),
-    historia: lazy(() => import('./secciones/Pendiente.jsx')),
-    hospedaje: lazy(() => import('./secciones/Pendiente.jsx')),
-    mesa: lazy(() => import('./secciones/Pendiente.jsx')),
-    album: lazy(() => import('./secciones/Pendiente.jsx')),
+    bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
+    lugar: lazy(() => import('./secciones/Lugar.jsx')),
+    dresscode: lazy(() => import('./secciones/Dresscode.jsx')),
+    regalos: lazy(() => import('./secciones/Regalos.jsx')),
+    confirmacion: lazy(() => import('./secciones/Confirmacion.jsx')),
+    // Premium y Pro: por ahora solo el título (Estándar no las usa)
+    cuentaRegresiva: lazy(() => import('./secciones/Marcadores.jsx').then((m) => ({ default: m.CuentaRegresiva }))),
+    programa: lazy(() => import('./secciones/Marcadores.jsx').then((m) => ({ default: m.Programa }))),
+    historia: lazy(() => import('./secciones/Marcadores.jsx').then((m) => ({ default: m.Historia }))),
+    hospedaje: lazy(() => import('./secciones/Marcadores.jsx').then((m) => ({ default: m.Hospedaje }))),
+    mesa: lazy(() => import('./secciones/Marcadores.jsx').then((m) => ({ default: m.Mesa }))),
+    album: lazy(() => import('./secciones/Marcadores.jsx').then((m) => ({ default: m.Album }))),
   },
   assets: {
     ...Object.fromEntries(IMAGENES.map((n) => [n, buscar(ARCHIVO(n))])),
@@ -156,22 +161,29 @@ const tema = {
     aLas: 'a las {hora} h', // "SÁBADO / 15 de mayo / a las 15 h"
     inicioFiesta: 'Inicio de la fiesta',
     // bienvenida
+    primerAnito: '¡Mi primer añito!', // con otra edad: cumploEdad
+    cumploEdad: '¡Cumplo {n}!',
+    bienvenidaTexto: 'Queremos festejarlo con las personas que más queremos.',
     deParteDe: 'Con mucho cariño, {anfitriones}',
     // lugar
-    lugar: '¿Dónde es la fiesta?',
+    lugar: '¿Dónde y cuándo?',
+    fecha: 'Fecha',
+    horarioEtiqueta: 'Horario',
+    retiroEtiqueta: 'Retiro',
+    direccion: 'Dirección',
     horario: 'de {desde} a {hasta} h',
     retiro: 'Hora de retiro: {hora} h',
-    verUbicacion: 'Ver en el mapa',
+    verUbicacion: 'Ver ubicación',
     comoLlegar: 'Cómo llegar ›',
     // dress code
-    vestimenta: 'Dress code',
+    vestimenta: '¿Cómo venir?',
     dressCodeTexto: 'Vení con tu color favorito',
     paleta: 'Paleta de colores',
     // regalos
-    regalos: 'Si querés hacerle un regalo',
+    regalos: 'Si querés hacerme un regalo',
     copiar: 'Copiar',
     copiado: '¡Copiado!',
-    talles: 'Sus talles',
+    talles: 'Mis talles',
     tallesRopa: 'Ropa',
     tallesCalzado: 'Calzado',
     // confirmación

@@ -74,3 +74,9 @@ edades de los chicos, alergias o restricciones y mensaje para la cumpleañera). 
 Las mismas claves y el mismo contenido por plan que Rosa acuarela (detalle en `composicion.js`), con "Itinerario" (programa) y "Mi año en
 fotos" (historia). La barra fija de abajo (Inicio, Fiesta, Fotos, Confirmar, Contacto) oculta los ítems cuyas secciones no existen en el plan
 (`itemsBarra(plan)`).
+
+## Estándar (hecho)
+- Portada "La mesa" (`Portada.jsx`/`Portada.css`): quieta, con fundido de 600 ms; la tarjeta (`Tarjeta.jsx`) es reutilizable y también es la tapa.
+- Secciones: bienvenida, lugar, dresscode, regalos, confirmación + pie. Las demás (`Marcadores.jsx`) solo tienen título.
+- Voz en primera persona (bienvenida y regalos). "Ver ubicación" y los botones rellenos usan `--t-rosa-texto` (rosa viejo con blanco da 4,39:1).
+- La barra de navegación (`BARRA_NAV`) todavía no se construyó.

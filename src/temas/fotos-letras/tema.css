@@ -1,0 +1,104 @@
+[data-tema="fotos-letras"] {
+  /* fondos: la tarjeta es blanca y se apoya sobre un gris lino claro (la página, alrededor de la tarjeta) */
+  --t-blanco: #ffffff; /* la tarjeta */
+  --t-fondo-pagina: #eceae6; /* gris lino claro, alrededor de la tarjeta */
+  --t-papel: var(--t-blanco);
+  /* texto marrón rosado (el de la dirección y los datos): 5,7:1 sobre blanco, 4,7:1 sobre el gris lino y sobre el crema */
+  --t-texto-marron: #8a5a5a;
+  --t-texto: var(--t-texto-marron);
+  --t-texto-suave: var(--t-texto-marron);
+  /* rosa viejo: el nombre, el día grande y los títulos en tamaño grande (≥ 24 px). 4,4:1 sobre blanco (≥ 3:1 en grande): nunca como
+     texto chico ni como relleno de botón con texto blanco */
+  --t-rosa-viejo: #c0566a;
+  /* rosa viejo más oscuro: texto chico en rosa y relleno de botones con texto blanco. 5,7:1 sobre blanco, 4,7:1 sobre el gris lino */
+  --t-rosa-texto: #a8465a;
+  /* bordó: acento oscuro (la cinta del dress code, estados, botones). 9,8:1 sobre blanco; texto blanco sobre él: 9,8:1 */
+  --t-bordo: #7a2340;
+  --t-texto-boton: var(--t-blanco);
+  /* coral, crema y sobre: rellenos decorativos (la torta, el sobre de la portada, recuadros), nunca texto. Bordó sobre crema: 8,1:1 */
+  --t-coral: #e7958c;
+  --t-crema: #f6e9b8;
+  --t-sobre: #d9aeae;
+  --t-borde-foto: var(--t-blanco); /* las fotos van con borde blanco */
+  /* paleta de dress code: rosa, crema y bordó (el texto sobre los círculos va en blanco sobre bordó y en bordó sobre crema) */
+  --t-rosa: var(--t-rosa-viejo);
+
+  /* sombra de la tarjeta impresa: papel apoyado sobre el lino, suave y apenas hacia abajo */
+  --t-sombra-tarjeta: 0 1px 2px color-mix(in srgb, var(--t-texto-marron) 14%, transparent), 0 10px 22px -10px color-mix(in srgb, var(--t-texto-marron) 38%, transparent);
+  --t-sombra-suave: 0 1px 2px color-mix(in srgb, var(--t-texto-marron) 10%, transparent), 0 6px 14px -8px color-mix(in srgb, var(--t-texto-marron) 26%, transparent);
+  --t-sombra-recorte: drop-shadow(0 1px 1px color-mix(in srgb, var(--t-texto-marron) 12%, transparent)) drop-shadow(0 5px 7px color-mix(in srgb, var(--t-texto-marron) 16%, transparent));
+  --t-sombra-letra: 0 1px 3px color-mix(in srgb, var(--t-texto-marron) 35%, transparent); /* la letra blanca sobre la foto: apenas, para que se lea */
+  --t-sombra-objeto: var(--t-sombra-suave);
+
+  /* radios: la tarjeta y las fotos son rectas (la tarjeta, con una esquina apenas redondeada) */
+  --t-radio: 4px;
+  --t-radio-boton: 999px;
+
+  /* nombres que usan el contenedor y la capa de la portada */
+  --t-fondo: var(--t-fondo-pagina);
+  --t-fondo-2: var(--t-blanco);
+
+  /* Yellowtail: las letras grandes y el nombre. Dancing Script 500/600: frases ("Te esperamos para festejar").
+     Lora 400/500/600 (números lining): textos, el número del día y las mayúsculas espaciadas. */
+  --t-fuente-titulo: "Yellowtail", "Segoe Script", cursive;
+  --t-fuente-nombres: var(--t-fuente-titulo);
+  --t-fuente-letras: var(--t-fuente-titulo);
+  --t-fuente-frase: "Dancing Script", "Segoe Script", cursive;
+  --t-fuente-serif: "Lora", Georgia, serif;
+  --t-fuente-numero: var(--t-fuente-serif);
+  --t-fuente-texto: var(--t-fuente-serif);
+
+  font-family: var(--t-fuente-texto);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  color: var(--t-texto-marron);
+}
+
+/* fondo de la invitación: el gris lino (con el lino repetible cuando exista assets/fondo-lino.webp, ver assets/README.md) */
+[data-tema="fotos-letras"] .invitacion {
+  background-color: var(--t-fondo-pagina);
+  background-image: url("./assets/fondo-lino.webp");
+  background-repeat: repeat;
+  overflow-x: clip;
+}
+
+/* ---- Panel de los anfitriones (src/panel/README.md): fondo gris lino, encabezado blanco con la flor y botones bordó ---- */
+[data-tema="fotos-letras"] {
+  --panel-fondo: var(--t-fondo-pagina);
+  --panel-fondo-imagen: url("./assets/fondo-lino.webp");
+  --panel-fondo-tamano: auto;
+  --panel-superficie: var(--t-blanco);
+  --panel-borde: color-mix(in srgb, var(--t-sobre) 55%, var(--t-blanco));
+  --panel-borde-fuerte: var(--t-rosa-texto);
+  --panel-texto: var(--t-texto-marron);
+  --panel-texto-suave: var(--t-texto-marron);
+  --panel-acento: var(--t-bordo);
+  --panel-acento-texto: var(--t-blanco);
+  --panel-tabla-encabezado: color-mix(in srgb, var(--t-sobre) 35%, var(--t-blanco));
+  --panel-aviso-fondo: color-mix(in srgb, var(--t-crema) 55%, var(--t-blanco));
+  --panel-aviso-borde: var(--t-crema);
+  --panel-aviso-texto: var(--t-texto-marron);
+  /* estados */
+  --panel-ok: #dfe8d3;
+  --panel-ok-texto: #34461f;
+  --panel-pendiente: #f3e5bd;
+  --panel-pendiente-texto: #5c4310;
+  --panel-no: #f4d6d6;
+  --panel-no-texto: #7a2430;
+  --panel-encabezado-fondo: var(--t-blanco);
+  --panel-encabezado-texto: var(--t-texto-marron);
+  --panel-encabezado-texto-suave: var(--t-texto-marron);
+  --panel-encabezado-relleno: 16px 20px;
+  --panel-fuente-titulo: var(--t-fuente-titulo);
+  --panel-fuente-texto: var(--t-fuente-texto);
+  --panel-radio: 6px;
+  --panel-radio-boton: 999px;
+  --panel-radio-campo: 6px;
+  --panel-sombra: var(--t-sombra-tarjeta);
+}
+.panel[data-tema="fotos-letras"] h1 {
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--t-rosa-viejo);
+}

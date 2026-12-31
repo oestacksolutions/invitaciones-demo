@@ -39,6 +39,9 @@
   --t-radio-boton: 999px;
 
   /* nombres que usan el contenedor y la capa de la portada */
+  --t-error: #9b2c2c; /* errores del formulario */
+  --t-qr-fondo: var(--t-blanco); /* el código QR del álbum: tinta marrón oscuro sobre blanco */
+  --t-qr-tinta: var(--t-marron-oscuro);
   --t-fondo: var(--t-fondo-pagina);
   --t-fondo-2: var(--t-blanco);
 

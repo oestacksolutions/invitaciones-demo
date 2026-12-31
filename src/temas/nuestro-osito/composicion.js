@@ -150,10 +150,62 @@ export const APERTURA_OSITO = {
   salto: 350, // tras saltear, ms hasta quitar la portada
 }
 export const pasoLetras = (n) => Math.min(320, 900 / Math.max(n - 1, 1)) // separación entre letras al llenarse
-// Pro "La caja del osito": la caja cerrada (assets/caja-cerrada.webp, chata, con moño marrón) sobre el papel blanco; la etiqueta
-// (assets/etiqueta.webp, vertical, con piolín) cuelga del moño y lleva el nombre del invitado escrito a mano en Alex Brush (texto de
-// HTML, nunca en la imagen). Al abrir, la caja abierta (assets/caja.webp) deja salir al osito con el globo.
-export const CAJA = { ancho: 82, centroY: 52, etiqueta: { ancho: 22, x: 62, y: 44, rotar: 8 } }
+// Pro "La caja del osito" (PortadaPremium.jsx con funciones.invitadoPersonal, ~5,5 s): la caja cerrada son DOS partes que se superponen en una caja
+// de proporción 657 : 479 (la de caja-cerrada.webp): `base` (la bandeja, abierta, vista desde arriba) y, encima, la `tapa` con el moño. De
+// la cinta cuelga la etiqueta (assets/etiqueta.webp, vertical, con piolín) con "Para {nombre}" escrito en HTML (Alex Brush; nunca en la imagen).
+// Medidas en % del ancho (left, width) y del alto (top) de esa caja.
+export const CAJA = {
+  proporcion: 657 / 479, // ancho / alto de la caja
+  ancho: { pct: 84, maxPx: 420 }, // ancho de la caja: 84 % del ancho de la portada, hasta 420 px
+  centroY: 55, // cqh: centro vertical de la caja
+  base: { left: 1.98, top: 12.73, width: 96.04 },
+  tapa: { left: 1.22, top: 1.67, width: 97.72 },
+  lazo: { x: 50, y: 33 }, // % de la caja: el moño, de donde cuelga la etiqueta
+  etiqueta: { ancho: 30, rotar: -6, nudo: { x: 0.6, y: 0.09 } }, // ancho en % de la caja; `nudo` = el piolín arriba, en fracción de la etiqueta
+  // el texto va en la parte clara del cartón (fracciones de la etiqueta): la etiqueta mide 379 × 964
+  texto: { left: 0.14, ancho: 0.72, top: 0.4, alto: 0.46 },
+  piso: { x: 50, y: 52 }, // % de la caja: el centro de la bandeja (de donde sube el globo)
+  borde: 90, // % del alto de la base: el borde delantero de la bandeja (donde apoya el osito que asoma)
+}
+// La etiqueta con el nombre: font-size (en % del ancho de la etiqueta) para que "Para" y el nombre entren en el cartón. Parte el nombre en
+// renglones por palabras y toma el mayor tamaño (hasta `maximo`) con el que ningún renglón se pasa del ancho del texto y todo entra en alto.
+export const tamNombreEtiqueta = (nombre, { maximo = 24, minimo = 10, emPorLetra = 0.36 } = {}) => {
+  const palabras = String(nombre).trim().split(/\s+/).filter(Boolean)
+  const anchoTexto = CAJA.texto.ancho * 100 // % del ancho de la etiqueta
+  const altoTexto = CAJA.texto.alto * 100 * (964 / 379) // % del ancho de la etiqueta
+  for (let tam = maximo; tam > minimo; tam -= 0.5) {
+    let renglones = 1
+    let largo = 0
+    let entra = true
+    for (const p of palabras) {
+      const w = p.length * emPorLetra * tam
+      if (w > anchoTexto) {
+        entra = false
+        break
+      }
+      if (largo && largo + emPorLetra * tam + w > anchoTexto) {
+        renglones += 1
+        largo = w
+      } else largo += (largo ? emPorLetra * tam : 0) + w
+    }
+    // el "Para" de arriba ocupa un renglón más, un poco más chico
+    if (entra && (renglones + 0.8) * tam * 1.1 <= altoTexto) return tam
+  }
+  return minimo
+}
+// Portada Pro: el osito empieza más arriba (sale de la caja) y la secuencia de Premium arranca `desfase` ms después del toque.
+export const OSITO_PORTADA_PRO = { ...OSITO_PORTADA, centroY: 40 }
+export const APERTURA_CAJA = {
+  tiembla: [0, 700], // la caja tiembla dos veces
+  etiqueta: [500, 1000], // la etiqueta cae con un fundido
+  tapa: [700, 1450], // la tapa salta, gira un poco y sale de cuadro
+  globo: [1000, 1800], // el globo sube flotando desde adentro, con su hilo
+  asoma: [1250, 2300], // el osito aparece por el borde de la bandeja (1250-1650), espía y sale de un salto (2000-2300)
+  osito: [2100, 2400], // el osito entero aparece donde cae el salto y toma el hilo (el extremo del hilo pasa de la caja a su patita)
+  cajaSale: 900, // la caja se desvanece (después del desfase, mientras las hojas se funden)
+  desfase: 1800, // la secuencia de Premium (APERTURA_OSITO) arranca así de tarde
+  total: 5500,
+}
 
 // Tamaño real en px de cada recorte (ancho, alto), medido de los archivos de assets/.
 // Cada "-sombra.webp" mide el recorte más MARGEN_SOMBRA px por lado.
@@ -161,8 +213,8 @@ export const DIMENSIONES = {
   osito: [512, 653],
   ositoAsoma: [492, 407],
   ositoSentado: [493, 646],
-  caja: [606, 505],
-  cajaCerrada: [657, 479],
+  cajaBase: [631, 411],
+  cajaTapa: [642, 415],
   etiqueta: [379, 964],
 }
 export const MARGEN_SOMBRA = { default: 40 }
@@ -223,4 +275,4 @@ export const ORDEN = {
 // Tiempos en milisegundos desde el toque (valores de partida)
 export const APERTURA_SIMPLE = { fundido: 600 } // Estándar (y Premium/Pro con prefers-reduced-motion)
 export const APERTURA_PREMIUM = { total: APERTURA_OSITO.total } // "El osito infla el globo" (ver APERTURA_OSITO)
-export const APERTURA_PRO = { total: 4400, previa: 800 } // "La caja del osito": la caja se abre (previa) y sigue la de Premium
+export const APERTURA_PRO = { total: APERTURA_CAJA.total } // "La caja del osito" (ver APERTURA_CAJA)

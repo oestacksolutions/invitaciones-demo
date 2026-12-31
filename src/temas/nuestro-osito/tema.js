@@ -19,7 +19,7 @@ const musica = Object.values(audios)[0] ?? null
 
 // Recortes con alpha (cada uno con su "-sombra"): el osito con el brazo en alto, el osito que se asoma, el sentado, la caja abierta, la
 // tapa con moño y la etiqueta. Los fondos de hojas (vertical y ancho) y el papel blanco (mosaico repetible) no llevan sombra.
-const RECORTES = ['osito', 'ositoAsoma', 'ositoSentado', 'caja', 'cajaCerrada', 'etiqueta']
+const RECORTES = ['osito', 'ositoAsoma', 'ositoSentado', 'cajaBase', 'cajaTapa', 'etiqueta']
 const IMAGENES = [
   ...RECORTES,
   ...RECORTES.map((n) => `${n}Sombra`),
@@ -133,7 +133,7 @@ const tema = {
   Extras,
   // Panel de los anfitriones (src/panel/README.md): el osito que se asoma, chico, en el encabezado
   panel: { adorno: buscar('osito-asoma'), adornoPos: 'encabezado' },
-  // Estándar: sus cinco secciones; Premium suma cuenta regresiva, programa e historia; las de Pro apuntan a Pendiente.jsx hasta que se construyan (cada una tendrá su propio archivo)
+  // Estándar: sus cinco secciones; Premium suma cuenta regresiva, programa e historia; Pro suma para los papás (hospedaje), mesa y álbum
   secciones: {
     bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
     lugar: lazy(() => import('./secciones/Lugar.jsx')),
@@ -143,9 +143,9 @@ const tema = {
     cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),
     programa: lazy(() => import('./secciones/Programa.jsx')),
     historia: lazy(() => import('./secciones/Historia.jsx')),
-    hospedaje: lazy(() => import('./secciones/Pendiente.jsx')),
-    mesa: lazy(() => import('./secciones/Pendiente.jsx')),
-    album: lazy(() => import('./secciones/Pendiente.jsx')),
+    hospedaje: lazy(() => import('./secciones/Hospedaje.jsx')),
+    mesa: lazy(() => import('./secciones/Mesa.jsx')),
+    album: lazy(() => import('./secciones/Album.jsx')),
   },
   assets: {
     ...Object.fromEntries(IMAGENES.map((n) => [n, buscar(ARCHIVO(n))])),
@@ -161,6 +161,7 @@ const tema = {
     abrirEtiqueta: 'Abrir la invitación de {nombres}',
     tocar: 'Tocá para abrir',
     tocarInflar: 'Tocá para inflar el globo', // portada Premium
+    tocarAbrirRegalo: 'Tocá para abrir tu regalo', // portada Pro
     // la tarjeta (portada y tapa)
     tituloTarjeta: 'Nuestro osito cumple', // arriba de la tarjeta, en cursiva marrón (editable)
     esperamos: 'Te esperamos para festejar', // "TE ESPERAMOS PARA FESTEJAR", arriba del bloque de la fecha (mayúsculas por CSS)
@@ -261,6 +262,8 @@ const tema = {
     albumTexto: 'Escaneá el código y subí tus fotos de la fiesta.',
     verFotos: 'Ver fotos',
     subirFotos: 'Subir fotos',
+    invitacionPara: 'Invitación para {nombre}',
+    mesaRotulo: 'mesa',
     // barra de navegación fija (composicion.js, BARRA_NAV)
     navInicio: 'Inicio',
     navFiesta: 'Fiesta',

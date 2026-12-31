@@ -1,1 +1,116 @@
-/* Estilos de las secciones que suma el plan Pro de "Nuestro osito": pendiente. */
+/* Plan Pro de "Nuestro osito": invitado personal (tapa y pases), formulario de confirmación, alcancía con montos en globitos, para los papás,
+   mesa, álbum y los efectos de Pro. (La portada "La caja del osito" está en ../PortadaCaja.css.) Todo scoped en [data-tema="nuestro-osito"]
+   y con variables de tema.css. Las animaciones solo existen con .os-anima y sin prefers-reduced-motion (useAparecer no marca nada con
+   movimiento reducido: todo queda visible y quieto). */
+
+/* ---- Invitado personal ---- */
+[data-tema="nuestro-osito"] .os-tapa__para { margin: 12px 0 0; font-family: var(--t-fuente-titulo); font-size: 30px; line-height: 1.2; text-align: center; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-pases { width: 100%; max-width: 420px; margin: 14px 0 6px; padding: 8px 0; }
+[data-tema="nuestro-osito"] .os-pases .os-pases__numero { font-family: var(--t-fuente-numero); font-size: 56px; font-weight: 600; letter-spacing: 0; line-height: 1; text-transform: none; font-variant-numeric: lining-nums; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-pases__detalle { max-width: 11em; font-size: 17px; line-height: 1.35; }
+
+/* ---- Formulario de confirmación ---- */
+[data-tema="nuestro-osito"] .os-rsvp { box-sizing: border-box; width: 100%; max-width: 380px; margin: 6px auto 0; }
+[data-tema="nuestro-osito"] .os-rsvp .os-texto { margin-right: auto; margin-left: auto; }
+[data-tema="nuestro-osito"] .os-rsvp .os-nota { margin: 0 0 6px; }
+[data-tema="nuestro-osito"] .os-form { display: flex; flex-direction: column; gap: 16px; margin: 14px 0 0; text-align: left; }
+[data-tema="nuestro-osito"] .os-campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+[data-tema="nuestro-osito"] .os-campo > label,
+[data-tema="nuestro-osito"] .os-campo > legend,
+[data-tema="nuestro-osito"] .os-opciones > legend { padding: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; line-height: 1.3; text-transform: uppercase; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-inp { box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 12px; border: 1.5px solid var(--t-camel); border-radius: 6px; background: var(--t-blanco); color: var(--t-marron); font: 400 16px/1.4 var(--t-fuente-texto); }
+[data-tema="nuestro-osito"] textarea.os-inp { resize: vertical; }
+[data-tema="nuestro-osito"] .os-inp::placeholder { color: var(--t-marron); opacity: 0.85; }
+[data-tema="nuestro-osito"] .os-inp[readonly] { background: color-mix(in srgb, var(--t-crema) 60%, var(--t-blanco)); }
+[data-tema="nuestro-osito"] .os-inp:focus-visible,
+[data-tema="nuestro-osito"] .os-opcion:has(input:focus-visible) { outline: 2px solid var(--t-marron-oscuro); outline-offset: 2px; }
+[data-tema="nuestro-osito"] .os-inp[aria-invalid="true"] { border-color: var(--t-error); border-width: 2.5px; }
+[data-tema="nuestro-osito"] .os-error { margin: 0; font-size: 14px; line-height: 1.4; color: var(--t-error); }
+[data-tema="nuestro-osito"] .os-ayuda { margin: 0; font-size: 13px; line-height: 1.4; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-opciones { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+[data-tema="nuestro-osito"] .os-opcion { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 8px 14px; border: 1.5px solid var(--t-camel); border-radius: 6px; background: var(--t-blanco); font-size: 16px; color: var(--t-marron); cursor: pointer; }
+[data-tema="nuestro-osito"] .os-opcion input { width: 20px; height: 20px; margin: 0; accent-color: var(--t-marron-oscuro); }
+[data-tema="nuestro-osito"] .os-opcion:has(input:checked) { background: color-mix(in srgb, var(--t-crema) 60%, var(--t-blanco)); }
+[data-tema="nuestro-osito"] .os-form .os-boton { align-self: stretch; margin-top: 6px; }
+[data-tema="nuestro-osito"] .os-rsvp--resumen { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+[data-tema="nuestro-osito"] .os-rsvp__gracias { margin: 4px 0 0; font-family: var(--t-fuente-titulo); font-size: 46px; line-height: 1.1; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-rsvp--resumen .os-boton { margin-top: 10px; }
+
+/* ---- Alcancía: los montos sugeridos son globitos beige con su nudo ---- */
+[data-tema="nuestro-osito"] .os-alcancia { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 360px; margin-top: 40px; }
+[data-tema="nuestro-osito"] .os-alcancia .os-subtitulo { margin-top: 4px; }
+[data-tema="nuestro-osito"] .os-alcancia .os-campo { width: 100%; margin-bottom: 12px; text-align: left; }
+[data-tema="nuestro-osito"] .os-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 12px; margin-bottom: 18px; }
+[data-tema="nuestro-osito"] .os-chip { position: relative; box-sizing: border-box; min-width: 92px; min-height: 64px; padding: 6px 14px; border: 1.5px solid var(--t-camel); border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%; background: var(--t-globo-cuenta); color: var(--t-marron-oscuro); font: 600 16px/1 var(--t-fuente-texto); cursor: pointer; }
+/* el nudo, abajo del globito */
+[data-tema="nuestro-osito"] .os-chip::after { content: ""; position: absolute; left: 50%; top: 100%; width: 9px; height: 7px; translate: -50% -1px; background: var(--t-camel); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+[data-tema="nuestro-osito"] .os-chip[aria-pressed="true"] { border-color: var(--t-marron-oscuro); background: var(--t-marron-oscuro); color: var(--t-blanco); }
+[data-tema="nuestro-osito"] .os-chip[aria-pressed="true"]::after { background: var(--t-marron-oscuro); }
+[data-tema="nuestro-osito"] .os-chip:focus-visible { outline: 2px solid var(--t-marron-oscuro); outline-offset: 5px; }
+
+/* ---- Íconos de línea fina de Pro ---- */
+[data-tema="nuestro-osito"] .os-pro-icono { display: block; width: 44px; margin: 0 auto 8px; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-pro-icono--lado { margin: 0; flex: none; }
+[data-tema="nuestro-osito"] .os-icono--pro { width: 44px; height: 44px; }
+
+/* ---- Para los papás ---- */
+[data-tema="nuestro-osito"] .os-papas { margin: 6px 0 4px; padding: 0; list-style: none; }
+[data-tema="nuestro-osito"] .os-papas .os-fila { align-items: start; padding: 16px 0; }
+[data-tema="nuestro-osito"] .os-papas .os-papas__icono { display: flex; justify-content: flex-end; padding-right: 18px; }
+[data-tema="nuestro-osito"] .os-papas .os-pro-icono { margin: 0; }
+[data-tema="nuestro-osito"] .os-papas__nombre { margin: 0 0 2px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; line-height: 1.35; text-transform: uppercase; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-papas__distancia { margin: 0 0 4px; font-size: 13px; font-style: italic; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-papas__texto { margin: 0 0 10px; font-size: 16px; line-height: 1.45; color: var(--t-marron); }
+
+/* ---- Tu mesa ---- */
+[data-tema="nuestro-osito"] .os-mesa__form { width: 100%; max-width: 320px; margin: 8px auto 0; text-align: left; }
+[data-tema="nuestro-osito"] .os-mesa__resultado { display: flex; flex-direction: column; align-items: center; min-height: 24px; margin-top: 16px; }
+[data-tema="nuestro-osito"] .os-mesa__numero { display: flex; align-items: center; gap: 18px; }
+[data-tema="nuestro-osito"] .os-mesa__n { font-family: var(--t-fuente-numero); font-size: 80px; font-weight: 600; line-height: 1; font-variant-numeric: lining-nums; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-mesa__linea { width: 1px; height: 64px; background: var(--t-camel); transform-origin: 50% 0; }
+[data-tema="nuestro-osito"] .os-mesa__rotulo { font-size: 15px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-mesa__nombre { margin: 0; font-family: var(--t-fuente-titulo); font-size: 40px; line-height: 1.15; color: var(--t-marron); }
+
+/* ---- Las fotos del cumple ---- */
+[data-tema="nuestro-osito"] .os-album__escena { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin: 6px 0 12px; }
+[data-tema="nuestro-osito"] .os-album__escena .os-mini { margin: 0; }
+[data-tema="nuestro-osito"] .os-qr-tarjeta { box-sizing: border-box; display: block; width: clamp(150px, 46cqw, 180px); padding: 12px; border-radius: 3px; background: var(--t-blanco); box-shadow: var(--t-sombra-tarjeta); }
+[data-tema="nuestro-osito"] .os-qr__codigo { display: block; width: 100%; height: auto; }
+[data-tema="nuestro-osito"] .os-qr__fondo { fill: var(--t-qr-fondo); }
+[data-tema="nuestro-osito"] .os-qr__tinta { fill: var(--t-qr-tinta); }
+[data-tema="nuestro-osito"] .os-album__enlace { margin: 4px 0 14px; padding: 8px 4px; font-size: 14px; color: var(--t-marron-oscuro); text-decoration: underline; text-underline-offset: 3px; }
+[data-tema="nuestro-osito"] .os-album__fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; margin: 14px 0 0; padding: 0; list-style: none; }
+[data-tema="nuestro-osito"] .os-album__fotos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+[data-tema="nuestro-osito"] .os-album .os-botones { margin-top: 2px; }
+
+/* ---- Ventana de la demo (pago simulado, fotos del álbum) ---- */
+[data-tema="nuestro-osito"] .os-dialogo { box-sizing: border-box; width: min(92vw, 400px); max-height: 90dvh; margin: auto; padding: 22px 20px; overflow: auto; border: 0; border-radius: 6px; background: var(--t-blanco); color: var(--t-marron); font-family: var(--t-fuente-texto); text-align: center; }
+[data-tema="nuestro-osito"] .os-dialogo::backdrop { background: color-mix(in srgb, var(--t-marron-oscuro) 70%, transparent); }
+[data-tema="nuestro-osito"] .os-dialogo__titulo { margin: 0 0 10px; font-family: var(--t-fuente-titulo); font-size: 40px; font-weight: 400; line-height: 1.1; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-dialogo .os-botones { margin-top: 14px; }
+
+/* ================= Efectos de Pro: solo con .os-anima ================= */
+/* los íconos finos se dibujan al entrar (funciones.iconosAnimados) y después laten muy suave */
+[data-tema="nuestro-osito"] .os-anima .os-pro-icono .os-traza { stroke-dasharray: 1; stroke-dashoffset: 0; }
+[data-tema="nuestro-osito"] .os-anima .os-pro-icono[data-aparece="oculto"] .os-traza { stroke-dashoffset: 1; }
+[data-tema="nuestro-osito"] .os-anima .os-pro-icono[data-aparece="visto"] .os-traza { transition: stroke-dashoffset 1100ms ease-in-out calc(var(--aparece-retraso, 0ms) + 150ms); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-tema="nuestro-osito"] .os-anima .os-latido[data-aparece="visto"] .os-icono { animation: os-latido 3600ms ease-in-out 2400ms infinite; }
+  /* el número de la mesa entra con pop cada vez que cambia */
+  [data-tema="nuestro-osito"] .os-anima .os-mesa__numero .os-mesa__n { animation: os-pop 800ms cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  [data-tema="nuestro-osito"] .os-anima .os-mesa__numero .os-mesa__linea { animation: os-linea-sec 700ms ease-out 250ms both; }
+}
+@keyframes os-latido { 50% { scale: 1.08; } }
+@keyframes os-pop { from { opacity: 0; scale: 0.3; } to { opacity: 1; scale: 1; } }
+@keyframes os-linea-sec { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* los pases: el número entra con pop */
+[data-tema="nuestro-osito"] .os-anima .os-pases[data-aparece="oculto"] .os-pases__numero { opacity: 0; scale: 0.3; }
+[data-tema="nuestro-osito"] .os-anima .os-pases[data-aparece="visto"] .os-pases__numero { animation: os-pop 800ms cubic-bezier(0.3, 1.5, 0.5, 1) 350ms both; }
+
+/* la mini tarjeta del QR entra como apoyándose: un leve giro que se corrige */
+[data-tema="nuestro-osito"] .os-anima .os-qr-tarjeta[data-aparece="oculto"] { opacity: 0; translate: 0 -16px; rotate: -6deg; }
+[data-tema="nuestro-osito"] .os-anima .os-qr-tarjeta[data-aparece="visto"] { transition: opacity 500ms ease var(--aparece-retraso, 0ms), translate 900ms cubic-bezier(0.2, 1.25, 0.4, 1) var(--aparece-retraso, 0ms), rotate 900ms cubic-bezier(0.2, 1.25, 0.4, 1) var(--aparece-retraso, 0ms); }
+
+/* botones de dos líneas en pantallas angostas */
+[data-tema="nuestro-osito"] .os-alcancia .os-boton { padding-top: 12px; padding-bottom: 12px; line-height: 1.35; text-align: center; }

@@ -1,5 +1,5 @@
 /* Portada Premium, "El osito infla el globo" (PortadaPremium.jsx). Sin clase: la escena inicial. .os-p--anima: la animación (~4 s, los números de
-   composicion.js, APERTURA_OSITO). .os-p--final: el estado final, idéntico a la tapa (Bienvenida.jsx). Solo transform, opacity, clip-path,
+   composicion.js, APERTURA_OSITO; con la caja del Pro se corren --os-d ms). .os-p--final: el estado final, idéntico a la tapa (Bienvenida.jsx). Solo transform, opacity, clip-path,
    mask y filter. Los tiempos van en ms desde el primer toque.
      0-850 el globo se infla · 700-1500 sube · 900-1900 las hojas se funden a blanco · 1300-2000 el papel · 1400 los contornos
      1700+ las letras se llenan (cada 600 ms, escalonadas) · 1500-2800 el título · 1700-2700 el osito · 2500+ los datos */
@@ -95,7 +95,7 @@
 
 /* ================= La animación ================= */
 [data-tema="nuestro-osito"] .os-p--anima .os-p-tocar { animation: os-p-sale 300ms ease forwards; }
-[data-tema="nuestro-osito"] .os-p--anima .os-p-fondo { animation: os-p-sale 1000ms ease-in-out 900ms forwards; }
+[data-tema="nuestro-osito"] .os-p--anima .os-p-fondo { animation: os-p-sale 1000ms ease-in-out calc(900ms + var(--os-d, 0ms)) forwards; }
 /* globo: se infla con rebote, desde el nudo hacia arriba */
 [data-tema="nuestro-osito"] .os-p--anima .os-p-globo__cuerpo { animation: os-p-infla 850ms cubic-bezier(0.25, 0.9, 0.3, 1) both; }
 [data-tema="nuestro-osito"] .os-p--anima .os-p-globo__arrugado { animation: os-p-sale 350ms ease forwards; }
@@ -103,18 +103,18 @@
 [data-tema="nuestro-osito"] .os-p--anima .os-p-globo__foto { animation: os-p-entra 500ms ease 350ms forwards; }
 [data-tema="nuestro-osito"] .os-p--anima .os-p-globo__nudo { animation: os-p-entra 200ms ease 250ms forwards; }
 /* globo: sube a su lugar (el hilo lo sigue) */
-[data-tema="nuestro-osito"] .os-p--anima .os-p-globo { animation: os-p-sube 800ms cubic-bezier(0.45, 0, 0.25, 1) 700ms both; }
+[data-tema="nuestro-osito"] .os-p--anima .os-p-globo { animation: os-p-sube 800ms cubic-bezier(0.45, 0, 0.25, 1) calc(700ms + var(--os-d, 0ms)) both; }
 /* papel, contornos, letras, título, osito y datos */
-[data-tema="nuestro-osito"] .os-p--anima .os-tarjeta--portada::before { animation: os-p-entra 700ms ease 1300ms forwards; }
+[data-tema="nuestro-osito"] .os-p--anima .os-tarjeta--portada::before { animation: os-p-entra 700ms ease calc(1300ms + var(--os-d, 0ms)) forwards; }
 [data-tema="nuestro-osito"] .os-p--anima .os-contorno {
   animation:
-    os-p-entra 300ms ease 1400ms forwards,
-    os-p-sale 1ms linear calc(1700ms + var(--i) * var(--os-paso) + 600ms) forwards;
+    os-p-entra 300ms ease calc(1400ms + var(--os-d, 0ms)) forwards,
+    os-p-sale 1ms linear calc(1700ms + var(--i) * var(--os-paso) + 600ms + var(--os-d, 0ms)) forwards;
 }
-[data-tema="nuestro-osito"] .os-p--anima .os-llena { animation: os-p-llena 600ms ease-in-out calc(1700ms + var(--i) * var(--os-paso)) forwards; }
-[data-tema="nuestro-osito"] .os-p--anima .os-titulo { animation: os-p-escribe 1300ms cubic-bezier(0.4, 0, 0.6, 1) 1500ms forwards; }
-[data-tema="nuestro-osito"] .os-p--anima .os-p-osito { animation: os-p-osito 1000ms cubic-bezier(0.45, 0, 0.25, 1) 1700ms both; }
-[data-tema="nuestro-osito"] .os-p--anima .os-datos > * { animation: os-p-dato 600ms ease-out calc(2500ms + var(--k, 0) * 140ms) forwards; }
+[data-tema="nuestro-osito"] .os-p--anima .os-llena { animation: os-p-llena 600ms ease-in-out calc(1700ms + var(--i) * var(--os-paso) + var(--os-d, 0ms)) forwards; }
+[data-tema="nuestro-osito"] .os-p--anima .os-titulo { animation: os-p-escribe 1300ms cubic-bezier(0.4, 0, 0.6, 1) calc(1500ms + var(--os-d, 0ms)) forwards; }
+[data-tema="nuestro-osito"] .os-p--anima .os-p-osito { animation: os-p-osito 1000ms cubic-bezier(0.45, 0, 0.25, 1) calc(1700ms + var(--os-d, 0ms)) both; }
+[data-tema="nuestro-osito"] .os-p--anima .os-datos > * { animation: os-p-dato 600ms ease-out calc(2500ms + var(--k, 0) * 140ms + var(--os-d, 0ms)) forwards; }
 [data-tema="nuestro-osito"] .os-datos > :nth-child(2) { --k: 1; }
 [data-tema="nuestro-osito"] .os-datos > :nth-child(3) { --k: 2; }
 [data-tema="nuestro-osito"] .os-datos > :nth-child(4) { --k: 3; }

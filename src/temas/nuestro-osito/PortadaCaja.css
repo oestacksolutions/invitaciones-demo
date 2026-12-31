@@ -1,0 +1,114 @@
+/* Portada Pro, "La caja del osito" (PortadaPremium.jsx con .os-p--caja). Reutiliza la secuencia de PortadaPremium.css, corrida --os-d ms. La
+   escena de la caja (.os-p-escena) y los tiempos (ms desde el toque) salen de composicion.js (CAJA, APERTURA_CAJA):
+     0-700 la caja tiembla (dos veces) · 500-1000 la etiqueta cae · 700-1450 la tapa salta y sale de cuadro · 1000-1800 el globo sube flotando
+     1250-2300 el osito se asoma, espía y sale de un salto · 2100-2400 el osito entero toma el hilo · desde 1800 sigue la de Premium
+     la caja se desvanece a los 2700-3500. Solo transform, opacity, clip-path y mask. */
+[data-tema="nuestro-osito"] .os-p-escena {
+  --box-top: calc(var(--box-y) - var(--cw) * 0.3645); /* alto de la caja = ancho × 479 / 657 */
+  position: absolute;
+  left: calc(50% - var(--cw) / 2);
+  top: var(--box-top);
+  z-index: 2;
+  display: block;
+  width: var(--cw);
+  aspect-ratio: 657 / 479;
+}
+[data-tema="nuestro-osito"] .os-p-caja3d { position: absolute; inset: 0; display: block; }
+[data-tema="nuestro-osito"] .os-p-caja3d > * { position: absolute; display: block; }
+[data-tema="nuestro-osito"] .os-p-base { left: 1.98%; top: 12.73%; width: 96.04%; }
+[data-tema="nuestro-osito"] .os-p-tapa { left: 1.22%; top: 1.67%; width: 97.72%; z-index: 2; }
+/* el centro de la bandeja: donde nace el hilo (y de donde sube el globo) */
+[data-tema="nuestro-osito"] .os-p-ancla { left: 50%; top: 52%; width: 0; height: 0; }
+
+/* el osito que se asoma: apoya las patitas en el borde delantero de la bandeja (86,5 % del alto de la caja) */
+[data-tema="nuestro-osito"] .os-p-asoma { left: 25%; top: 29.8%; width: 50%; z-index: 1; opacity: 0; }
+
+/* la etiqueta, colgada del moño: el piolín arriba queda en el moño (nudo = 0,6 × 0,09 de la etiqueta) y se mece */
+[data-tema="nuestro-osito"] .os-p-etiqueta { left: 32%; top: 23.6%; z-index: 3; width: 30%; rotate: -6deg; transform-origin: 60% 9%; container-type: inline-size; }
+[data-tema="nuestro-osito"] .os-p-etiqueta__mece { position: relative; display: block; transform-origin: 60% 9%; animation: os-pro-mece 3.4s ease-in-out infinite alternate; }
+/* "Para {nombre}": en la parte clara del cartón (CAJA.texto), en marrón oscuro (≥ 4,5:1 sobre el cartón) */
+[data-tema="nuestro-osito"] .os-p-etiqueta__texto { position: absolute; left: 14%; top: 40%; width: 72%; height: 46%; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: var(--t-fuente-titulo); line-height: 1.05; color: var(--t-marron-oscuro); }
+[data-tema="nuestro-osito"] .os-p-etiqueta__para { display: block; font-size: 0.7em; }
+[data-tema="nuestro-osito"] .os-p-etiqueta__nombre { display: block; max-width: 100%; overflow-wrap: anywhere; text-wrap: balance; }
+
+/* ---- estados iniciales (Pro): el globo, el hilo y el osito entero todavía no están ---- */
+[data-tema="nuestro-osito"] .os-p--caja .os-p-globo { opacity: 0; }
+[data-tema="nuestro-osito"] .os-p--caja .os-p-hilo { opacity: 0; }
+[data-tema="nuestro-osito"] .os-p--caja .os-p-osito { opacity: 0; }
+/* el globo ya viene inflado: sin arruga ni rebote */
+[data-tema="nuestro-osito"] .os-p--caja .os-p-globo__cuerpo { transform: none; }
+[data-tema="nuestro-osito"] .os-p--caja .os-p-globo__arrugado { display: none; }
+[data-tema="nuestro-osito"] .os-p--caja .os-p-globo__lleno,
+[data-tema="nuestro-osito"] .os-p--caja .os-p-globo__foto,
+[data-tema="nuestro-osito"] .os-p--caja .os-p-globo__nudo { opacity: 1; }
+[data-tema="nuestro-osito"] .os-p--caja .os-p-tocar { letter-spacing: 0.14em; }
+/* dónde está el globo al salir de la bandeja: su nudo en el centro de la bandeja */
+[data-tema="nuestro-osito"] .os-p--caja {
+  --piso-x: 50cqw;
+  --piso-y: calc(var(--box-top, 0px) + var(--cw) * 0.3645);
+  --globo-dx0: calc(var(--piso-x) - var(--L) - var(--os-gx) * var(--W) / 100);
+  --globo-dy0: calc(var(--piso-y) - var(--T) - var(--os-gy) * var(--W) / 100);
+  --box-top: calc(var(--box-y) - var(--cw) * 0.3645);
+}
+
+/* ================= La animación ================= */
+[data-tema="nuestro-osito"] .os-p--caja.os-p--anima .os-p-caja3d { animation: os-pro-tiembla 700ms ease-in-out forwards; }
+[data-tema="nuestro-osito"] .os-p--caja.os-p--anima .os-p-etiqueta { animation: os-pro-cae 500ms ease-in 500ms forwards; }
+[data-tema="nuestro-osito"] .os-p--caja.os-p--anima .os-p-tapa { animation: os-pro-tapa 750ms cubic-bezier(0.3, 0, 0.6, 1) 700ms forwards; }
+[data-tema="nuestro-osito"] .os-p--caja.os-p--anima .os-p-asoma { animation: os-pro-asoma 1050ms linear 1250ms forwards; }
+/* el globo sube flotando de la bandeja y, en cuanto empieza la secuencia de Premium, sube a su lugar */
+[data-tema="nuestro-osito"] .os-p--caja.os-p--anima .os-p-globo {
+  animation:
+    os-pro-flota 800ms cubic-bezier(0.3, 0.7, 0.3, 1) 1000ms forwards,
+    os-p-sube 800ms cubic-bezier(0.45, 0, 0.25, 1) calc(700ms + var(--os-d, 0ms)) forwards;
+}
+[data-tema="nuestro-osito"] .os-p--caja.os-p--anima .os-p-hilo { animation: os-p-entra 400ms ease 1000ms forwards; }
+[data-tema="nuestro-osito"] .os-p--caja.os-p--anima .os-p-osito {
+  animation:
+    os-pro-hop 300ms ease-out 2100ms forwards,
+    os-p-osito 1000ms cubic-bezier(0.45, 0, 0.25, 1) calc(1700ms + var(--os-d, 0ms)) both;
+}
+/* Premium animaba lo que Pro ya trae hecho */
+[data-tema="nuestro-osito"] .os-p--caja.os-p--anima .os-p-globo__cuerpo,
+[data-tema="nuestro-osito"] .os-p--caja.os-p--anima .os-p-globo__arrugado,
+[data-tema="nuestro-osito"] .os-p--caja.os-p--anima .os-p-globo__lleno,
+[data-tema="nuestro-osito"] .os-p--caja.os-p--anima .os-p-globo__foto,
+[data-tema="nuestro-osito"] .os-p--caja.os-p--anima .os-p-globo__nudo { animation: none; }
+/* la caja se desvanece mientras las hojas se funden a blanco */
+[data-tema="nuestro-osito"] .os-p--caja.os-p--anima .os-p-escena { animation: os-p-sale 800ms ease calc(900ms + var(--os-d, 0ms)) forwards; }
+
+@keyframes os-pro-tiembla {
+  0%, 100% { transform: none; }
+  10% { transform: translate(-1.4%, 0) rotate(-1.2deg); }
+  22% { transform: translate(1.4%, 0) rotate(1.2deg); }
+  34% { transform: translate(-0.9%, 0) rotate(-0.8deg); }
+  44% { transform: none; }
+  56% { transform: translate(-1.4%, 0) rotate(-1.2deg); }
+  68% { transform: translate(1.4%, 0) rotate(1.2deg); }
+  80% { transform: translate(-0.9%, 0) rotate(-0.8deg); }
+  90% { transform: none; }
+}
+@keyframes os-pro-cae { to { transform: translateY(46cqh) rotate(12deg); opacity: 0; } }
+@keyframes os-pro-tapa {
+  0% { transform: none; }
+  22% { transform: translateY(-5%) rotate(-2deg); }
+  100% { transform: translate(14cqw, -150cqh) rotate(28deg); }
+}
+@keyframes os-pro-asoma {
+  0% { opacity: 1; transform: translateY(70%); clip-path: inset(0 0 70% 0); animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1); }
+  38% { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
+  67% { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  100% { opacity: 0; transform: translateY(-140%) rotate(-6deg); clip-path: inset(0 0 0 0); }
+}
+@keyframes os-pro-flota {
+  from { opacity: 0; transform: translate(var(--globo-dx0), var(--globo-dy0)) scale(0.4); }
+  to { opacity: 1; transform: translate(var(--globo-dx), var(--globo-dy)) scale(1); }
+}
+@keyframes os-pro-hop { from { opacity: 0; translate: 0 26px; } to { opacity: 1; translate: 0 0; } }
+@keyframes os-pro-mece { from { rotate: -2.6deg; } to { rotate: 2.6deg; } }
+
+/* ================= Estado final: idéntico a la tapa ================= */
+[data-tema="nuestro-osito"] .os-p--caja.os-p--final .os-p-escena { opacity: 0; }
+[data-tema="nuestro-osito"] .os-p--caja.os-p--final .os-p-globo,
+[data-tema="nuestro-osito"] .os-p--caja.os-p--final .os-p-hilo,
+[data-tema="nuestro-osito"] .os-p--caja.os-p--final .os-p-osito { opacity: 1; translate: none; }

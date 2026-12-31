@@ -1,10 +1,11 @@
 import { useCopiar } from '../../../comun/useCopiar.js'
 import { GlobitoChico } from '../Tarjeta.jsx'
 import { IconoNotas } from './Iconos.jsx'
+import RegaloDinero from './RegaloDinero.jsx'
 import Seccion from './Seccion.jsx'
 
 // "Si querés hacerle un regalo": alias y CBU en bloques "dato | detalle" con "COPIAR" (píldora con borde) y "Sus talles" (evento.talles:
-// ropa y calzado). Con funciones.enlaces (Premium y Pro) y evento.playlist, "Las canciones de Benja" con el botón para sumar canciones.
+// ropa y calzado). Pro (funciones.regaloDinero): la alcancía con montos en globitos, antes de los talles. Con funciones.enlaces (Premium y Pro) y evento.playlist, "Las canciones de Benja" con el botón para sumar canciones.
 export default function Regalos({ evento, tema, funciones }) {
   const { aviso, copiar } = useCopiar()
   const { textos } = tema
@@ -40,6 +41,7 @@ export default function Regalos({ evento, tema, funciones }) {
       <span className="os-solo-lector" role="status">
         {aviso && (aviso.ok ? `${aviso.clave} copiado al portapapeles` : 'No se pudo copiar. Copialo a mano.')}
       </span>
+      {funciones?.regaloDinero && <RegaloDinero evento={evento} tema={tema} funciones={funciones} />}
       {talles.length > 0 && (
         <>
           <h3 className="os-subtitulo">{textos.talles}</h3>

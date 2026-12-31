@@ -35,7 +35,7 @@ español "UNO" termina en "o": el globo queda a la derecha, el osito abajo a la 
 | `PortadaSimple.jsx`, `Portada.css` | Estándar "Sobre las hojas": hojas, tarjeta apenas girada, "Tocá para abrir", fundido de 600 ms. |
 | `PortadaPremium.jsx`, `PortadaPremium.css` | Premium "El osito infla el globo" (~4 s; el hilo lo redibuja un rAF). |
 | `Musica.jsx`, `Extras.jsx` | Botón de música (solo si existe `assets/musica.*`). |
-| `secciones/` | `Bienvenida` (tapa + texto), `Lugar`, `Dresscode`, `Regalos`, `Confirmacion` (con el pie), `Seccion`, `Recorte`, `Iconos`, `base.css`. Premium: `CuentaRegresiva`, `Programa`, `Historia`, `premium.css`. Pro: `Pendiente.jsx`, `pro.css`. Prefijo CSS: `os-`. |
+| `secciones/` | `Bienvenida` (tapa + texto), `Lugar`, `Dresscode`, `Regalos`, `Confirmacion` (con el pie), `Seccion`, `Recorte`, `Iconos`, `base.css`. Premium: `CuentaRegresiva`, `Programa`, `Historia`, `premium.css`. Pro: `FormularioRsvp`, `RegaloDinero` (alcancía), `Hospedaje` (para los papás), `Mesa`, `Album`, `Dialogo`, `IconoAnimado`, `pro.css`. Prefijo CSS: `os-`. |
 | `assets/` | Imágenes (ver `assets/README.md`). |
 
 ## Colores y contraste
@@ -56,6 +56,6 @@ Paleta de dress code: beige, camel y crema.
 
 - **Estándar "Sobre las hojas"** (hecha): la escena de la referencia, quieta (hojas blancas, tarjeta apoyada y apenas girada). Pantallas más anchas que 1,15 : 1 usan `fondo-hojas-ancho`.
 - **Premium "El osito infla el globo"** (hecha): el osito asoma por abajo, infla el globo, que sube a su lugar; las letras se llenan con sus fotos.
-- **Pro "La caja del osito"** (pendiente): `caja-cerrada` (chata, con moño marrón) y una etiqueta con el nombre del invitado; la caja se abre (`caja`) y sale el osito con el globo.
+- **Pro "La caja del osito"** (~5,5 s): la caja cerrada (`caja-base` + `caja-tapa`, con sombras) con la etiqueta "Para {invitado}" colgada del moño. Al tocar la caja tiembla, cae la etiqueta, la tapa salta y se va, del interior sube el globo con la foto y se asoma el osito; después sigue la secuencia de Premium (globo a su lugar, letras, título, osito) y la caja se desvanece. Reusa `PortadaPremium.jsx` con `PortadaCaja.css` (`funciones.invitadoPersonal`); con movimiento reducido, la portada simple.
 
 "Mi año en globos" (historia, Premium y Pro): las fotos en globos redondos, con hilos que salen de la mano del osito (`osito`, brazo en alto).

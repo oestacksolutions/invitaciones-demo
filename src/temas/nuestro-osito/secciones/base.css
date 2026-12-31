@@ -1,0 +1,106 @@
+/* Base de "Nuestro osito": todo scoped en [data-tema="nuestro-osito"] y con variables de tema.css.
+   Orden: utilidades y recortes, la tarjeta, tapa y secciones de Estándar, botones y pie. */
+
+[data-tema="nuestro-osito"] .os-solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- Recortes (con su sombra aparte) ---- */
+[data-tema="nuestro-osito"] .os-obj__img { position: relative; display: block; width: 100%; height: auto; }
+[data-tema="nuestro-osito"] .os-obj__img--sola { filter: var(--t-sombra-recorte); }
+[data-tema="nuestro-osito"] .os-obj__sombra { position: absolute; max-width: none; height: auto; pointer-events: none; }
+
+/* ---- La tarjeta (Tarjeta.jsx): papel blanco, ~5:7. Todo en cqw de la propia tarjeta ---- */
+[data-tema="nuestro-osito"] .os-tarjeta {
+  position: relative;
+  container-type: inline-size;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--t-blanco);
+  background-image: url("../assets/papel-blanco.webp");
+  background-size: 256px;
+  color: var(--t-marron);
+  box-shadow: var(--t-sombra-tarjeta);
+  text-align: center;
+}
+[data-tema="nuestro-osito"] .os-titulo { position: absolute; left: 50%; translate: -50% -50%; margin: 0; width: max-content; font-family: var(--t-fuente-titulo); font-size: 10.5cqw; font-weight: 400; line-height: 1.1; white-space: nowrap; color: var(--t-marron); }
+/* la palabra, el globo y el hilo: un SVG del tamaño de la tarjeta */
+[data-tema="nuestro-osito"] .os-palabra { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+[data-tema="nuestro-osito"] .os-letra { font-family: var(--t-fuente-letras); font-weight: 900; }
+[data-tema="nuestro-osito"] .os-ventana { fill: var(--t-fondo-letra); }
+[data-tema="nuestro-osito"] .os-globo { fill: none; stroke: var(--t-borde-globo); }
+[data-tema="nuestro-osito"] .os-nudo { fill: var(--t-borde-globo); }
+[data-tema="nuestro-osito"] .os-hilo { fill: none; stroke: var(--t-borde-globo); stroke-width: 0.55; stroke-linecap: round; }
+/* el osito, espejado: la sombra también se da vuelta */
+[data-tema="nuestro-osito"] .os-osito { position: absolute; display: block; scale: -1 1; }
+
+/* los datos, a la izquierda del osito: un bloque centrado de arriba a abajo */
+[data-tema="nuestro-osito"] .os-datos { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 1.6cqw; box-sizing: border-box; }
+[data-tema="nuestro-osito"] .os-datos > * { display: block; max-width: 100%; }
+[data-tema="nuestro-osito"] .os-esperamos { font-family: var(--t-fuente-serif); font-size: max(12px, var(--tam-esperamos)); font-weight: 600; letter-spacing: 0.12em; line-height: 1.25; text-transform: uppercase; text-wrap: balance; }
+[data-tema="nuestro-osito"] .os-frase { font-family: var(--t-fuente-titulo); font-size: max(24px, var(--tam-frase)); line-height: 1; text-wrap: balance; }
+[data-tema="nuestro-osito"] .os-fecha { font-family: var(--t-fuente-serif); font-size: max(13px, var(--tam-fecha)); font-weight: 600; letter-spacing: 0.04em; line-height: 1.3; text-transform: uppercase; }
+[data-tema="nuestro-osito"] .os-fecha > span { display: block; }
+[data-tema="nuestro-osito"] .os-lugar-tarjeta,
+[data-tema="nuestro-osito"] .os-confirma { display: flex; flex-direction: column; font-size: max(11px, var(--tam-texto)); font-weight: 600; letter-spacing: 0.04em; line-height: 1.5; }
+[data-tema="nuestro-osito"] .os-lugar-tarjeta__nombre { font-weight: 600; }
+[data-tema="nuestro-osito"] .os-confirma { margin-top: 0.4cqw; }
+
+/* ---- Tapa: la tarjeta derecha sobre fondo blanco, con el mismo margen ---- */
+[data-tema="nuestro-osito"] .os-tapa { display: block; box-sizing: border-box; padding: 4cqw 4cqw 2cqw; background: var(--t-blanco); }
+[data-tema="nuestro-osito"] .os-tarjeta--tapa { width: min(100%, 460px); margin: 0 auto; }
+
+/* ---- Secciones: fondo blanco, mucho aire, títulos en Alex Brush marrón, textos en Montserrat marrón ---- */
+[data-tema="nuestro-osito"] .os-s { container-type: inline-size; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; padding: 36px 28px 40px; background: var(--t-blanco); text-align: center; }
+[data-tema="nuestro-osito"] .os-titulo-seccion { margin: 0 0 14px; font-family: var(--t-fuente-titulo); font-size: clamp(38px, 11cqw, 50px); font-weight: 400; line-height: 1.1; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-subtitulo { margin: 26px 0 8px; font-family: var(--t-fuente-titulo); font-size: 34px; font-weight: 400; line-height: 1.1; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-texto { max-width: 30em; margin: 0 0 14px; font-size: 16px; line-height: 1.65; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-firma { margin: 4px 0 0; font-family: var(--t-fuente-titulo); font-size: 30px; line-height: 1.2; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-nota { margin: 8px 0 0; font-size: 14px; color: var(--t-marron); }
+
+/* globito con foto y su hilo (el adorno de la sección) */
+[data-tema="nuestro-osito"] .os-mini { display: flex; flex-direction: column; align-items: center; margin: 0 0 10px; }
+[data-tema="nuestro-osito"] .os-mini__foto { display: block; width: 104px; height: 118px; box-sizing: border-box; border: 2px solid var(--t-borde-globo); border-radius: 50%; object-fit: cover; }
+[data-tema="nuestro-osito"] .os-mini__hilo { display: block; width: 1px; height: 22px; background: var(--t-borde-globo); }
+
+/* bloques "dato | detalle" separados por una línea vertical fina */
+[data-tema="nuestro-osito"] .os-filas { width: 100%; max-width: 420px; margin: 6px 0 22px; }
+[data-tema="nuestro-osito"] .os-fila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; padding: 12px 0; }
+[data-tema="nuestro-osito"] .os-fila__dato { margin: 0; box-sizing: border-box; padding-right: 16px; text-align: right; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-fila__detalle { position: relative; margin: 0; box-sizing: border-box; padding: 2px 0 2px 16px; text-align: left; font-size: 16px; line-height: 1.5; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-fila__detalle::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--t-camel); }
+[data-tema="nuestro-osito"] .os-fila__detalle > span { display: block; }
+[data-tema="nuestro-osito"] .os-valor { display: block; margin-bottom: 8px; word-break: break-all; }
+
+/* círculos de la paleta: el nombre va debajo, en marrón sobre blanco */
+[data-tema="nuestro-osito"] .os-paleta { display: flex; justify-content: center; gap: 28px; margin: 10px 0 0; padding: 0; list-style: none; }
+[data-tema="nuestro-osito"] .os-paleta li { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+[data-tema="nuestro-osito"] .os-circulo { display: block; width: 64px; height: 64px; border-radius: 50%; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t-marron) 22%, transparent); }
+[data-tema="nuestro-osito"] .os-paleta__nombre { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t-marron); }
+
+/* ---- Botones píldora ---- */
+[data-tema="nuestro-osito"] .os-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
+[data-tema="nuestro-osito"] .os-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 0 28px;
+  border: 1.5px solid var(--t-marron-oscuro);
+  border-radius: var(--t-radio-boton);
+  background: var(--t-marron-oscuro);
+  color: var(--t-texto-boton);
+  font: 600 14px/1 var(--t-fuente-texto);
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+[data-tema="nuestro-osito"] .os-boton--borde { background: transparent; color: var(--t-marron-oscuro); }
+[data-tema="nuestro-osito"] .os-boton--chico { min-height: 36px; padding: 0 18px; font-size: 12px; }
+[data-tema="nuestro-osito"] .os-boton:focus-visible { outline: 2px solid var(--t-marron-oscuro); outline-offset: 3px; }
+
+/* ---- Pie: el osito chico y la marca ---- */
+[data-tema="nuestro-osito"] .os-pie { padding-top: 24px; padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+[data-tema="nuestro-osito"] .os-pie__osito { display: block; width: 78px; height: auto; margin-bottom: 14px; }
+[data-tema="nuestro-osito"] .os-pie__marca { margin: 0; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--t-marron); }

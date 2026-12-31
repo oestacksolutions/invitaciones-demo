@@ -13,6 +13,7 @@ import unicornioArcoiris from './unicornio-arcoiris/tema.js'
 import ositoAviador from './osito-aviador/tema.js'
 import rosaAcuarela from './rosa-acuarela/tema.js'
 import fotosLetras from './fotos-letras/tema.js'
+import nuestroOsito from './nuestro-osito/tema.js'
 
 export const categorias = {
   casamiento: 'Casamiento',
@@ -37,6 +38,7 @@ export const temas = {
   'osito-aviador': ositoAviador,
   'rosa-acuarela': rosaAcuarela,
   'fotos-letras': fotosLetras,
+  'nuestro-osito': nuestroOsito,
 }
 
 export const temasDeCategoria = (categoria) =>

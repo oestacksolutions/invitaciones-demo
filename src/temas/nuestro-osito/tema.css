@@ -1,0 +1,105 @@
+[data-tema="nuestro-osito"] {
+  /* fondos: la tarjeta es blanca (papel) y se apoya sobre hojas blancas; la página, alrededor, es un crema muy claro */
+  --t-blanco: #ffffff; /* la tarjeta */
+  --t-papel: #fdfaf5; /* blanco cálido: recuadros y superficies sobre la tarjeta */
+  --t-fondo-pagina: #f1ece4; /* crema claro, detrás de la escena y de las secciones */
+  /* marrón: los títulos y todos los textos. 5,9:1 sobre blanco, 5,6:1 sobre el papel, 5,0:1 sobre el crema y 5,0:1 sobre la página
+     (≥ 4,5:1: sirve para texto chico). Sobre el beige y sobre el fondo de las letras da 3,4:1 y 3,9:1: ahí, solo en tamaño grande */
+  --t-marron: #8a5a33;
+  --t-texto-marron: var(--t-marron);
+  --t-texto: var(--t-marron);
+  --t-texto-suave: var(--t-marron);
+  /* marrón oscuro: texto chico sobre beige y relleno de botones con texto blanco. 7,8:1 sobre blanco, 4,6:1 sobre el beige */
+  --t-marron-oscuro: #74482a;
+  --t-texto-boton: var(--t-blanco);
+  /* camel: el brazo y el pelaje del osito, líneas y adornos. 3,1:1 sobre blanco: nunca como texto chico (solo ≥ 24 px) ni como relleno
+     de botones con texto blanco */
+  --t-camel: #b38a62;
+  /* beige y crema: rellenos (el borde del globo, el hilo, recuadros, la paleta del dress code), nunca texto salvo marrón oscuro sobre beige */
+  --t-beige: #d9c3a8;
+  --t-crema: #f4ece2;
+  /* rosa mejilla: el rubor del osito y detalles decorativos, nunca texto */
+  --t-rosa-mejilla: #e9bdb5;
+  /* beige cálido detrás de las fotos-letras: asoma donde la foto no cubre y es el color de la letra si falta la foto */
+  --t-fondo-letra: #e3cfb4;
+  --t-borde-globo: var(--t-beige); /* el borde fino del globo y su hilo */
+  /* paleta de dress code: beige, camel y crema (el texto sobre los círculos: marrón oscuro sobre beige y crema, blanco sobre el camel
+     solo en tamaño grande, o mejor, fuera del círculo) */
+
+  /* sombra de la tarjeta impresa: papel apoyado sobre las hojas blancas, suave y apenas hacia abajo */
+  --t-sombra-tarjeta: 0 1px 2px color-mix(in srgb, var(--t-marron) 14%, transparent), 0 12px 24px -12px color-mix(in srgb, var(--t-marron) 36%, transparent);
+  --t-sombra-suave: 0 1px 2px color-mix(in srgb, var(--t-marron) 10%, transparent), 0 6px 14px -8px color-mix(in srgb, var(--t-marron) 26%, transparent);
+  --t-sombra-recorte: drop-shadow(0 1px 1px color-mix(in srgb, var(--t-marron) 14%, transparent)) drop-shadow(0 5px 7px color-mix(in srgb, var(--t-marron) 18%, transparent));
+  --t-sombra-objeto: var(--t-sombra-suave);
+
+  /* radios: la tarjeta, con una esquina apenas redondeada; el globo es un círculo */
+  --t-radio: 4px;
+  --t-radio-boton: 999px;
+
+  /* nombres que usan el contenedor y la capa de la portada */
+  --t-fondo: var(--t-fondo-pagina);
+  --t-fondo-2: var(--t-blanco);
+
+  /* Alex Brush: los títulos y el nombre en cursiva. Cormorant Garamond 500/600 (números lining): las mayúsculas y la fecha.
+     Montserrat 400/500/600: los textos espaciados (dirección y confirmación); 900: las letras de la edad, ventanas con foto. */
+  --t-fuente-titulo: "Alex Brush", "Segoe Script", cursive;
+  --t-fuente-nombres: var(--t-fuente-titulo);
+  --t-fuente-letras: "Montserrat", "Arial Black", sans-serif;
+  --t-fuente-serif: "Cormorant Garamond", Georgia, serif;
+  --t-fuente-numero: var(--t-fuente-serif);
+  --t-fuente-texto: "Montserrat", system-ui, sans-serif;
+
+  font-family: var(--t-fuente-texto);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  color: var(--t-marron);
+}
+
+/* fondo de la invitación: el crema claro (con las hojas blancas repetibles cuando exista assets/papel-blanco.webp, ver assets/README.md) */
+[data-tema="nuestro-osito"] .invitacion {
+  background-color: var(--t-fondo-pagina);
+  background-image: url("./assets/papel-blanco.webp");
+  background-repeat: repeat;
+  overflow-x: clip;
+}
+
+/* ---- Panel de los anfitriones (src/panel/README.md): fondo crema, encabezado blanco con el osito y botones marrón oscuro ---- */
+[data-tema="nuestro-osito"] {
+  --panel-fondo: var(--t-fondo-pagina);
+  --panel-fondo-imagen: url("./assets/papel-blanco.webp");
+  --panel-fondo-tamano: auto;
+  --panel-superficie: var(--t-blanco);
+  --panel-borde: color-mix(in srgb, var(--t-beige) 70%, var(--t-blanco));
+  --panel-borde-fuerte: var(--t-marron);
+  --panel-texto: var(--t-marron);
+  --panel-texto-suave: var(--t-marron);
+  --panel-acento: var(--t-marron-oscuro);
+  --panel-acento-texto: var(--t-blanco);
+  --panel-tabla-encabezado: color-mix(in srgb, var(--t-beige) 40%, var(--t-blanco));
+  --panel-aviso-fondo: color-mix(in srgb, var(--t-crema) 70%, var(--t-blanco));
+  --panel-aviso-borde: var(--t-beige);
+  --panel-aviso-texto: var(--t-marron);
+  /* estados */
+  --panel-ok: #dfe8d3;
+  --panel-ok-texto: #34461f;
+  --panel-pendiente: #f3e5bd;
+  --panel-pendiente-texto: #5c4310;
+  --panel-no: #f4d6d6;
+  --panel-no-texto: #7a2430;
+  --panel-encabezado-fondo: var(--t-blanco);
+  --panel-encabezado-texto: var(--t-marron);
+  --panel-encabezado-texto-suave: var(--t-marron);
+  --panel-encabezado-relleno: 16px 20px;
+  --panel-fuente-titulo: var(--t-fuente-titulo);
+  --panel-fuente-texto: var(--t-fuente-texto);
+  --panel-radio: 6px;
+  --panel-radio-boton: 999px;
+  --panel-radio-campo: 6px;
+  --panel-sombra: var(--t-sombra-tarjeta);
+}
+.panel[data-tema="nuestro-osito"] h1 {
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--t-marron);
+}

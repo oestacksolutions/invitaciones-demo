@@ -1,0 +1,55 @@
+/* La portada simple de Estándar, "Sobre las hojas" (.os-portada, .os-escena*). La tarjeta se estila en secciones/base.css (.os-tarjeta).
+   Todo quieto: las hojas blancas y la tarjeta apenas girada, con su sombra. */
+[data-tema="nuestro-osito"] .os-portada {
+  --W: min(var(--os-ancho), var(--os-max), calc((100cqh - 120px) / 1.4)); /* ancho de la tarjeta: entra completa a cualquier pantalla */
+  position: relative;
+  container-type: size;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background-color: var(--t-fondo-pagina);
+  background-image: url("./assets/fondo-hojas.webp");
+  background-position: center;
+  background-size: cover;
+  color: var(--t-marron);
+  font: inherit;
+  cursor: pointer;
+  touch-action: none; /* deslizar abre la portada, no desplaza la página */
+  -webkit-tap-highlight-color: transparent;
+}
+/* pantallas anchas (más anchas que 1,15 : 1): las hojas apaisadas */
+@media (min-aspect-ratio: 23/20) {
+  [data-tema="nuestro-osito"] .os-portada { background-image: url("./assets/fondo-hojas-ancho.webp"); }
+}
+[data-tema="nuestro-osito"] .os-portada:focus-visible { outline: 2px solid var(--t-marron-oscuro); outline-offset: -8px; }
+[data-tema="nuestro-osito"] .os-portada--fundido { opacity: 0; transition: opacity var(--os-fundido, 600ms) ease; }
+/* el fundido de 600 ms se mantiene también con prefers-reduced-motion (la regla global de la app anula las transiciones) */
+@media (prefers-reduced-motion: reduce) {
+  [data-tema="nuestro-osito"] .os-portada--fundido { transition-duration: var(--os-fundido, 600ms) !important; }
+}
+
+[data-tema="nuestro-osito"] .os-escena { position: absolute; inset: 0 0 56px; display: grid; place-items: center; }
+[data-tema="nuestro-osito"] .os-escena__tarjeta { display: block; width: var(--W); rotate: var(--os-giro); }
+
+/* "Tocá para abrir": sobre las hojas, en una píldora blanca translúcida para que se lea (marrón sobre blanco: ≥ 4,5:1) */
+[data-tema="nuestro-osito"] .os-portada__tocar {
+  position: absolute;
+  left: 50%;
+  bottom: max(16px, 3.4cqh);
+  translate: -50% 0;
+  padding: 9px 22px;
+  white-space: nowrap;
+  font-family: var(--t-fuente-texto);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--t-marron);
+  background: color-mix(in srgb, var(--t-blanco) 88%, transparent);
+  border-radius: 999px;
+}

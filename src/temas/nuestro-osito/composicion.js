@@ -94,9 +94,10 @@ export const disponerPalabra = (piezas) => {
 
 // El hilo: un trazo cúbico fino (en las unidades de la tarjeta) del nudo del globo a la patita del osito: baja casi recto y se curva
 // apenas, como en la referencia.
-export const hiloDelGlobo = (nudo, pata) => {
+export const hiloDelGlobo = (nudo, pata, k = 1) => {
+  // k = cuánto vale una unidad de la tarjeta en las unidades de los puntos (1 en el SVG de la tarjeta; px/unidad en la portada Premium)
   const dy = pata.y - nudo.y
-  return `M ${nudo.x.toFixed(2)} ${nudo.y.toFixed(2)} C ${(nudo.x + 1.5).toFixed(2)} ${(nudo.y + dy * 0.35).toFixed(2)}, ${(pata.x + 2.5).toFixed(2)} ${(nudo.y + dy * 0.65).toFixed(2)}, ${pata.x.toFixed(2)} ${pata.y.toFixed(2)}`
+  return `M ${nudo.x.toFixed(2)} ${nudo.y.toFixed(2)} C ${(nudo.x + 1.5 * k).toFixed(2)} ${(nudo.y + dy * 0.35).toFixed(2)}, ${(pata.x + 2.5 * k).toFixed(2)} ${(nudo.y + dy * 0.65).toFixed(2)}, ${pata.x.toFixed(2)} ${pata.y.toFixed(2)}`
 }
 
 // El osito de acuarela (assets/osito.webp, 512 × 653, brazo en alto a la DERECHA), abajo a la derecha y ESPEJADO (scaleX(-1)): en la
@@ -122,8 +123,33 @@ export const DATOS = {
 // La tarjeta va centrada, apoyada y apenas girada, con --t-sombra-tarjeta; "Tocá para abrir" abajo, sobre una píldora blanca translúcida.
 // ancho = ancho de la tarjeta (máximo, en px y en % del ancho de la portada); rotar en grados.
 export const ESCENA = { tarjeta: { ancho: 84, maxPx: 420, rotar: -1.5 }, apaisado: 1.15 } // apaisado: desde esa relación ancho/alto se usa fondo-hojas-ancho
-// Premium "El osito infla el globo": el osito (assets/osito-asoma.webp) asoma por abajo de la pantalla y sopla el globo sobre las hojas.
-export const OSITO_ASOMA = { ancho: 70, centroX: 50, asomaDesde: 100 }
+// Premium "El osito infla el globo" (PortadaPremium.jsx): hojas desenfocadas y, en el centro, el MISMO osito espejado de la tapa (a escala
+// `escala` de su tamaño final) sosteniendo con la patita el hilo de un globo chiquito y arrugado. Al tocar, el globo se infla, sube a su lugar
+// en la palabra y el osito se desliza al suyo; la tarjeta se arma alrededor. Medidas en cqw/cqh de la portada y W = ancho de la tarjeta final.
+export const OSITO_PORTADA = {
+  escala: 1.6, // tamaño del osito al principio / su tamaño en la tarjeta
+  centroX: 54, // cqw: centro del osito al principio
+  centroY: 60, // cqh: centro del osito al principio
+  hilo: 16, // cqw: largo del hilo del globo chiquito (de la patita al nudo)
+  hiloX: -2, // cqw: corrimiento horizontal del nudo respecto de la patita
+  arriba: 4, // cqw: distancia de la tarjeta al borde superior (igual al padding de .os-tapa)
+}
+// Línea de tiempo en ms desde el primer toque (el CSS de PortadaPremium.css usa los mismos números)
+export const APERTURA_OSITO = {
+  infla: [0, 850], // el globo se infla con rebote; la foto se funde (350-850)
+  sube: [700, 1500], // sube a su lugar (el hilo se estira)
+  fondo: [900, 1900], // las hojas se funden a blanco
+  papel: [1300, 2000], // la tarjeta de papel se arma (fundido)
+  contorno: 1400, // aparecen los contornos de las letras
+  letras: 1700, // la primera letra empieza a llenarse (cada una 600 ms, escalonadas; pasoLetras)
+  titulo: [1500, 2800], // "Nuestro osito cumple" se escribe (máscara de izquierda a derecha)
+  osito: [1700, 2700], // el osito se desliza a su lugar
+  datos: 2500, // entran los datos, uno tras otro (140 ms entre ellos)
+  total: 4000, // la portada se quita (el estado final es idéntico a la tapa)
+  ignorarToque: 400, // un segundo toque antes de esto es un doble toque accidental y no hace nada; después, saltea
+  salto: 350, // tras saltear, ms hasta quitar la portada
+}
+export const pasoLetras = (n) => Math.min(320, 900 / Math.max(n - 1, 1)) // separación entre letras al llenarse
 // Pro "La caja del osito": la caja cerrada (assets/caja-cerrada.webp, chata, con moño marrón) sobre el papel blanco; la etiqueta
 // (assets/etiqueta.webp, vertical, con piolín) cuelga del moño y lleva el nombre del invitado escrito a mano en Alex Brush (texto de
 // HTML, nunca en la imagen). Al abrir, la caja abierta (assets/caja.webp) deja salir al osito con el globo.
@@ -167,7 +193,7 @@ export const itemsBarra = (plan) => BARRA_NAV.filter((i) => (ORDEN[plan] ?? ORDE
 // PREMIUM (suma cuentaRegresiva, programa, historia; calendario, íconos en el dress code, enlaces, música y animaciones)
 //   cuentaRegresiva "Cuenta regresiva": DÍAS HS MIN SEG.
 //   programa        "Itinerario": hasta 6 ítems (evento.programa: hora, título y descripción).
-//   historia        "Mi año en globos": evento.galeria con cada foto en un globo redondo; los hilos salen de la mano del osito
+//   historia        "Mi año en globos" (sin visor de galería): evento.galeria con cada foto en un globo redondo; los hilos salen de la mano del osito
 //                   (assets/osito.webp, el del brazo en alto; no se usa osito-sentado) y "Ver galería" abre el visor.
 //
 // PRO (suma hospedaje, mesa, album; pases, formulario y regalo en dinero dentro de las secciones existentes)
@@ -186,11 +212,15 @@ export const ORDEN = {
 // ---- PORTADAS ----
 //   Estándar "Sobre las hojas": la escena de la referencia, quieta: las hojas blancas, la tarjeta apoyada y apenas girada y "Tocá para
 //     abrir". Se funde al tocar, Enter, Espacio o deslizar (600 ms). Sin animaciones.
-//   Premium "El osito infla el globo": arranca con las hojas y la tarjeta tapada por una capa de papel; el osito asoma por abajo, sopla y el
-//     globo se infla y sube hasta su lugar en la palabra; las letras se llenan con sus fotos una a una; la portada se funde en la tapa.
+//   Premium "El osito infla el globo" (hecha, PortadaPremium.jsx, ~4 s): las hojas desenfocadas y, en el centro, el mismo osito espejado de la
+//     tapa, que sostiene con la patita el hilo de un globo chiquito y arrugado ("Tocá para inflar el globo"). Al tocar, el globo se infla con
+//     rebote y se funde la foto; sube a su lugar en la palabra con el hilo estirándose (SVG redibujado por rAF entre el nudo y la patita); las
+//     hojas se funden a blanco y la tarjeta se arma; las letras aparecen como contorno beige y se llenan de foto de abajo hacia arriba, una
+//     tras otra; "Nuestro osito cumple" se escribe (máscara); el osito se desliza a su lugar y entran los datos. El estado final es idéntico a
+//     la tapa. Un segundo toque (tras 400 ms) saltea al estado final. Con prefers-reduced-motion se usa la portada simple (fundido de 600 ms).
 //   Pro "La caja del osito": una caja con moño y una etiqueta con el nombre del invitado escrito a mano en Alex Brush ("Para {nombre}",
 //     "Para vos" sin código); al tocar, el moño se suelta, la caja se abre, el osito sale con el globo y sigue la secuencia de Premium.
 // Tiempos en milisegundos desde el toque (valores de partida)
 export const APERTURA_SIMPLE = { fundido: 600 } // Estándar (y Premium/Pro con prefers-reduced-motion)
-export const APERTURA_PREMIUM = { total: 3600 } // "El osito infla el globo"
+export const APERTURA_PREMIUM = { total: APERTURA_OSITO.total } // "El osito infla el globo" (ver APERTURA_OSITO)
 export const APERTURA_PRO = { total: 4400, previa: 800 } // "La caja del osito": la caja se abre (previa) y sigue la de Premium

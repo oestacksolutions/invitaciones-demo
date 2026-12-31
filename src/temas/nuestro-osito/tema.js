@@ -95,10 +95,10 @@ const eventoDemo = {
   fotosDeEjemplo: true,
   galeria: [
     { src: 'foto1', alt: 'Benja sonriendo entre globos', texto: '' },
-    { src: 'foto2', alt: 'Benja sentado con su osito', texto: '' },
-    { src: 'foto3', alt: 'Benja frente al espejo', texto: '' },
-    { src: 'foto4', alt: 'Benja jugando', texto: '' },
-    { src: 'foto5', alt: 'Benja en brazos de mamá', texto: '' },
+    { src: 'foto2', alt: 'Benja sentado con su osito', texto: 'Mis primeros mimos' },
+    { src: 'foto3', alt: 'Benja frente al espejo', texto: 'Mi primera risa' },
+    { src: 'foto4', alt: 'Benja jugando', texto: 'Jugando con mi osito' },
+    { src: 'foto5', alt: 'Benja en brazos de mamá', texto: 'Con mamá, siempre' },
   ],
   fechaLimiteConfirmacion: '2027-08-18',
   // "Para los papás" (Hospedaje en Pro)
@@ -133,16 +133,16 @@ const tema = {
   Extras,
   // Panel de los anfitriones (src/panel/README.md): el osito que se asoma, chico, en el encabezado
   panel: { adorno: buscar('osito-asoma'), adornoPos: 'encabezado' },
-  // Estándar: sus cinco secciones; las de Premium y Pro apuntan a Pendiente.jsx hasta que se construyan (cada una tendrá su propio archivo)
+  // Estándar: sus cinco secciones; Premium suma cuenta regresiva, programa e historia; las de Pro apuntan a Pendiente.jsx hasta que se construyan (cada una tendrá su propio archivo)
   secciones: {
     bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
     lugar: lazy(() => import('./secciones/Lugar.jsx')),
     dresscode: lazy(() => import('./secciones/Dresscode.jsx')),
     regalos: lazy(() => import('./secciones/Regalos.jsx')),
     confirmacion: lazy(() => import('./secciones/Confirmacion.jsx')),
-    cuentaRegresiva: lazy(() => import('./secciones/Pendiente.jsx')),
-    programa: lazy(() => import('./secciones/Pendiente.jsx')),
-    historia: lazy(() => import('./secciones/Pendiente.jsx')),
+    cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),
+    programa: lazy(() => import('./secciones/Programa.jsx')),
+    historia: lazy(() => import('./secciones/Historia.jsx')),
     hospedaje: lazy(() => import('./secciones/Pendiente.jsx')),
     mesa: lazy(() => import('./secciones/Pendiente.jsx')),
     album: lazy(() => import('./secciones/Pendiente.jsx')),
@@ -160,6 +160,7 @@ const tema = {
   textos: {
     abrirEtiqueta: 'Abrir la invitación de {nombres}',
     tocar: 'Tocá para abrir',
+    tocarInflar: 'Tocá para inflar el globo', // portada Premium
     // la tarjeta (portada y tapa)
     tituloTarjeta: 'Nuestro osito cumple', // arriba de la tarjeta, en cursiva marrón (editable)
     esperamos: 'Te esperamos para festejar', // "TE ESPERAMOS PARA FESTEJAR", arriba del bloque de la fecha (mayúsculas por CSS)
@@ -206,13 +207,13 @@ const tema = {
     seguinos: 'Seguinos para novedades',
     pie: 'Invitación hecha por OESTACK',
     // Premium
-    cuentaTitulo: 'Cuenta regresiva',
+    cuentaTitulo: '¡Falta poquito!',
     cuentaDias: 'Días',
     cuentaHoras: 'Hs',
     cuentaMinutos: 'Min',
     cuentaSegundos: 'Seg',
     cuentaLlego: '¡Llegó el día!',
-    programa: 'Itinerario',
+    programa: 'Así va a ser la fiesta',
     historia: 'Mi año en globos',
     verGaleria: 'Ver galería',
     cerrar: 'Cerrar',

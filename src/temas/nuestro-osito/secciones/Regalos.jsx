@@ -1,10 +1,11 @@
 import { useCopiar } from '../../../comun/useCopiar.js'
 import { GlobitoChico } from '../Tarjeta.jsx'
+import { IconoNotas } from './Iconos.jsx'
 import Seccion from './Seccion.jsx'
 
 // "Si querés hacerle un regalo": alias y CBU en bloques "dato | detalle" con "COPIAR" (píldora con borde) y "Sus talles" (evento.talles:
-// ropa y calzado).
-export default function Regalos({ evento, tema }) {
+// ropa y calzado). Con funciones.enlaces (Premium y Pro) y evento.playlist, "Las canciones de Benja" con el botón para sumar canciones.
+export default function Regalos({ evento, tema, funciones }) {
   const { aviso, copiar } = useCopiar()
   const { textos } = tema
   const datos = [
@@ -17,13 +18,13 @@ export default function Regalos({ evento, tema }) {
   ].filter(([, valor]) => valor)
 
   return (
-    <Seccion clase="os-regalos" id="os-regalos">
+    <Seccion funciones={funciones} clase="os-regalos" id="os-regalos">
       <GlobitoChico tema={tema} foto="foto3" />
-      <h2 className="os-titulo-seccion">{textos.regalos}</h2>
-      {evento.fraseRegalos && <p className="os-texto">{evento.fraseRegalos}</p>}
+      <h2 className="os-titulo-seccion" data-aparece>{textos.regalos}</h2>
+      {evento.fraseRegalos && <p className="os-texto" data-aparece>{evento.fraseRegalos}</p>}
       <dl className="os-filas">
         {datos.map(([nombre, valor]) => (
-          <div key={nombre} className="os-fila">
+          <div key={nombre} className="os-fila" data-aparece>
             <dt className="os-fila__dato">{nombre}</dt>
             <dd className="os-fila__detalle">
               <span className="os-valor">{valor}</span>
@@ -44,13 +45,23 @@ export default function Regalos({ evento, tema }) {
           <h3 className="os-subtitulo">{textos.talles}</h3>
           <dl className="os-filas">
             {talles.map(([nombre, valor]) => (
-              <div key={nombre} className="os-fila">
+              <div key={nombre} className="os-fila" data-aparece>
                 <dt className="os-fila__dato">{nombre}</dt>
                 <dd className="os-fila__detalle">{valor}</dd>
               </div>
             ))}
           </dl>
         </>
+      )}
+      {funciones?.enlaces && evento.playlist && (
+        <div className="os-playlist" data-aparece>
+          <IconoNotas className="os-playlist__icono" />
+          <h3 className="os-subtitulo">{textos.playlist.replace('{nombre}', evento.nombres[0])}</h3>
+          <p className="os-texto">{textos.playlistTexto}</p>
+          <a className="os-boton os-boton--borde" href={evento.playlist} target="_blank" rel="noopener noreferrer" aria-label={`${textos.sumarCancion} a la playlist (se abre en una pestaña nueva)`}>
+            {textos.sumarCancion}
+          </a>
+        </div>
       )}
     </Seccion>
   )

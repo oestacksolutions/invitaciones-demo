@@ -1,1 +1,122 @@
-/* Estilos de las secciones que suma el plan Premium de "Nuestro osito": pendiente. */
+/* Plan Premium de "Nuestro osito": cuenta regresiva en globitos, programa con hilo y globitos, "Mi año en globos", íconos del dress code,
+   playlist, botón de música y animaciones de entrada. Todo scoped y con variables de tema.css (el único archivo con hex).
+   Las animaciones solo cambian transform, opacity y stroke-dashoffset, y solo existen con .os-anima (funciones.animaciones) y sin
+   prefers-reduced-motion (useAparecer no marca los bloques con movimiento reducido). */
+
+/* ---- Íconos de línea fina marrón (sin animar) ---- */
+[data-tema="nuestro-osito"] .os-icono { flex: none; width: 24px; height: 24px; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-icono--grande { width: 42px; height: 42px; }
+[data-tema="nuestro-osito"] .os-vestir { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; max-width: 420px; }
+[data-tema="nuestro-osito"] .os-vestir .os-texto { margin: 0; }
+
+/* ---- Cuenta regresiva: cuatro globitos beige con borde fino, nudo e hilito ---- */
+[data-tema="nuestro-osito"] .os-cuenta__fila { display: flex; justify-content: center; gap: 10px; width: 100%; max-width: 420px; margin: 8px 0 4px; }
+[data-tema="nuestro-osito"] .os-cuenta__bloque { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; min-width: 0; }
+[data-tema="nuestro-osito"] .os-cuenta__globo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: min(100%, 78px);
+  aspect-ratio: 1 / 1.1;
+  border: 1.5px solid var(--t-camel);
+  border-radius: 50%;
+  background: var(--t-globo-cuenta);
+  color: var(--t-marron-oscuro);
+}
+/* el nudo, abajo del globito */
+[data-tema="nuestro-osito"] .os-cuenta__globo::after { content: ""; position: absolute; left: 50%; top: 100%; width: 9px; height: 7px; translate: -50% -1px; background: var(--t-camel); clip-path: polygon(50% 0, 0 100%, 100% 100%); }
+[data-tema="nuestro-osito"] .os-cuenta__hilo { display: block; width: 1px; height: 20px; margin-top: 6px; background: var(--t-camel); }
+[data-tema="nuestro-osito"] .os-cuenta__numero { font-family: var(--t-fuente-numero); font-size: 30px; font-weight: 600; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+[data-tema="nuestro-osito"] .os-cuenta__numero b { font-weight: inherit; }
+[data-tema="nuestro-osito"] .os-cuenta__etiqueta { margin-top: 3px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; line-height: 1; text-transform: uppercase; }
+
+/* ---- Programa: un hilo vertical con un globito en cada hora ---- */
+[data-tema="nuestro-osito"] .os-prog { position: relative; width: 100%; max-width: 420px; margin: 8px 0 4px; padding: 0; list-style: none; }
+[data-tema="nuestro-osito"] .os-prog::before { content: ""; position: absolute; left: 35px; top: 34px; bottom: 34px; width: 1px; background: var(--t-camel); }
+[data-tema="nuestro-osito"] .os-prog__item { position: relative; display: grid; grid-template-columns: 70px minmax(0, 1fr); align-items: center; gap: 16px; padding: 10px 0; text-align: left; }
+[data-tema="nuestro-osito"] .os-prog__globo {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 70px;
+  height: 76px;
+  border: 1.5px solid var(--t-camel);
+  border-radius: 50%;
+  background: var(--t-globo-cuenta);
+  color: var(--t-marron-oscuro);
+  font-family: var(--t-fuente-numero);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+[data-tema="nuestro-osito"] .os-prog__titulo { margin: 0 0 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-prog__desc { margin: 0; font-size: 16px; line-height: 1.45; color: var(--t-marron); }
+
+/* ---- Mi año en globos: globos con foto y hilos que bajan juntos a la patita del osito ---- */
+[data-tema="nuestro-osito"] .os-globos { container-type: inline-size; position: relative; width: 100%; max-width: 420px; margin: 8px 0 0; }
+[data-tema="nuestro-osito"] .os-globos__fila { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+[data-tema="nuestro-osito"] .os-globos__col { display: flex; flex-direction: column; align-items: center; padding: 0 2px; transform-origin: 50% 100%; }
+[data-tema="nuestro-osito"] .os-globos__globo { display: block; width: min(100%, 92px); aspect-ratio: 1 / 1.13; box-sizing: border-box; overflow: hidden; border: 2px solid var(--t-borde-globo); border-radius: 50%; background: var(--t-fondo-letra); }
+[data-tema="nuestro-osito"] .os-globos__globo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-tema="nuestro-osito"] .os-globos__texto { margin-top: 8px; font-size: 12px; font-weight: 500; line-height: 1.3; text-align: center; text-wrap: balance; color: var(--t-marron); }
+[data-tema="nuestro-osito"] .os-globos__nexo { flex: 1 1 auto; display: block; width: 1px; min-height: 8px; margin-top: 4px; background: var(--t-borde-globo); }
+[data-tema="nuestro-osito"] .os-globos__hilos { display: block; width: 100%; height: auto; overflow: visible; }
+[data-tema="nuestro-osito"] .os-globos__hilos path { fill: none; stroke: var(--t-borde-globo); stroke-width: 0.5; stroke-linecap: round; }
+/* el osito: su patita (a 0,15 y 0,2 de su caja) queda donde terminan los hilos (49 % del ancho) */
+[data-tema="nuestro-osito"] .os-globos__osito { position: relative; display: block; width: 34%; margin-top: -8.7cqw; margin-left: 43.9%; }
+[data-tema="nuestro-osito"] .os-globos__espejo { position: relative; display: block; scale: -1 1; }
+[data-tema="nuestro-osito"] .os-globos .os-obj__sombra { max-width: none; }
+
+/* ---- Playlist ---- */
+[data-tema="nuestro-osito"] .os-playlist { display: flex; flex-direction: column; align-items: center; margin-top: 34px; }
+[data-tema="nuestro-osito"] .os-playlist__icono { width: 30px; height: 30px; }
+[data-tema="nuestro-osito"] .os-playlist .os-subtitulo { margin-top: 8px; }
+
+/* ---- Botón de música (solo si existe assets/musica.*) ---- */
+[data-tema="nuestro-osito"] .os-musica {
+  position: fixed;
+  right: max(14px, calc(50vw - 216px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1.5px solid var(--t-marron-oscuro);
+  border-radius: 50%;
+  background: var(--t-marron-oscuro);
+  color: var(--t-blanco);
+  box-shadow: var(--t-sombra-suave);
+  cursor: pointer;
+}
+[data-tema="nuestro-osito"] .os-musica .os-icono { width: 20px; height: 20px; color: inherit; }
+[data-tema="nuestro-osito"] .os-musica--pausada { background: var(--t-blanco); color: var(--t-marron-oscuro); }
+[data-tema="nuestro-osito"] .os-musica:focus-visible { outline: 3px solid var(--t-marron-oscuro); outline-offset: 3px; }
+
+/* ================= Animaciones al entrar en pantalla (logica/useAparecer.js): solo con .os-anima ================= */
+/* todos los bloques: un fundido con una leve subida, escalonados */
+[data-tema="nuestro-osito"] .os-anima [data-aparece="oculto"] { opacity: 0; translate: 0 14px; }
+[data-tema="nuestro-osito"] .os-anima [data-aparece="visto"] { transition: opacity 650ms ease var(--aparece-retraso, 0ms), translate 750ms ease-out var(--aparece-retraso, 0ms); }
+/* los globitos de la cuenta suben un poco más y rebotan apenas */
+[data-tema="nuestro-osito"] .os-anima .os-cuenta__bloque[data-aparece="oculto"] { translate: 0 26px; }
+[data-tema="nuestro-osito"] .os-anima .os-cuenta__bloque[data-aparece="visto"] { transition: opacity 500ms ease calc(var(--aparece-retraso, 0ms) * 1.5), translate 800ms cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--aparece-retraso, 0ms) * 1.5); }
+/* los globos de "Mi año" suben uno por uno desde abajo; los hilos se dibujan después */
+[data-tema="nuestro-osito"] .os-anima .os-globos__col[data-aparece="oculto"] { translate: 0 70px; }
+[data-tema="nuestro-osito"] .os-anima .os-globos__col[data-aparece="visto"] { transition: opacity 700ms ease calc(var(--aparece-retraso, 0ms) * 2), translate 1100ms cubic-bezier(0.25, 0.8, 0.3, 1) calc(var(--aparece-retraso, 0ms) * 2); }
+[data-tema="nuestro-osito"] .os-anima .os-globos__hilos[data-aparece] path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+[data-tema="nuestro-osito"] .os-anima .os-globos__hilos[data-aparece="oculto"] { opacity: 1; translate: 0 0; }
+[data-tema="nuestro-osito"] .os-anima .os-globos__hilos[data-aparece="oculto"] path { stroke-dashoffset: 1; }
+[data-tema="nuestro-osito"] .os-anima .os-globos__hilos[data-aparece="visto"] { transition: none; }
+[data-tema="nuestro-osito"] .os-anima .os-globos__hilos[data-aparece="visto"] path { transition: stroke-dashoffset 1400ms ease-in-out 700ms; }
+/* se mecen apenas (con movimiento reducido, no) */
+@media (prefers-reduced-motion: no-preference) {
+  [data-tema="nuestro-osito"] .os-anima .os-globos__col[data-aparece="visto"] { animation: os-mece 5s ease-in-out calc(2s + var(--i) * 0.7s) infinite alternate; }
+  [data-tema="nuestro-osito"] .os-anima .os-cuenta__seg { animation: os-seg 450ms ease-out; }
+}
+@keyframes os-mece { from { rotate: -1.6deg; } to { rotate: 1.6deg; } }
+@keyframes os-seg { from { opacity: 0; } to { opacity: 1; } }

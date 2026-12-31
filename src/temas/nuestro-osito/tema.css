@@ -23,6 +23,8 @@
   /* beige cálido detrás de las fotos-letras: asoma donde la foto no cubre y es el color de la letra si falta la foto */
   --t-fondo-letra: #e3cfb4;
   --t-borde-globo: var(--t-beige); /* el borde fino del globo y su hilo */
+  /* relleno de los globitos de la cuenta regresiva y del programa: un beige claro (beige + crema). El texto va en marrón oscuro: ≥ 4,5:1 */
+  --t-globo-cuenta: color-mix(in srgb, var(--t-beige) 55%, var(--t-crema));
   /* paleta de dress code: beige, camel y crema (el texto sobre los círculos: marrón oscuro sobre beige y crema, blanco sobre el camel
      solo en tamaño grande, o mejor, fuera del círculo) */
 

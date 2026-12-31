@@ -6,7 +6,7 @@ const externo = { target: '_blank', rel: 'noopener noreferrer' }
 
 // "Confirmale a Sara" en Alex Brush, "antes del [fecha]" y los dos botones de WhatsApp ("¡VOY!" relleno y "NO PODEMOS IR" con borde).
 // Después, el pie (ancla "Contacto"): el osito chico e "Invitación hecha por OESTACK".
-export default function Confirmacion({ evento, tema }) {
+export default function Confirmacion({ evento, tema, funciones }) {
   const { textos, assets } = tema
   const nombre = evento.nombres[0]
   const anfitrion = evento.anfitriones?.[0]
@@ -15,10 +15,10 @@ export default function Confirmacion({ evento, tema }) {
 
   return (
     <>
-      <Seccion clase="os-confirmacion" id="os-confirmacion">
-        <h2 className="os-titulo-seccion">{anfitrion ? textos.confirmaleA.replace('{anfitrion}', anfitrion) : textos.confirmacion}</h2>
-        {evento.fechaLimiteConfirmacion && <p className="os-texto">{textos.antesDel.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>}
-        <div className="os-botones">
+      <Seccion funciones={funciones} clase="os-confirmacion" id="os-confirmacion">
+        <h2 className="os-titulo-seccion" data-aparece>{anfitrion ? textos.confirmaleA.replace('{anfitrion}', anfitrion) : textos.confirmacion}</h2>
+        {evento.fechaLimiteConfirmacion && <p className="os-texto" data-aparece>{textos.antesDel.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>}
+        <div className="os-botones" data-aparece>
           <a className="os-boton" href={confirmar} {...externo}>
             {textos.confirmar}
           </a>
@@ -27,7 +27,7 @@ export default function Confirmacion({ evento, tema }) {
           </a>
         </div>
       </Seccion>
-      <Seccion como="footer" clase="os-pie" id="os-contacto">
+      <Seccion como="footer" funciones={funciones} clase="os-pie" id="os-contacto">
         {assets.osito && <img className="os-pie__osito" src={assets.osito} alt="" width="512" height="653" loading="lazy" decoding="async" />}
         <p className="os-pie__marca">{textos.pie}</p>
       </Seccion>

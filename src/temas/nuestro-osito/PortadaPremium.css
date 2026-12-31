@@ -1,0 +1,147 @@
+/* Portada Premium, "El osito infla el globo" (PortadaPremium.jsx). Sin clase: la escena inicial. .os-p--anima: la animación (~4 s, los números de
+   composicion.js, APERTURA_OSITO). .os-p--final: el estado final, idéntico a la tapa (Bienvenida.jsx). Solo transform, opacity, clip-path,
+   mask y filter. Los tiempos van en ms desde el primer toque.
+     0-850 el globo se infla · 700-1500 sube · 900-1900 las hojas se funden a blanco · 1300-2000 el papel · 1400 los contornos
+     1700+ las letras se llenan (cada 600 ms, escalonadas) · 1500-2800 el título · 1700-2700 el osito · 2500+ los datos */
+[data-tema="nuestro-osito"] .os-portada.os-portada--premium { /* (con las dos clases: gana a .os-portada de Portada.css sin depender del orden de carga) */
+  /* La tarjeta final es la de la tapa (.os-tapa): la invitación mide como mucho 460 px y el relleno de la tapa es 4cqw, que ahí (sin contenedor)
+     vale el 4 % del ancho de la pantalla. Por eso en pantallas anchas la tarjeta es 460 px menos 8 % del ancho, y no 92 % de 460. */
+  --W: calc(min(100cqw, 460px) - 2 * var(--os-arriba)); /* ancho de la tarjeta final */
+  --L: calc((100cqw - min(100cqw, 460px)) / 2 + var(--os-arriba)); /* borde izquierdo de la tarjeta final */
+  --T: var(--os-arriba); /* borde superior de la tarjeta final */
+  /* el osito al principio: su caja (left/top finales + este desplazamiento, con escala --os-escala desde su esquina superior izquierda).
+     0,34 = ancho del osito / W; 1,2754 = alto / ancho de osito.webp; 0,64 y 0,87 = su posición final (OSITO en composicion.js) */
+  --osito-dx: calc(var(--os-cx) - (var(--os-escala) * 0.17 + 0.64) * var(--W) - var(--L));
+  --osito-dy: calc(var(--os-cy) - (var(--os-escala) * 0.2168 + 0.87) * var(--W) - var(--T));
+  /* la patita al principio (0,15 y 0,2 de la caja del osito) y, arriba, el nudo del globo chiquito */
+  --pata-x0: calc(var(--os-cx) - var(--os-escala) * 0.119 * var(--W));
+  --pata-y0: calc(var(--os-cy) - var(--os-escala) * 0.13 * var(--W));
+  --nudo-x0: calc(var(--pata-x0) + var(--os-hilox));
+  --nudo-y0: calc(var(--pata-y0) - var(--os-hilo));
+  /* el globo al principio: su caja (el globo y el nudo) llega hasta el nudo, que va sobre la patita */
+  --globo-dx: calc(var(--nudo-x0) - var(--L) - var(--os-gx) * var(--W) / 100);
+  --globo-dy: calc(var(--nudo-y0) - var(--T) - var(--os-gy) * var(--W) / 100);
+  background-color: var(--t-blanco);
+  background-image: none;
+}
+
+/* hojas desenfocadas y apenas aclaradas */
+[data-tema="nuestro-osito"] .os-p-fondo {
+  position: absolute;
+  inset: -4%;
+  background: var(--t-fondo-pagina) url("./assets/fondo-hojas.webp") center / cover no-repeat;
+  filter: blur(8px) brightness(1.12);
+}
+@media (min-aspect-ratio: 23/20) {
+  [data-tema="nuestro-osito"] .os-p-fondo { background-image: url("./assets/fondo-hojas-ancho.webp"); }
+}
+
+/* la caja de la tarjeta final: todo lo que se mueve se coloca en % de ella */
+[data-tema="nuestro-osito"] .os-p-caja { position: absolute; left: var(--L); top: var(--T); display: block; width: var(--W); aspect-ratio: 1 / 1.4; }
+[data-tema="nuestro-osito"] .os-p-caja > * { position: absolute; display: block; }
+[data-tema="nuestro-osito"] .os-p-caja > .os-tarjeta { inset: 0; width: 100%; height: auto; }
+/* la tarjeta de papel (fondo y sombra) va en ::before para poder fundirla */
+[data-tema="nuestro-osito"] .os-tarjeta--portada { background: none; box-shadow: none; overflow: visible; }
+[data-tema="nuestro-osito"] .os-tarjeta--portada::before { content: ""; position: absolute; inset: 0; background: var(--t-blanco) url("./assets/papel-blanco.webp") 0 0 / 256px; box-shadow: var(--t-sombra-tarjeta); }
+[data-tema="nuestro-osito"] .os-tarjeta--portada > * { z-index: 1; }
+
+/* el hilo ocupa toda la portada (el path se dibuja en px de la portada) */
+[data-tema="nuestro-osito"] .os-p-hilo { left: calc(-1 * var(--L)); top: calc(-1 * var(--T)); width: 100cqw; height: 100cqh; overflow: visible; pointer-events: none; z-index: 2; }
+[data-tema="nuestro-osito"] .os-p-hilo path { fill: none; stroke: var(--t-borde-globo); stroke-linecap: round; }
+
+/* ---- el globo ---- */
+[data-tema="nuestro-osito"] .os-p-globo { z-index: 3; transform: translate(var(--globo-dx), var(--globo-dy)); }
+[data-tema="nuestro-osito"] .os-p-globo__cuerpo { position: absolute; left: 0; top: 0; width: 100%; display: block; transform: scale(0.22); transform-origin: 50% 100%; }
+[data-tema="nuestro-osito"] .os-p-globo__arrugado { position: absolute; inset: 0; width: 100%; height: 100%; }
+[data-tema="nuestro-osito"] .os-p-globo__arrugado path:first-child { fill: var(--t-beige); stroke: var(--t-borde-globo); stroke-width: 2; }
+[data-tema="nuestro-osito"] .os-p-globo__arrugado path:last-child { fill: none; stroke: var(--t-camel); stroke-width: 1.8; stroke-linecap: round; }
+/* el globo lleno: círculo con foto y borde fino beige (el mismo ancho que el de la tarjeta: 1,1 unidades, 0,55 hacia afuera) */
+[data-tema="nuestro-osito"] .os-p-globo__lleno { position: absolute; inset: calc(var(--W) * -0.0055); display: block; box-sizing: border-box; overflow: hidden; border: calc(var(--W) * 0.011) solid var(--t-borde-globo); border-radius: 50%; background: var(--t-fondo-letra); opacity: 0; }
+[data-tema="nuestro-osito"] .os-p-globo__foto { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+[data-tema="nuestro-osito"] .os-p-globo__nudo { left: var(--os-nudo); bottom: 0; width: calc(var(--W) * 0.024); height: calc(var(--W) * 0.028); translate: -50% 0; background: var(--t-borde-globo); clip-path: polygon(50% 0, 0 100%, 100% 100%); opacity: 0; }
+[data-tema="nuestro-osito"] .os-p-globo > * { position: absolute; }
+[data-tema="nuestro-osito"] .os-p-globo__marca { left: var(--os-nudo); bottom: 0; width: 0; height: 0; }
+
+/* ---- el osito (el mismo espejado de la tapa) ---- */
+[data-tema="nuestro-osito"] .os-p-osito { z-index: 4; aspect-ratio: 512 / 653; transform: translate(var(--osito-dx), var(--osito-dy)) scale(var(--os-escala)); transform-origin: 0 0; }
+[data-tema="nuestro-osito"] .os-p-osito__espejo { position: absolute; inset: 0; display: block; scale: -1 1; }
+[data-tema="nuestro-osito"] .os-p-osito__pata { position: absolute; left: var(--os-pata-x); top: var(--os-pata-y); width: 0; height: 0; }
+
+/* ---- estados iniciales de lo que aparece durante la animación ---- */
+[data-tema="nuestro-osito"] .os-p-caja .os-tarjeta--portada::before { opacity: 0; }
+[data-tema="nuestro-osito"] .os-p-caja .os-contorno { fill: none; stroke: var(--t-borde-globo); stroke-width: 0.5; opacity: 0; }
+[data-tema="nuestro-osito"] .os-p-caja .os-llena { clip-path: inset(100% 0 0 0); }
+[data-tema="nuestro-osito"] .os-p-caja .os-titulo { mask-image: linear-gradient(90deg, black 45%, transparent 55%); -webkit-mask-image: linear-gradient(90deg, black 45%, transparent 55%); mask-size: 250% 100%; -webkit-mask-size: 250% 100%; mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat; mask-position: 100% 0; -webkit-mask-position: 100% 0; }
+[data-tema="nuestro-osito"] .os-p-caja .os-datos > * { opacity: 0; translate: 0 10px; }
+
+/* ---- "Tocá para inflar el globo": sobre las hojas, en una píldora blanca para que se lea (marrón sobre blanco: ≥ 4,5:1) ---- */
+[data-tema="nuestro-osito"] .os-p-tocar {
+  position: absolute;
+  left: 50%;
+  bottom: max(16px, 3.4cqh);
+  z-index: 6;
+  translate: -50% 0;
+  padding: 9px 22px;
+  white-space: nowrap;
+  font-family: var(--t-fuente-texto);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--t-marron);
+  background: color-mix(in srgb, var(--t-blanco) 90%, transparent);
+  border-radius: 999px;
+}
+
+/* ================= La animación ================= */
+[data-tema="nuestro-osito"] .os-p--anima .os-p-tocar { animation: os-p-sale 300ms ease forwards; }
+[data-tema="nuestro-osito"] .os-p--anima .os-p-fondo { animation: os-p-sale 1000ms ease-in-out 900ms forwards; }
+/* globo: se infla con rebote, desde el nudo hacia arriba */
+[data-tema="nuestro-osito"] .os-p--anima .os-p-globo__cuerpo { animation: os-p-infla 850ms cubic-bezier(0.25, 0.9, 0.3, 1) both; }
+[data-tema="nuestro-osito"] .os-p--anima .os-p-globo__arrugado { animation: os-p-sale 350ms ease forwards; }
+[data-tema="nuestro-osito"] .os-p--anima .os-p-globo__lleno { animation: os-p-entra 350ms ease 150ms forwards; }
+[data-tema="nuestro-osito"] .os-p--anima .os-p-globo__foto { animation: os-p-entra 500ms ease 350ms forwards; }
+[data-tema="nuestro-osito"] .os-p--anima .os-p-globo__nudo { animation: os-p-entra 200ms ease 250ms forwards; }
+/* globo: sube a su lugar (el hilo lo sigue) */
+[data-tema="nuestro-osito"] .os-p--anima .os-p-globo { animation: os-p-sube 800ms cubic-bezier(0.45, 0, 0.25, 1) 700ms both; }
+/* papel, contornos, letras, título, osito y datos */
+[data-tema="nuestro-osito"] .os-p--anima .os-tarjeta--portada::before { animation: os-p-entra 700ms ease 1300ms forwards; }
+[data-tema="nuestro-osito"] .os-p--anima .os-contorno {
+  animation:
+    os-p-entra 300ms ease 1400ms forwards,
+    os-p-sale 1ms linear calc(1700ms + var(--i) * var(--os-paso) + 600ms) forwards;
+}
+[data-tema="nuestro-osito"] .os-p--anima .os-llena { animation: os-p-llena 600ms ease-in-out calc(1700ms + var(--i) * var(--os-paso)) forwards; }
+[data-tema="nuestro-osito"] .os-p--anima .os-titulo { animation: os-p-escribe 1300ms cubic-bezier(0.4, 0, 0.6, 1) 1500ms forwards; }
+[data-tema="nuestro-osito"] .os-p--anima .os-p-osito { animation: os-p-osito 1000ms cubic-bezier(0.45, 0, 0.25, 1) 1700ms both; }
+[data-tema="nuestro-osito"] .os-p--anima .os-datos > * { animation: os-p-dato 600ms ease-out calc(2500ms + var(--k, 0) * 140ms) forwards; }
+[data-tema="nuestro-osito"] .os-datos > :nth-child(2) { --k: 1; }
+[data-tema="nuestro-osito"] .os-datos > :nth-child(3) { --k: 2; }
+[data-tema="nuestro-osito"] .os-datos > :nth-child(4) { --k: 3; }
+[data-tema="nuestro-osito"] .os-datos > :nth-child(5) { --k: 4; }
+
+@keyframes os-p-sale { to { opacity: 0; } }
+@keyframes os-p-entra { to { opacity: 1; } }
+@keyframes os-p-infla { from { transform: scale(0.22); } 55% { transform: scale(1.14); } 78% { transform: scale(0.96); } to { transform: scale(1); } }
+@keyframes os-p-sube { from { transform: translate(var(--globo-dx), var(--globo-dy)); } to { transform: none; } }
+@keyframes os-p-llena { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes os-p-escribe { to { mask-position: 0 0; -webkit-mask-position: 0 0; } }
+@keyframes os-p-osito { from { transform: translate(var(--osito-dx), var(--osito-dy)) scale(var(--os-escala)); } to { transform: none; } }
+@keyframes os-p-dato { to { opacity: 1; translate: 0 0; } }
+
+/* ================= Estado final: idéntico a la tapa ================= */
+[data-tema="nuestro-osito"] .os-p--final .os-p-tocar,
+[data-tema="nuestro-osito"] .os-p--final .os-p-fondo,
+[data-tema="nuestro-osito"] .os-p--final .os-p-globo__arrugado,
+[data-tema="nuestro-osito"] .os-p--final .os-contorno { opacity: 0; }
+[data-tema="nuestro-osito"] .os-p--final .os-p-globo,
+[data-tema="nuestro-osito"] .os-p--final .os-p-globo__cuerpo,
+[data-tema="nuestro-osito"] .os-p--final .os-p-osito { transform: none; }
+[data-tema="nuestro-osito"] .os-p--final .os-p-globo__lleno,
+[data-tema="nuestro-osito"] .os-p--final .os-p-globo__foto,
+[data-tema="nuestro-osito"] .os-p--final .os-p-globo__nudo,
+[data-tema="nuestro-osito"] .os-p--final .os-tarjeta--portada::before,
+[data-tema="nuestro-osito"] .os-p--final .os-datos > * { opacity: 1; }
+[data-tema="nuestro-osito"] .os-p--final .os-llena { clip-path: none; }
+[data-tema="nuestro-osito"] .os-p--final .os-titulo { mask-image: none; -webkit-mask-image: none; }
+[data-tema="nuestro-osito"] .os-p--final .os-datos > * { translate: 0 0; }

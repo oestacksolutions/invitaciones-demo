@@ -2,7 +2,7 @@
 
 Tema de cumpleaños infantil (`categoria: 'infantil'`). Referencia: `docs/referencia/nuestro-osito-referencia.jpg` ("Our Little Bear is
 Turning ONE"). Estado: **plan Estándar** hecho (tapa, portada "Sobre las hojas" y cinco secciones, sin animaciones) y tema registrado en `src/temas/index.js`.
-Premium y Pro (portadas del osito y de la caja, cuenta regresiva, itinerario, "Mi año en globos", etc.) están pendientes.
+El plan **Premium** también está hecho (portada "El osito infla el globo", "¡Falta poquito!" en globitos, "Así va a ser la fiesta", "Mi año en globos", íconos del dress code, agendar, playlist, música y animaciones de entrada). Pro está pendiente.
 
 ## Concepto
 
@@ -31,9 +31,11 @@ español "UNO" termina en "o": el globo queda a la derecha, el osito abajo a la 
 | `composicion.js` | Plano de la tarjeta (en cqw), `disponerPalabra` (letras, globo y hilo), escena de la portada, secciones por plan y tiempos. |
 | `edad.js` | Edad en palabras, globo y fotos de las letras. |
 | `Tarjeta.jsx` | La tarjeta: título, palabra con fotos (un SVG), globo, hilo, osito espejado y datos. También `GlobitoChico`, el adorno de las secciones. |
-| `Portada.jsx`, `Portada.css` | Estándar "Sobre las hojas": hojas, tarjeta apenas girada, "Tocá para abrir", fundido de 600 ms. |
-| `secciones/` | `Bienvenida` (tapa + texto), `Lugar`, `Dresscode`, `Regalos`, `Confirmacion` (con el pie), `Seccion`, `Recorte`, `base.css`. Premium y Pro: `Pendiente.jsx`, `premium.css`, `pro.css`. Prefijo CSS: `os-`. |
-| `Extras.jsx` | Pendiente (barra de navegación fija y música). |
+| `Portada.jsx` | Elige la portada: `PortadaSimple` (Estándar y movimiento reducido) o `PortadaPremium`. |
+| `PortadaSimple.jsx`, `Portada.css` | Estándar "Sobre las hojas": hojas, tarjeta apenas girada, "Tocá para abrir", fundido de 600 ms. |
+| `PortadaPremium.jsx`, `PortadaPremium.css` | Premium "El osito infla el globo" (~4 s; el hilo lo redibuja un rAF). |
+| `Musica.jsx`, `Extras.jsx` | Botón de música (solo si existe `assets/musica.*`). |
+| `secciones/` | `Bienvenida` (tapa + texto), `Lugar`, `Dresscode`, `Regalos`, `Confirmacion` (con el pie), `Seccion`, `Recorte`, `Iconos`, `base.css`. Premium: `CuentaRegresiva`, `Programa`, `Historia`, `premium.css`. Pro: `Pendiente.jsx`, `pro.css`. Prefijo CSS: `os-`. |
 | `assets/` | Imágenes (ver `assets/README.md`). |
 
 ## Colores y contraste
@@ -53,7 +55,7 @@ Paleta de dress code: beige, camel y crema.
 ## Portadas
 
 - **Estándar "Sobre las hojas"** (hecha): la escena de la referencia, quieta (hojas blancas, tarjeta apoyada y apenas girada). Pantallas más anchas que 1,15 : 1 usan `fondo-hojas-ancho`.
-- **Premium "El osito infla el globo"** (pendiente): el osito asoma por abajo, infla el globo, que sube a su lugar; las letras se llenan con sus fotos.
+- **Premium "El osito infla el globo"** (hecha): el osito asoma por abajo, infla el globo, que sube a su lugar; las letras se llenan con sus fotos.
 - **Pro "La caja del osito"** (pendiente): `caja-cerrada` (chata, con moño marrón) y una etiqueta con el nombre del invitado; la caja se abre (`caja`) y sale el osito con el globo.
 
 "Mi año en globos" (historia, Premium y Pro): las fotos en globos redondos, con hilos que salen de la mano del osito (`osito`, brazo en alto).

@@ -26,7 +26,10 @@ const diaSemana = (fecha) => {
   return new Date(Date.UTC(a, m - 1, d)).toLocaleDateString('es-AR', { weekday: 'long', timeZone: 'UTC' })
 }
 
-export default function Tarjeta({ evento, tema, como: Titulo = 'span', clase = '' }) {
+// modo = 'portada': la portada Premium (PortadaPremium.jsx) dibuja aparte el globo, el hilo y el osito, que se mueven hasta su lugar, y la
+// tarjeta suma, por cada letra, un contorno y una ventana que se llena de abajo hacia arriba (clases os-contorno y os-llena).
+export default function Tarjeta({ evento, tema, como: Titulo = 'span', clase = '', modo = 'tapa' }) {
+  const enPortada = modo === 'portada'
   const { textos, assets } = tema
   const id = useId().replace(/:/g, '')
   const nombre = evento.nombres[0]
@@ -34,6 +37,7 @@ export default function Tarjeta({ evento, tema, como: Titulo = 'span', clase = '
   const conFotos = fotosParaLetras(piezas, evento.galeria)
   const { filas, globo } = disponerPalabra(conFotos)
   const pata = pataDelOsito()
+  const indices = new Map(filas.flatMap((f) => f.piezas).filter((p) => !p.globo).map((p, n) => [p, n])) // la posición de cada letra (para escalonar su llenado)
   const anfitrion = evento.anfitriones?.[0]
   const telefono = telefonoLindo(import.meta.env.VITE_WHATSAPP)
   const { recepcion } = evento
@@ -42,7 +46,7 @@ export default function Tarjeta({ evento, tema, como: Titulo = 'span', clase = '
   const frase = (Number(evento.edad) === 1 ? textos.primerCumple : textos.cumpleDe).replace('{nombre}', nombre)
 
   return (
-    <span className={`os-tarjeta ${clase}`} style={{ aspectRatio: `1 / ${TARJETA.proporcion}` }}>
+    <span className={`os-tarjeta ${enPortada ? 'os-tarjeta--portada ' : ''}${clase}`} style={{ aspectRatio: `1 / ${TARJETA.proporcion}` }}>
       <Titulo className="os-titulo" style={{ top: `${TITULO.y}cqw`, fontSize: `${tamTitulo.toFixed(2)}cqw` }}>
         {titulo}
       </Titulo>
@@ -67,32 +71,55 @@ export default function Tarjeta({ evento, tema, como: Titulo = 'span', clase = '
             ),
           )}
         </defs>
-        {globo && <path className="os-hilo" d={hiloDelGlobo(globo.nudo, pata)} />}
+        {globo && !enPortada && <path className="os-hilo" d={hiloDelGlobo(globo.nudo, pata)} />}
         {filas.map((fila) =>
-          fila.piezas.map((p, i) =>
-            p.globo ? (
-              <g key={`p${fila.centroY}${i}`}>
-                <g clipPath={`url(#${id}-g)`}>
-                  <rect className="os-ventana" x={p.x} y={p.y} width={p.w} height={p.h} />
-                  {assets[p.foto] && <image href={assets[p.foto]} x={p.x} y={p.y} width={p.w} height={p.h} preserveAspectRatio="xMidYMid slice" />}
+          fila.piezas.map((p, i) => {
+            if (p.globo) {
+              return enPortada ? null : (
+                <g key={`p${fila.centroY}${i}`}>
+                  <g clipPath={`url(#${id}-g)`}>
+                    <rect className="os-ventana" x={p.x} y={p.y} width={p.w} height={p.h} />
+                    {assets[p.foto] && <image href={assets[p.foto]} x={p.x} y={p.y} width={p.w} height={p.h} preserveAspectRatio="xMidYMid slice" />}
+                  </g>
+                  <ellipse className="os-globo" cx={p.cx} cy={p.cy} rx={p.w / 2} ry={p.h / 2} strokeWidth={GLOBO.borde} />
+                  <path className="os-nudo" d={`M ${globo.nudo.x - GLOBO.nudo * 0.5} ${globo.nudo.y} L ${globo.nudo.x} ${p.cy + p.h / 2 - 0.4} L ${globo.nudo.x + GLOBO.nudo * 0.5} ${globo.nudo.y} Z`} />
                 </g>
-                <ellipse className="os-globo" cx={p.cx} cy={p.cy} rx={p.w / 2} ry={p.h / 2} strokeWidth={GLOBO.borde} />
-                <path className="os-nudo" d={`M ${globo.nudo.x - GLOBO.nudo * 0.5} ${globo.nudo.y} L ${globo.nudo.x} ${p.cy + p.h / 2 - 0.4} L ${globo.nudo.x + GLOBO.nudo * 0.5} ${globo.nudo.y} Z`} />
-              </g>
-            ) : (
-              <g key={`p${fila.centroY}${i}`} clipPath={`url(#${id}-l${fila.centroY}-${i})`}>
+              )
+            }
+            const ventana = (
+              <>
                 <rect className="os-ventana" x={p.x} y={p.y} width={p.w} height={p.h} />
                 {assets[p.foto] && <image href={assets[p.foto]} x={p.x} y={p.y} width={p.w} height={p.h} preserveAspectRatio="xMidYMid slice" />}
+              </>
+            )
+            if (!enPortada) {
+              return (
+                <g key={`p${fila.centroY}${i}`} clipPath={`url(#${id}-l${fila.centroY}-${i})`}>
+                  {ventana}
+                </g>
+              )
+            }
+            const n = indices.get(p)
+            return (
+              <g key={`p${fila.centroY}${i}`} style={{ '--i': n }}>
+                <text x={p.x} y={p.y + p.h} className="os-letra os-contorno" fontSize={p.h / PALABRA.capHeight} textLength={p.w} lengthAdjust="spacingAndGlyphs">
+                  {p.letra.toUpperCase()}
+                </text>
+                <g clipPath={`url(#${id}-l${fila.centroY}-${i})`}>
+                  <g className="os-llena">{ventana}</g>
+                </g>
               </g>
-            ),
-          ),
+            )
+          }),
         )}
       </svg>
 
       {/* el osito de acuarela, espejado: abajo a la derecha, con el brazo hacia el hilo */}
-      <span className="os-osito" aria-hidden="true" style={{ left: `${OSITO.x}cqw`, top: `${OSITO.y}cqw`, width: `${OSITO.ancho}cqw` }}>
-        <Recorte recorte="osito" assets={assets} />
-      </span>
+      {!enPortada && (
+        <span className="os-osito" aria-hidden="true" style={{ left: `${OSITO.x}cqw`, top: `${OSITO.y}cqw`, width: `${OSITO.ancho}cqw` }}>
+          <Recorte recorte="osito" assets={assets} />
+        </span>
+      )}
 
       <span className="os-datos" style={{ left: `${DATOS.x}cqw`, top: `${DATOS.y}cqw`, width: `${DATOS.ancho}cqw`, '--tam-esperamos': `${DATOS.esperamos}cqw`, '--tam-frase': `${DATOS.primerCumple}cqw`, '--tam-fecha': `${DATOS.fecha}cqw`, '--tam-texto': `${DATOS.texto}cqw` }}>
         <span className="os-esperamos">{textos.esperamos}</span>

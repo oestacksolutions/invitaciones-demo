@@ -37,4 +37,4 @@ Sombras: `osito-sombra.webp`, `osito-asoma-sombra.webp`, `osito-sentado-sombra.w
 
 ## Música (opcional)
 
-`musica.mp3` (o `.m4a`, `.ogg`, `.wav`): música de fondo de Premium y Pro. Sin el archivo no aparece el botón.
+`musica.mp3` (o `.m4a`, `.ogg`, `.wav`): música de fondo de Premium y Pro. Sin el archivo no aparece el botón (**todavía no está**: copiarlo acá y listo, no hace falta tocar código).

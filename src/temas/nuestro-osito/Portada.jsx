@@ -1,63 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
-import { APERTURA_SIMPLE, ESCENA } from './composicion.js'
-import Tarjeta from './Tarjeta.jsx'
-import './Portada.css'
+import { useState } from 'react'
+import PortadaPremium from './PortadaPremium.jsx'
+import PortadaSimple from './PortadaSimple.jsx'
 
-// Portada, Estándar "Sobre las hojas": la referencia fotografiada, quieta. Sobre las hojas blancas (fondo-hojas; fondo-hojas-ancho en
-// pantallas anchas), la tarjeta centrada, apenas girada y con su sombra suave; abajo, "Tocá para abrir". Se funde (600 ms) al tocar, con
-// Enter, Espacio o deslizando. Las portadas de Premium y Pro (osito, caja) se suman en sus tareas.
-const SALTO_DESLIZAR = 40 // px para contar como deslizamiento
-
-export default function Portada({ evento, tema, onAbierta, onGesto }) {
-  const [abriendo, setAbriendo] = useState(false)
-  const yaTocada = useRef(false) // bloquea dobles toques aunque todavía no se haya redibujado
-  const inicio = useRef(null)
-  const timer = useRef(0)
-  const { textos } = tema
-
-  useEffect(() => () => clearTimeout(timer.current), [])
-
-  const abrir = () => {
-    if (yaTocada.current) return
-    yaTocada.current = true
-    onGesto?.()
-    setAbriendo(true)
-    timer.current = setTimeout(() => onAbierta?.(), APERTURA_SIMPLE.fundido)
-  }
-  const alEmpezarToque = (e) => {
-    inicio.current = e.touches[0]
-  }
-  const alTerminarToque = (e) => {
-    const desde = inicio.current
-    inicio.current = null
-    if (!desde) return
-    const hasta = e.changedTouches[0]
-    if (Math.hypot(hasta.clientX - desde.clientX, hasta.clientY - desde.clientY) > SALTO_DESLIZAR) abrir()
-  }
-
-  const estilo = {
-    '--os-fundido': `${APERTURA_SIMPLE.fundido}ms`,
-    '--os-giro': `${ESCENA.tarjeta.rotar}deg`,
-    '--os-ancho': `${ESCENA.tarjeta.ancho}cqw`,
-    '--os-max': `${ESCENA.tarjeta.maxPx}px`,
-    '--os-apaisado': ESCENA.apaisado,
-  }
-  return (
-    <button
-      type="button"
-      className={['os-portada', abriendo && 'os-portada--fundido'].filter(Boolean).join(' ')}
-      style={estilo}
-      aria-label={textos.abrirEtiqueta.replace('{nombres}', evento.nombres[0])}
-      onClick={abrir}
-      onTouchStart={alEmpezarToque}
-      onTouchEnd={alTerminarToque}
-    >
-      <span className="os-escena">
-        <span className="os-escena__tarjeta">
-          <Tarjeta evento={evento} tema={tema} />
-        </span>
-      </span>
-      <span className="os-portada__tocar">{textos.tocar}</span>
-    </button>
-  )
+// Portada del tema. Estándar: "Sobre las hojas" (PortadaSimple.jsx), quieta. Premium (funciones.portadaAnimada): "El osito infla el globo"
+// (PortadaPremium.jsx). Con prefers-reduced-motion, Premium usa la simple (fundido directo de 600 ms a la tapa). Pro suma la suya en su tarea.
+export default function Portada(props) {
+  const animada = Boolean(props.funciones?.portadaAnimada)
+  const [conMovimiento] = useState(() => animada && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+  return conMovimiento ? <PortadaPremium {...props} /> : <PortadaSimple {...props} />
 }

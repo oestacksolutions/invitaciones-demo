@@ -126,7 +126,7 @@ const tema = {
   Extras,
   // Panel de los anfitriones (src/panel/README.md): la flor de papel, chica, en el encabezado
   panel: { adorno: buscar('flor'), adornoPos: 'encabezado' },
-  // Estándar: sus cinco secciones; Premium suma cuenta regresiva, programa e historia. Las de Pro son marcadores con el título.
+  // Estándar: sus cinco secciones; Premium suma cuenta regresiva, programa e historia; Pro, para los papás, mesa y álbum.
   secciones: {
     bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
     lugar: lazy(() => import('./secciones/Lugar.jsx')),
@@ -137,10 +137,10 @@ const tema = {
     cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),
     programa: lazy(() => import('./secciones/Programa.jsx')),
     historia: lazy(() => import('./secciones/Historia.jsx')),
-    // Pro: por ahora solo el título
-    hospedaje: lazy(() => import('./secciones/Marcadores.jsx').then((m) => ({ default: m.Hospedaje }))),
-    mesa: lazy(() => import('./secciones/Marcadores.jsx').then((m) => ({ default: m.Mesa }))),
-    album: lazy(() => import('./secciones/Marcadores.jsx').then((m) => ({ default: m.Album }))),
+    // Pro
+    hospedaje: lazy(() => import('./secciones/Hospedaje.jsx')),
+    mesa: lazy(() => import('./secciones/Mesa.jsx')),
+    album: lazy(() => import('./secciones/Album.jsx')),
   },
   assets: {
     ...Object.fromEntries(IMAGENES.map((n) => [n, buscar(ARCHIVO(n))])),
@@ -224,8 +224,9 @@ const tema = {
     paraVosCompleto: 'Para vos',
     hola: '¡Hola, {nombre}!',
     pasesReservados: 'Tenemos reservados',
-    pasesLugar: 'lugar para vos',
-    pasesLugares: 'lugares para vos',
+    pasesLugar: 'lugar reservado para vos',
+    pasesLugares: 'lugares reservados para vos',
+    invitacionPara: 'Invitación para {nombre}',
     pasesPorDefecto: 2,
     reserva: 'Reservamos {lugares} para vos.',
     reservaGrupal: 'Reservamos {lugares} para ustedes.',
@@ -235,7 +236,8 @@ const tema = {
     rsvpGracias: '¡Gracias! Tu respuesta les llegó a los papás de Isabella.',
     rsvpLegend: 'Tu respuesta',
     nombreInvitado: 'Invitado o familia',
-    confirmarEnviar: 'Confirmar mi asistencia',
+    confirmarEnviar: 'Confirmar',
+    rsvpLetra: '¡sí!', // la letra de la mini franja de foto cuando ya confirmaron
     teLoHicimosFacil: '¡Te lo hicimos fácil! Confirmá desde acá.',
     cambiarRespuesta: 'Cambiar mi respuesta',
     teEsperamos: '¡Te esperamos!',
@@ -248,6 +250,7 @@ const tema = {
     hospedajeTexto: 'Cosas que van a ayudar a que pasen un buen momento con los más chiquitos.',
     verMapa: 'Ver mapa',
     mesa: 'Tu mesa',
+    mesaRotulo: 'mesa',
     mesaTexto: 'Escribí tu nombre y te contamos dónde te sentás.',
     album: 'Las fotos del cumple',
     albumTexto: 'Escaneá el código y subí tus fotos de la fiesta.',

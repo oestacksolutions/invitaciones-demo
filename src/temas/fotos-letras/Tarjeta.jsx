@@ -85,16 +85,26 @@ export default function Tarjeta({ evento, tema, como: Nombre = 'span', clase = '
 }
 
 // Una franja de foto con su letra, en chico: el adorno de las secciones (máximo uno por sección). `i` es la posición de la letra en la edad.
-export function FranjaChica({ evento, tema, i = 0 }) {
+// Pro: `letra` pone otro texto ("¡sí!") o un corazón ("♥", dibujado) y `foto` otra imagen (la clave de assets/, por ejemplo "foto4").
+export function FranjaChica({ evento, tema, i = 0, letra: propia, foto: otraFoto }) {
   const letras = letrasDeEdad(evento.edad)
   const fotos = fotosParaLetras(letras, evento.galeria)
   const { letra, foto } = fotos[i % fotos.length]
-  const src = tema.assets[foto]
+  const src = tema.assets[otraFoto ?? foto]
   if (!src) return null
+  const texto = propia ?? letra
   return (
-    <span className="fl-mini" aria-hidden="true" data-aparece>
+    <span className={`fl-mini${texto.length > 1 && texto !== '♥' ? ' fl-mini--palabra' : ''}`} aria-hidden="true" data-aparece>
       <img className="fl-mini__foto" src={src} alt="" width="900" height="675" loading="lazy" decoding="async" />
-      <span className="fl-mini__letra" aria-hidden="true">{letra}</span>
+      {texto === '♥' ? (
+        <svg className="fl-mini__corazon fl-mini__letra" viewBox="0 0 24 22" aria-hidden="true" focusable="false">
+          <path d="M12 21C3 14.6 1.6 8.6 5.6 5.4C8.4 3.2 11 5 12 7C13 5 15.6 3.2 18.4 5.4C22.4 8.6 21 14.6 12 21Z" />
+        </svg>
+      ) : (
+        <span className="fl-mini__letra" aria-hidden="true">
+          {texto}
+        </span>
+      )}
     </span>
   )
 }

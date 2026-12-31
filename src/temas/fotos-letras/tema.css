@@ -14,6 +14,8 @@
   --t-rosa-texto: #a8465a;
   /* bordó: acento oscuro (la cinta del dress code, estados, botones). 9,8:1 sobre blanco; texto blanco sobre él: 9,8:1 */
   --t-bordo: #7a2340;
+  /* bordó más oscuro: la dirección escrita sobre el sobre rosa (≥ 6:1 sobre el sobre) */
+  --t-bordo-oscuro: #5b1630;
   --t-texto-boton: var(--t-blanco);
   /* coral, crema y sobre: rellenos decorativos (la torta, el sobre de la portada, recuadros), nunca texto. Bordó sobre crema: 8,1:1 */
   --t-coral: #e7958c;
@@ -29,6 +31,9 @@
   --t-sombra-recorte: drop-shadow(0 1px 1px color-mix(in srgb, var(--t-texto-marron) 12%, transparent)) drop-shadow(0 5px 7px color-mix(in srgb, var(--t-texto-marron) 16%, transparent));
   --t-sombra-letra: 0 1px 3px color-mix(in srgb, var(--t-texto-marron) 20%, transparent), 0 3px 14px color-mix(in srgb, var(--t-texto-marron) 32%, transparent); /* sombra gris muy difusa, como en la referencia: la letra es decorativa (la edad está escrita en "CUMPLE ...") */
   --t-sombra-objeto: var(--t-sombra-suave);
+  /* QR del álbum (Pro): bordó sobre blanco, 9,8:1 */
+  --t-qr-fondo: var(--t-blanco);
+  --t-qr-tinta: var(--t-bordo);
 
   /* radios: la tarjeta y las fotos son rectas (la tarjeta, con una esquina apenas redondeada) */
   --t-radio: 4px;

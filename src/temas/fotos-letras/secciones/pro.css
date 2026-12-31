@@ -1,1 +1,112 @@
-/* Plan Pro de "Fotos y letras": portada "Tu nombre en el sobre", pases, formulario, alcancía, para los papás, mesa y álbum (pendiente). */
+/* Plan Pro de "Fotos y letras": invitado personal (tapa y pases), formulario de confirmación, alcancía, para los papás, mesa, álbum y los
+   efectos de Pro. (La portada "Tu nombre en el sobre" está en ../Portada.css.) Todo scoped en [data-tema="fotos-letras"]. Las animaciones
+   solo existen con .fl-anima y sin prefers-reduced-motion (useAparecer no marca nada con movimiento reducido: todo queda visible y quieto). */
+
+/* ---- Invitado personal ---- */
+[data-tema="fotos-letras"] .fl-tapa__para { margin: 12px 0 0; font-family: var(--t-fuente-frase); font-size: 24px; font-weight: 600; line-height: 1.2; text-align: center; color: var(--t-rosa-texto); }
+[data-tema="fotos-letras"] .fl-pases { width: 100%; max-width: 420px; margin: 14px 0 6px; padding: 8px 0; }
+[data-tema="fotos-letras"] .fl-pases .fl-pases__numero { font-family: var(--t-fuente-numero); font-size: 56px; font-weight: 500; letter-spacing: 0; line-height: 1; text-transform: none; font-variant-numeric: lining-nums; color: var(--t-rosa-viejo); }
+[data-tema="fotos-letras"] .fl-pases__detalle { max-width: 11em; font-size: 17px; line-height: 1.35; }
+
+/* ---- Formulario de confirmación ---- */
+[data-tema="fotos-letras"] .fl-rsvp { box-sizing: border-box; width: 100%; max-width: 380px; margin: 6px auto 0; }
+[data-tema="fotos-letras"] .fl-rsvp .fl-texto { margin-right: auto; margin-left: auto; }
+[data-tema="fotos-letras"] .fl-rsvp .fl-nota { margin: 0 0 6px; }
+[data-tema="fotos-letras"] .fl-form { display: flex; flex-direction: column; gap: 16px; margin: 14px 0 0; text-align: left; }
+[data-tema="fotos-letras"] .fl-campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+[data-tema="fotos-letras"] .fl-campo > label,
+[data-tema="fotos-letras"] .fl-campo > legend,
+[data-tema="fotos-letras"] .fl-opciones > legend { padding: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; line-height: 1.3; text-transform: uppercase; color: var(--t-texto-marron); }
+[data-tema="fotos-letras"] .fl-inp { box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 12px; border: 1.5px solid var(--t-rosa-viejo); border-radius: 6px; background: var(--t-blanco); color: var(--t-texto-marron); font: 400 16px/1.4 var(--t-fuente-texto); }
+[data-tema="fotos-letras"] textarea.fl-inp { resize: vertical; }
+[data-tema="fotos-letras"] .fl-inp::placeholder { color: var(--t-texto-marron); opacity: 0.85; }
+[data-tema="fotos-letras"] .fl-inp[readonly] { background: color-mix(in srgb, var(--t-crema) 38%, var(--t-blanco)); }
+[data-tema="fotos-letras"] .fl-inp:focus-visible,
+[data-tema="fotos-letras"] .fl-opcion:has(input:focus-visible) { outline: 2px solid var(--t-bordo); outline-offset: 2px; }
+[data-tema="fotos-letras"] .fl-inp[aria-invalid="true"] { border-color: var(--t-bordo); border-width: 2.5px; }
+[data-tema="fotos-letras"] .fl-error { margin: 0; font-size: 14px; line-height: 1.4; color: var(--t-bordo); }
+[data-tema="fotos-letras"] .fl-ayuda { margin: 0; font-size: 13px; line-height: 1.4; color: var(--t-texto-marron); }
+[data-tema="fotos-letras"] .fl-opciones { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+[data-tema="fotos-letras"] .fl-opcion { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 8px 14px; border: 1.5px solid var(--t-rosa-viejo); border-radius: 6px; background: var(--t-blanco); font-size: 16px; color: var(--t-texto-marron); cursor: pointer; }
+[data-tema="fotos-letras"] .fl-opcion input { width: 20px; height: 20px; margin: 0; accent-color: var(--t-rosa-texto); }
+[data-tema="fotos-letras"] .fl-opcion:has(input:checked) { background: color-mix(in srgb, var(--t-crema) 38%, var(--t-blanco)); }
+[data-tema="fotos-letras"] .fl-form .fl-boton { align-self: stretch; margin-top: 6px; }
+[data-tema="fotos-letras"] .fl-rsvp--resumen { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+[data-tema="fotos-letras"] .fl-rsvp__gracias { margin: 4px 0 0; font-family: var(--t-fuente-frase); font-size: 44px; font-weight: 600; line-height: 1.1; color: var(--t-rosa-viejo); }
+[data-tema="fotos-letras"] .fl-rsvp--resumen .fl-boton { margin-top: 10px; }
+[data-tema="fotos-letras"] .fl-rsvp--resumen .fl-mini { margin-bottom: 8px; }
+/* la mini franja con palabra ("¡sí!") y con corazón */
+[data-tema="fotos-letras"] .fl-mini--palabra .fl-mini__letra { right: 8%; bottom: 4%; font-size: 50cqw; line-height: 0.9; }
+[data-tema="fotos-letras"] .fl-mini__corazon { right: 9%; bottom: 8%; width: 36cqw; height: auto; fill: var(--t-blanco); text-shadow: none; filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--t-texto-marron) 40%, transparent)); }
+
+/* ---- Alcancía ---- */
+[data-tema="fotos-letras"] .fl-alcancia { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 360px; margin-top: 40px; }
+[data-tema="fotos-letras"] .fl-alcancia .fl-subtitulo { margin-top: 4px; }
+[data-tema="fotos-letras"] .fl-alcancia .fl-campo { width: 100%; margin-bottom: 12px; text-align: left; }
+[data-tema="fotos-letras"] .fl-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 14px; }
+[data-tema="fotos-letras"] .fl-chip { min-height: 44px; padding: 6px 18px; border: 1.5px solid var(--t-rosa-viejo); border-radius: var(--t-radio-boton); background: var(--t-blanco); color: var(--t-rosa-texto); font: 600 16px/1 var(--t-fuente-texto); cursor: pointer; }
+[data-tema="fotos-letras"] .fl-chip[aria-pressed="true"] { border-color: var(--t-rosa-texto); background: var(--t-rosa-texto); color: var(--t-blanco); }
+[data-tema="fotos-letras"] .fl-chip:focus-visible { outline: 2px solid var(--t-bordo); outline-offset: 3px; }
+
+/* ---- Íconos de línea fina de Pro ---- */
+[data-tema="fotos-letras"] .fl-pro-icono { display: block; width: 44px; margin: 0 auto 8px; color: var(--t-rosa-texto); }
+[data-tema="fotos-letras"] .fl-icono--pro { width: 44px; height: 44px; }
+
+/* ---- Para los papás ---- */
+[data-tema="fotos-letras"] .fl-papas { margin: 6px 0 4px; padding: 0; list-style: none; }
+[data-tema="fotos-letras"] .fl-papas .fl-fila { align-items: start; padding: 16px 0; }
+[data-tema="fotos-letras"] .fl-papas .fl-papas__icono { display: flex; justify-content: flex-end; padding-right: 18px; }
+[data-tema="fotos-letras"] .fl-papas .fl-pro-icono { margin: 0; }
+[data-tema="fotos-letras"] .fl-papas__nombre { margin: 0 0 2px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; line-height: 1.35; text-transform: uppercase; color: var(--t-rosa-texto); }
+[data-tema="fotos-letras"] .fl-papas__distancia { margin: 0 0 4px; font-size: 13px; font-style: italic; color: var(--t-texto-marron); }
+[data-tema="fotos-letras"] .fl-papas__texto { margin: 0 0 10px; font-size: 16px; line-height: 1.45; color: var(--t-texto-marron); }
+
+/* ---- Tu mesa ---- */
+[data-tema="fotos-letras"] .fl-mesa__form { width: 100%; max-width: 320px; margin: 8px auto 0; text-align: left; }
+[data-tema="fotos-letras"] .fl-mesa__resultado { display: flex; flex-direction: column; align-items: center; min-height: 24px; margin-top: 16px; }
+[data-tema="fotos-letras"] .fl-mesa__numero { display: flex; align-items: center; gap: 18px; }
+[data-tema="fotos-letras"] .fl-mesa__n { font-family: var(--t-fuente-numero); font-size: 76px; font-weight: 500; line-height: 1; font-variant-numeric: lining-nums; color: var(--t-rosa-viejo); }
+[data-tema="fotos-letras"] .fl-mesa__linea { width: 1px; height: 64px; background: var(--t-rosa-viejo); transform-origin: 50% 0; }
+[data-tema="fotos-letras"] .fl-mesa__rotulo { font-size: 15px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--t-rosa-texto); }
+[data-tema="fotos-letras"] .fl-mesa__nombre { margin: 0; font-family: var(--t-fuente-frase); font-size: 36px; font-weight: 600; line-height: 1.15; color: var(--t-rosa-viejo); }
+
+/* ---- Las fotos del cumple ---- */
+[data-tema="fotos-letras"] .fl-album__escena { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin: 6px 0 12px; }
+[data-tema="fotos-letras"] .fl-album__escena .fl-mini { width: clamp(112px, 34cqw, 138px); margin: 0; }
+[data-tema="fotos-letras"] .fl-qr-tarjeta { box-sizing: border-box; display: block; width: clamp(150px, 46cqw, 180px); padding: 12px; border-radius: 3px; background: var(--t-blanco); box-shadow: var(--t-sombra-tarjeta); }
+[data-tema="fotos-letras"] .fl-qr__codigo { display: block; width: 100%; height: auto; }
+[data-tema="fotos-letras"] .fl-qr__fondo { fill: var(--t-qr-fondo); }
+[data-tema="fotos-letras"] .fl-qr__tinta { fill: var(--t-qr-tinta); }
+[data-tema="fotos-letras"] .fl-album__enlace { margin: 4px 0 14px; padding: 8px 4px; font-size: 14px; color: var(--t-rosa-texto); text-decoration: underline; text-underline-offset: 3px; }
+[data-tema="fotos-letras"] .fl-album__fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; margin: 14px 0 0; padding: 0; list-style: none; }
+[data-tema="fotos-letras"] .fl-album__fotos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+[data-tema="fotos-letras"] .fl-album .fl-botones { margin-top: 2px; }
+
+/* ---- Ventana de la demo (pago simulado, fotos del álbum) ---- */
+[data-tema="fotos-letras"] .fl-dialogo { box-sizing: border-box; width: min(92vw, 400px); max-height: 90dvh; margin: auto; padding: 22px 20px; overflow: auto; border: 0; border-radius: 6px; background: var(--t-blanco); color: var(--t-texto-marron); font-family: var(--t-fuente-texto); text-align: center; }
+[data-tema="fotos-letras"] .fl-dialogo::backdrop { background: color-mix(in srgb, var(--t-bordo) 78%, transparent); }
+[data-tema="fotos-letras"] .fl-dialogo__titulo { margin: 0 0 10px; font-family: var(--t-fuente-frase); font-size: 36px; font-weight: 600; line-height: 1.1; color: var(--t-rosa-viejo); }
+[data-tema="fotos-letras"] .fl-dialogo .fl-botones { margin-top: 14px; }
+
+/* ================= Efectos de Pro: solo con .fl-anima ================= */
+/* los íconos finos se dibujan al entrar (funciones.iconosAnimados) y después laten muy suave */
+[data-tema="fotos-letras"] .fl-anima .fl-pro-icono .fl-traza { stroke-dasharray: 1; stroke-dashoffset: 0; }
+[data-tema="fotos-letras"] .fl-anima .fl-pro-icono[data-aparece="oculto"] .fl-traza { stroke-dashoffset: 1; }
+[data-tema="fotos-letras"] .fl-anima .fl-pro-icono[data-aparece="visto"] .fl-traza { transition: stroke-dashoffset 1100ms ease-in-out calc(var(--aparece-retraso, 0ms) + 150ms); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-tema="fotos-letras"] .fl-anima .fl-latido[data-aparece="visto"] .fl-icono { animation: fl-latido 3600ms ease-in-out 2400ms infinite; }
+  /* el número de la mesa entra con pop cada vez que cambia */
+  [data-tema="fotos-letras"] .fl-anima .fl-mesa__numero .fl-mesa__n { animation: fl-pop 800ms cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  [data-tema="fotos-letras"] .fl-anima .fl-mesa__numero .fl-mesa__linea { animation: fl-linea-sec 700ms ease-out 250ms both; }
+}
+@keyframes fl-latido { 50% { scale: 1.08; } }
+@keyframes fl-pop { from { opacity: 0; scale: 0.3; } to { opacity: 1; scale: 1; } }
+@keyframes fl-linea-sec { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* los pases: el número entra con pop */
+[data-tema="fotos-letras"] .fl-anima .fl-pases[data-aparece="oculto"] .fl-pases__numero { opacity: 0; scale: 0.3; }
+[data-tema="fotos-letras"] .fl-anima .fl-pases[data-aparece="visto"] .fl-pases__numero { animation: fl-pop 800ms cubic-bezier(0.3, 1.5, 0.5, 1) 350ms both; }
+
+/* la mini tarjeta del QR entra como apoyándose: un leve giro que se corrige */
+[data-tema="fotos-letras"] .fl-anima .fl-qr-tarjeta[data-aparece="oculto"] { opacity: 0; transform: translateY(-16px) rotate(-6deg); }
+[data-tema="fotos-letras"] .fl-anima .fl-qr-tarjeta[data-aparece="visto"] { transition: opacity 500ms ease var(--aparece-retraso, 0ms), transform 900ms cubic-bezier(0.2, 1.25, 0.4, 1) var(--aparece-retraso, 0ms); }

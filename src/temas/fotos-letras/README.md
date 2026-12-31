@@ -87,3 +87,8 @@ fotos" (historia). La barra fija de abajo (Inicio, Fiesta, Fotos, Confirmar, Con
 - En las existentes: "Agendar" (Lugar), íconos en ¿Cómo venir?, playlist (Regalos), y animaciones con `useAparecer` (`secciones/Seccion.jsx`).
 - Música: `Musica.jsx` y `Extras.jsx`, solo si existe `assets/musica.*` (hoy no hay).
 - `--t-sombra-letra`: sombra gris muy difusa (como la referencia). Las letras sobre las fotos son decorativas (aria-hidden): la edad está escrita en "CUMPLE ...".
+
+## Pro (hecho)
+- Portada "Tu nombre en el sobre" (`Portada.jsx` + `Portada.css`, `APERTURA_PRO` en `composicion.js`): el sobre cerrado con "Para" y el nombre del invitado (`?i=CODIGO`; sin código, "Para vos") que se escribe al cargar; al tocar se da vuelta (rotateY con perspective: sale el frente cerrado, entra el sobre abierto con la tarjeta) y sigue la secuencia de Premium con sus tiempos corridos 800 ms (`--fl-d`). Con `prefers-reduced-motion`: sobre cerrado con el nombre fijo y fundido de 600 ms.
+- Tapa y bienvenida: "Invitación para {nombre}", "¡Hola, {nombre}!" y los pases (`Bienvenida.jsx`). Confirmación con formulario (`FormularioRsvp.jsx`, campos de `formulario.campos`), alcancía (`RegaloDinero.jsx`, dentro de Regalos), `Hospedaje.jsx` ("Para los papás"), `Mesa.jsx`, `Album.jsx` (QR en mini tarjeta). Íconos nuevos en `secciones/Iconos.jsx`; estilos en `secciones/pro.css`.
+- La dirección del sobre usa `--t-bordo-oscuro` (≥ 4,5:1 sobre el sobre rosa); el QR, `--t-qr-tinta` / `--t-qr-fondo`.

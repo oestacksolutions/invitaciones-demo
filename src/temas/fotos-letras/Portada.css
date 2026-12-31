@@ -64,16 +64,16 @@
    Solo transform, opacity, filter y clip-path. Tiempos en ms desde el toque (la portada se quita a los 3600):
      0-700 la cinta se va · 250-1650 la tarjeta sale, se endereza y crece · 500-1600 el sobre baja y se desvanece · 0-1400 la flor sale
      800-1800 el lino se funde a blanco · 1250+ las fotos (de a una, cada 220) · 1550+ las letras (sellos) · 1500-3300 la columna derecha */
-[data-tema="fotos-letras"] .fl-portada--animada {
+[data-tema="fotos-letras"] .fl-portada--animada,
+[data-tema="fotos-letras"] .fl-portada--cerrada {
   --fl-ancho-tarjeta: min(92cqw, 460px); /* el ancho de la tarjeta de la tapa (4 % de margen a cada lado) */
   --fl-sobre-ancho: calc(var(--fl-ancho-tarjeta) * var(--fl-k-sobre));
   --fl-sobre-alto: calc(var(--fl-ancho-tarjeta) * var(--fl-k-alto));
   --fl-sobre-top: calc(var(--fl-centro-y) - var(--fl-sobre-alto) / 2);
   /* cuánto hay que bajar la tarjeta (ya en su lugar de tapa: arriba 4cqw) para que asome por la boca del sobre */
   --fl-y0: calc(var(--fl-sobre-top) + var(--fl-sobre-alto) * var(--fl-nido) - 4cqw);
-  background-color: var(--t-blanco);
-  background-image: none;
 }
+[data-tema="fotos-letras"] .fl-portada--animada { background-color: var(--t-blanco); background-image: none; }
 /* el lino va aparte para poder fundirlo a blanco */
 [data-tema="fotos-letras"] .fl-portada--animada::before { content: ""; position: absolute; inset: 0; background: var(--t-fondo-pagina) url("./assets/fondo-lino.webp") repeat; }
 
@@ -103,26 +103,26 @@
 [data-tema="fotos-letras"] .fl-portada--abriendo { cursor: default; }
 [data-tema="fotos-letras"] .fl-portada--abriendo .fl-portada__tocar { animation: fl-se-va 250ms ease forwards; }
 @keyframes fl-se-va { to { opacity: 0; } }
-[data-tema="fotos-letras"] .fl-portada--abriendo::before { animation: fl-lino-fuera 1000ms ease-in-out 800ms forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo::before { animation: fl-lino-fuera 1000ms ease-in-out calc(800ms + var(--fl-d, 0ms)) forwards; }
 @keyframes fl-lino-fuera { to { opacity: 0; } }
 
 [data-tema="fotos-letras"] .fl-portada--abriendo .fl-p-cinta { animation: fl-cinta-fuera 700ms ease-in forwards; }
 @keyframes fl-cinta-fuera { to { transform: translate(70cqw, 12cqh) rotate(14deg); opacity: 0; } }
-[data-tema="fotos-letras"] .fl-portada--abriendo .fl-p-flor { animation: fl-flor-fuera 1400ms ease-in-out forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-p-flor { animation: fl-flor-fuera 1400ms ease-in-out var(--fl-d, 0ms) forwards; }
 @keyframes fl-flor-fuera { to { transform: translate(-40cqw, -14cqh) rotate(-12deg); opacity: 0; } }
-[data-tema="fotos-letras"] .fl-portada--abriendo .fl-p-sobre { animation: fl-sobre-baja 1100ms ease-in 500ms forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-p-sobre { animation: fl-sobre-baja 1100ms ease-in calc(500ms + var(--fl-d, 0ms)) forwards; }
 @keyframes fl-sobre-baja { to { transform: translateY(42cqh); opacity: 0; } }
-[data-tema="fotos-letras"] .fl-portada--abriendo .fl-p-tarjeta { animation: fl-sale 1400ms cubic-bezier(0.3, 0.7, 0.2, 1) 250ms forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-p-tarjeta { animation: fl-sale 1400ms cubic-bezier(0.3, 0.7, 0.2, 1) calc(250ms + var(--fl-d, 0ms)) forwards; }
 @keyframes fl-sale {
   45% { transform: translateY(calc(var(--fl-y0) * 0.35)) scale(0.8) rotate(-2deg); }
   to { transform: translateY(0) scale(1) rotate(0deg); }
 }
 
 /* las fotos, de arriba abajo: fundido y zoom hacia atrás */
-[data-tema="fotos-letras"] .fl-portada--abriendo .fl-franja__foto { animation: fl-foto 500ms ease-out calc(1250ms + var(--i) * 220ms) forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-franja__foto { animation: fl-foto 500ms ease-out calc(1250ms + var(--i) * 220ms + var(--fl-d, 0ms)) forwards; }
 @keyframes fl-foto { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: scale(1); } }
 /* cada letra cae como un sello sobre su foto */
-[data-tema="fotos-letras"] .fl-portada--abriendo .fl-franja__letra { animation: fl-sello 520ms ease-out calc(1550ms + var(--i) * 220ms) forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-franja__letra { animation: fl-sello 520ms ease-out calc(1550ms + var(--i) * 220ms + var(--fl-d, 0ms)) forwards; }
 @keyframes fl-sello {
   0% { opacity: 0; transform: scale(1.6); }
   55% { opacity: 1; transform: scale(0.93); }
@@ -131,16 +131,54 @@
 }
 
 /* la columna derecha, en orden */
-[data-tema="fotos-letras"] .fl-portada--abriendo .fl-torta { animation: fl-sube 500ms ease-out 1500ms forwards; }
-[data-tema="fotos-letras"] .fl-portada--abriendo .fl-nombre { animation: fl-escribe 650ms ease-in-out 1800ms forwards, fl-aparece 100ms linear 1800ms forwards; }
-[data-tema="fotos-letras"] .fl-portada--abriendo .fl-cumple { animation: fl-sube 350ms ease-out 2250ms forwards; }
-[data-tema="fotos-letras"] .fl-portada--abriendo .fl-frase { animation: fl-sube 350ms ease-out 2400ms forwards; }
-[data-tema="fotos-letras"] .fl-portada--abriendo .fl-fecha__linea { animation: fl-linea 350ms ease-out 2500ms forwards; }
-[data-tema="fotos-letras"] .fl-portada--abriendo .fl-fecha__dia { animation: fl-aparece 350ms ease-out 2600ms forwards; }
-[data-tema="fotos-letras"] .fl-portada--abriendo .fl-fecha__texto { animation: fl-aparece 350ms ease-out 2700ms forwards; }
-[data-tema="fotos-letras"] .fl-portada--abriendo .fl-direccion { animation: fl-sube 350ms ease-out 2850ms forwards; }
-[data-tema="fotos-letras"] .fl-portada--abriendo .fl-confirma { animation: fl-sube 350ms ease-out 2950ms forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-torta { animation: fl-sube 500ms ease-out calc(1500ms + var(--fl-d, 0ms)) forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-nombre { animation: fl-escribe 650ms ease-in-out calc(1800ms + var(--fl-d, 0ms)) forwards, fl-aparece 100ms linear calc(1800ms + var(--fl-d, 0ms)) forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-cumple { animation: fl-sube 350ms ease-out calc(2250ms + var(--fl-d, 0ms)) forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-frase { animation: fl-sube 350ms ease-out calc(2400ms + var(--fl-d, 0ms)) forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-fecha__linea { animation: fl-linea 350ms ease-out calc(2500ms + var(--fl-d, 0ms)) forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-fecha__dia { animation: fl-aparece 350ms ease-out calc(2600ms + var(--fl-d, 0ms)) forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-fecha__texto { animation: fl-aparece 350ms ease-out calc(2700ms + var(--fl-d, 0ms)) forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-direccion { animation: fl-sube 350ms ease-out calc(2850ms + var(--fl-d, 0ms)) forwards; }
+[data-tema="fotos-letras"] .fl-portada--abriendo .fl-confirma { animation: fl-sube 350ms ease-out calc(2950ms + var(--fl-d, 0ms)) forwards; }
 @keyframes fl-sube { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fl-aparece { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fl-escribe { from { clip-path: inset(-12% 100% -12% -6%); } to { clip-path: inset(-12% -6% -12% -6%); } }
 @keyframes fl-linea { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* ================= Pro: "Tu nombre en el sobre" (.fl-portada--pro; Portada.jsx) =================
+   Antes: el sobre cerrado, apenas girado, con la dirección escrita a mano ("Para" y el nombre del invitado, que se escribe de izquierda a derecha).
+   Al tocar (--fl-d = 800 ms de giro): el sobre se da vuelta (el frente cerrado gira hasta quedar de canto, 0-400 ms, y el sobre abierto con la
+   tarjeta adentro sigue el giro, 400-800 ms) y después corre la secuencia de Premium con todos sus tiempos corridos 800 ms. La cinta se va primero. */
+[data-tema="fotos-letras"] .fl-portada--pro {
+  --fl-cerrado-ancho: calc(var(--fl-sobre-ancho) * 1.06);
+  --fl-cerrado-alto: calc(var(--fl-cerrado-ancho) * 0.7542); /* 720 x 543 */
+}
+[data-tema="fotos-letras"] .fl-p-a,
+[data-tema="fotos-letras"] .fl-p-b { inset: 0; z-index: 2; transform-origin: 50% var(--fl-centro-y); }
+[data-tema="fotos-letras"] .fl-p-b > * { position: absolute; display: block; }
+[data-tema="fotos-letras"] .fl-p-b { opacity: 0; transform: perspective(1400px) rotateY(-90deg); }
+[data-tema="fotos-letras"] .fl-p-cerrado { position: absolute; display: block; left: 50%; width: var(--fl-cerrado-ancho); margin-left: calc(var(--fl-cerrado-ancho) / -2); top: calc(var(--fl-centro-y) - var(--fl-cerrado-alto) / 2); rotate: -2deg; }
+[data-tema="fotos-letras"] .fl-portada--pro .fl-p-cinta { top: calc(var(--fl-centro-y) - var(--fl-cerrado-alto) * 0.95); margin-left: calc(var(--fl-sobre-ancho) * -0.2); } /* cruza la esquina de arriba a la derecha: la dirección queda libre */
+[data-tema="fotos-letras"] .fl-portada--pro .fl-p-flor { top: calc(var(--fl-centro-y) - var(--fl-sobre-alto) * 0.5 - var(--fl-ancho-tarjeta) * 0.12); }
+
+/* la dirección: bajo la punta de la solapa */
+[data-tema="fotos-letras"] .fl-dir { position: absolute; left: 0; right: 0; top: 73%; display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--t-bordo-oscuro); }
+[data-tema="fotos-letras"] .fl-dir__para { font-family: var(--t-fuente-texto); font-size: 15px; font-weight: 600; letter-spacing: 0.12em; line-height: 1.2; }
+[data-tema="fotos-letras"] .fl-dir__nombre { display: block; max-width: 100%; font-family: var(--t-fuente-frase); font-weight: 600; line-height: 1.15; white-space: nowrap; font-size: min(36px, calc(var(--fl-cerrado-ancho) * 0.8 / (var(--fl-largo) * 0.45))); }
+[data-tema="fotos-letras"] .fl-dir__tinta { display: block; }
+/* el nombre se escribe de izquierda a derecha (~1,8 s); con movimiento reducido queda fijo */
+[data-tema="fotos-letras"] .fl-portada--animada .fl-dir__tinta { clip-path: inset(-12% 100% -12% -4%); animation: fl-dir-escribe 1800ms ease-in-out 400ms forwards; }
+@keyframes fl-dir-escribe { to { clip-path: inset(-12% -4% -12% -4%); } }
+
+[data-tema="fotos-letras"] .fl-portada--pro.fl-portada--abriendo .fl-p-a { animation: fl-a-gira 800ms linear forwards; }
+[data-tema="fotos-letras"] .fl-portada--pro.fl-portada--abriendo .fl-p-b { animation: fl-b-gira 800ms linear forwards; }
+@keyframes fl-a-gira {
+  0% { opacity: 1; transform: perspective(1400px) rotateY(0deg); animation-timing-function: ease-in; }
+  49.9% { opacity: 1; transform: perspective(1400px) rotateY(88deg); }
+  50%, 100% { opacity: 0; transform: perspective(1400px) rotateY(90deg); }
+}
+@keyframes fl-b-gira {
+  0%, 49.9% { opacity: 0; transform: perspective(1400px) rotateY(-90deg); animation-timing-function: ease-out; }
+  50% { opacity: 1; transform: perspective(1400px) rotateY(-88deg); }
+  100% { opacity: 1; transform: perspective(1400px) rotateY(0deg); }
+}

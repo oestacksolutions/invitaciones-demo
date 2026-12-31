@@ -131,4 +131,4 @@ export const ORDEN = {
 // Tiempos en milisegundos desde el toque (valores de partida)
 export const APERTURA_SIMPLE = { fundido: 600 } // Estándar (y Premium/Pro con prefers-reduced-motion)
 export const APERTURA_PREMIUM = { total: 3600 } // "Sale del sobre": el último movimiento termina a los ~3300 ms (ver Portada.css)
-export const APERTURA_PRO = { total: 4600, previa: 800 } // "Tu nombre en el sobre": la solapa se abre y sale la tarjeta (previa) y sigue la de Premium
+export const APERTURA_PRO = { total: 4400, previa: 800 } // "Tu nombre en el sobre": la solapa se abre y sale la tarjeta (previa) y sigue la de Premium

@@ -1,6 +1,7 @@
 import { useCopiar } from '../../../comun/useCopiar.js'
 import { FranjaChica } from '../Tarjeta.jsx'
 import { IconoNotas } from './Iconos.jsx'
+import RegaloDinero from './RegaloDinero.jsx'
 import Seccion from './Seccion.jsx'
 
 // "Si querés hacerme un regalo": alias y CBU en bloques "dato | detalle" con "COPIAR" (píldora con borde rosa viejo) y "Mis talles"
@@ -53,6 +54,7 @@ export default function Regalos({ evento, tema, funciones }) {
           </dl>
         </>
       )}
+      {funciones?.regaloDinero && <RegaloDinero evento={evento} tema={tema} funciones={funciones} />}
       {funciones?.enlaces && evento.playlist && (
         <div className="fl-playlist">
           <IconoNotas className="fl-playlist__icono" />
